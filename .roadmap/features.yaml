@@ -817,3 +817,21 @@ features:
     completedAt: 2026-10-25
     shippedIn: v0.1.4
     note: /studio(仅本地,生产构建里 404):每个组件的各种状态、图标表、分享卡;顶栏旋钮调斜切角度、轮廓粗细、动效速度(整体缩放所有时长)、四种强调色预设,值写在根元素上(弹出层也生效),「Copy CSS」导出改过的 token 为一段 :root 覆盖。
+  - id: radius-scale
+    title: 圆角刻度(像 shadcn 一样从圆角一路调到直角)
+    area: 地基
+    status: todo
+    priority: high
+    note: '作者 2026-11-02 在命路图里定为 zzzUI 到 90 分的三件事之一:希望像 shadcn 一样,角能从圆角一路变到直角。与现有规矩「角是切出来的,不做圆角」(docs/plan.md、docs/icons.md,--zero-slant: 0deg 是方角旋钮)冲突;动手前先和作者确认是加一个圆角模式与切角并存,还是改写规矩。'
+  - id: active-motion
+    title: active 状态的跳动与渐变流动
+    area: 地基
+    status: todo
+    priority: high
+    note: 作者 2026-11-02 定:绝区零的 active 状态通常有一种跳动,甚至渐变流动;zzzUI 现在缺这层动感。相关的已有地基是 motion.css 与 hatch-drift(首页斜线流动),减少动态时要停住。
+  - id: blocks-4
+    title: 区块第四批
+    area: 组件
+    status: todo
+    priority: normal
+    note: 作者 2026-11-02 定:多补一些 blocks。具体做哪几块动手前与作者定。
