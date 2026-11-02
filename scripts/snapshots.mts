@@ -95,10 +95,19 @@ try {
     const message = JSON.parse(String(event.data));
     pending.get(message.id)?.(message.result);
   });
+  // a page whose renderer died never answers: give up after a minute instead of waiting for ever
+  let current = "";
   const send = <T,>(method: string, params: object = {}) =>
-    new Promise<T>((resolve) => {
+    new Promise<T>((resolve, reject) => {
       const id = ++next;
-      pending.set(id, resolve as (result: unknown) => void);
+      const timer = setTimeout(() => {
+        pending.delete(id);
+        reject(new Error(`no answer to ${method} on ${current} after 60s`));
+      }, 60_000);
+      pending.set(id, (result) => {
+        clearTimeout(timer);
+        (resolve as (result: unknown) => void)(result);
+      });
       socket.send(JSON.stringify({ id, method, params }));
     });
   const evaluate = async <T,>(expression: string) =>
@@ -136,6 +145,7 @@ try {
     );
   });
   for (const path of pages) {
+    current = path;
     await send("Page.navigate", { url: `${BASE}${path}` });
     // wait for the page itself, not a fixed time: a slow server must not hand a half-loaded page on
     for (let i = 0; i < 60; i++) {
