@@ -89,7 +89,7 @@ export function ChartLineInteractive() {
               <ToggleGroupItem key={key} value={key}>
                 {config[key].label}
                 <span className="tabular-nums">
-                  {totals[key].toLocaleString()}
+                  {totals[key].toLocaleString("en-US")}
                 </span>
               </ToggleGroupItem>
             ))}

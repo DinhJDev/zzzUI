@@ -84,7 +84,7 @@ export function ChartRadialShape() {
                         y={cy - 4}
                         className="fill-zero-text font-black font-zero text-zero-xl italic"
                       >
-                        {data[0].credits.toLocaleString()}
+                        {data[0].credits.toLocaleString("en-US")}
                       </tspan>
                       <tspan x={cx} y={cy + 20} className="fill-zero-text-3">
                         Credits

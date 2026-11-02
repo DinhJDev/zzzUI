@@ -176,7 +176,7 @@ function CalendarDayButton({
       ref={ref}
       type="button"
       data-slot="calendar-day"
-      data-day={day.date.toLocaleDateString(locale?.code)}
+      data-day={day.date.toLocaleDateString(locale?.code ?? "en-US")}
       data-single={single || undefined}
       data-range-start={modifiers.range_start || undefined}
       data-range-end={modifiers.range_end || undefined}

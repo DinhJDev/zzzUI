@@ -68,7 +68,7 @@ export function ChartRadialStacked() {
                         y={cy - 18}
                         className="fill-zero-text font-black font-zero text-zero-xl italic"
                       >
-                        {total.toLocaleString()}
+                        {total.toLocaleString("en-US")}
                       </tspan>
                       <tspan x={cx} y={cy + 2} className="fill-zero-text-3">
                         Jobs

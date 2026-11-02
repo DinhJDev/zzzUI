@@ -80,7 +80,7 @@ export function ChartPieDonutText() {
                         y={viewBox.cy}
                         className="fill-zero-text font-black font-zero text-zero-xl italic tabular-nums"
                       >
-                        {total.toLocaleString()}
+                        {total.toLocaleString("en-US")}
                       </tspan>
                       <tspan
                         x={viewBox.cx}

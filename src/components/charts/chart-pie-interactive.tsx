@@ -138,7 +138,7 @@ export function ChartPieInteractive() {
                         y={viewBox.cy}
                         className="fill-zero-text font-black font-zero text-zero-xl italic tabular-nums"
                       >
-                        {jobs.toLocaleString()}
+                        {jobs.toLocaleString("en-US")}
                       </tspan>
                       <tspan
                         x={viewBox.cx}

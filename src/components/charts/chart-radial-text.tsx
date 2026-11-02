@@ -85,7 +85,7 @@ export function ChartRadialText() {
                         y={cy - 4}
                         className="fill-zero-text font-black font-zero text-zero-2xl italic"
                       >
-                        {data[0].jobs.toLocaleString()}
+                        {data[0].jobs.toLocaleString("en-US")}
                       </tspan>
                       <tspan x={cx} y={cy + 26} className="fill-zero-text-3">
                         Jobs done
