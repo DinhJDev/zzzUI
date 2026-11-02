@@ -16,7 +16,7 @@ import { cn } from "@/lib/zero/cn";
 const attachmentVariants = cva(
   [
     "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 items-center",
-    "border-(length:--zero-stroke-thin) border-zero-line bg-zero-surface text-zero-text",
+    "rounded-zero-box border-(length:--zero-stroke-thin) border-zero-line bg-zero-surface text-zero-text",
     "transition-colors duration-(--zero-dur-fast) ease-(--zero-ease-out)",
     "has-[>[data-slot=attachment-trigger]]:hover:bg-zero-raised has-[>[data-slot=attachment-trigger]:focus-visible]:border-zero-focus",
     "data-[state=idle]:border-dashed data-[state=error]:border-zero-danger",
@@ -72,7 +72,7 @@ const attachmentMediaVariants = cva(
         ],
         /** The picture, in an ink frame; dimmed until it is done. */
         image: [
-          "aspect-square w-10 border-(length:--zero-stroke-thin) border-zero-ink group-data-[size=sm]/attachment:w-8",
+          "aspect-square w-10 rounded-zero-control border-(length:--zero-stroke-thin) border-zero-ink group-data-[size=sm]/attachment:w-8",
           "group-data-[orientation=vertical]/attachment:w-full",
           "opacity-50 group-data-[state=done]/attachment:opacity-100 group-data-[state=idle]/attachment:opacity-100",
           "[&_img]:size-full [&_img]:object-cover",

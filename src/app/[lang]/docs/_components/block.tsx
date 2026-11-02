@@ -22,7 +22,7 @@ export function Block({
     <section className="grid min-w-0 gap-3">
       <div
         data-demo={`block-${name}`}
-        className="grid justify-items-center overflow-x-auto border-(length:--zero-stroke-thin) border-zero-line bg-zero-ground bg-(image:--zero-hatch) p-3 sm:p-8"
+        className="grid justify-items-center overflow-x-auto rounded-zero-box border-(length:--zero-stroke-thin) border-zero-line bg-zero-ground bg-(image:--zero-hatch) p-3 sm:p-8"
       >
         {children}
       </div>

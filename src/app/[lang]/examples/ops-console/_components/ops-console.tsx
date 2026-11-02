@@ -183,7 +183,7 @@ function Panel({
   return (
     <section
       aria-label={title}
-      className={`grid min-w-0 grid-cols-1 content-start gap-3 border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch) p-4 ${className}`}
+      className={`grid min-w-0 grid-cols-1 content-start gap-3 rounded-zero-box border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch) p-4 ${className}`}
     >
       <div className="flex flex-wrap items-center gap-3 border-zero-line border-b-(length:--zero-stroke-thin) pb-2">
         <h2 className="flex items-baseline gap-2 font-black font-zero text-zero-xs uppercase italic tracking-[0.14em]">
@@ -218,7 +218,7 @@ function Tile({
   const slow = last > s.baseline * 1.5;
   return (
     <li
-      className={`grid content-start gap-4 border-(length:--zero-stroke-thin) bg-zero-void p-4 ${status === "down" ? "border-zero-danger" : status === "degraded" ? "border-zero-line shadow-[inset_var(--zero-stroke-thick)_0_0_var(--color-zero-danger)]" : "border-zero-line"}`}
+      className={`grid content-start gap-4 rounded-zero-box border-(length:--zero-stroke-thin) bg-zero-void p-4 ${status === "down" ? "border-zero-danger" : status === "degraded" ? "border-zero-line shadow-[inset_var(--zero-stroke-thick)_0_0_var(--color-zero-danger)]" : "border-zero-line"}`}
     >
       <div className="flex items-center gap-2">
         <ServiceCode id={s.id} />
@@ -807,7 +807,7 @@ export function OpsConsole() {
         >
           <section
             aria-labelledby="incident-title"
-            className="grid min-w-0 grid-cols-1 gap-4 border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch) p-4"
+            className="grid min-w-0 grid-cols-1 gap-4 rounded-zero-box border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch) p-4"
           >
             <div className="grid gap-2">
               <p className="flex flex-wrap items-center gap-2">
@@ -833,7 +833,7 @@ export function OpsConsole() {
                 {INCIDENT.summary}
               </p>
             </div>
-            <div className="h-[min(34rem,65svh)] border-(length:--zero-stroke-thin) border-zero-line bg-zero-void">
+            <div className="h-[min(34rem,65svh)] rounded-zero-box border-(length:--zero-stroke-thin) border-zero-line bg-zero-void">
               <MessageScrollerProvider>
                 <MessageScroller>
                   <MessageScrollerViewport aria-label="War room" tabIndex={0}>

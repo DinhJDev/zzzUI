@@ -43,7 +43,7 @@ export function MissionBriefing() {
     <div className="@container w-full max-w-5xl">
       <article
         aria-labelledby="briefing-title"
-        className="grid border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch) @4xl:grid-cols-[1.25fr_1fr]"
+        className="grid overflow-hidden rounded-zero-box border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch) @4xl:grid-cols-[1.25fr_1fr]"
       >
         <div className="grid content-start gap-5 bg-zero-void p-6">
           <div className="grid gap-3">
@@ -63,7 +63,7 @@ export function MissionBriefing() {
               viewBox="0 0 440 230"
               role="img"
               aria-label="Route from the rail yards to the North gate, across the river"
-              className="w-full border-(length:--zero-stroke-thin) border-zero-line bg-zero-ground"
+              className="w-full rounded-zero-box border-(length:--zero-stroke-thin) border-zero-line bg-zero-ground"
             >
               <defs>
                 <pattern

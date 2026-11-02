@@ -18,7 +18,7 @@ export async function CodeBlock({
   return (
     <figure
       className={cn(
-        "grid min-w-0 border-(length:--zero-stroke-thin) border-zero-line bg-zero-void",
+        "grid min-w-0 rounded-zero-box border-(length:--zero-stroke-thin) border-zero-line bg-zero-void",
         className,
       )}
     >

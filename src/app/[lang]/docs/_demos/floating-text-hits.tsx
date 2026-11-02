@@ -21,7 +21,7 @@ export default function FloatingTextHits() {
   };
   return (
     <div className="grid justify-items-center gap-5">
-      <div className="relative grid h-36 w-60 place-items-center border-(length:--zero-stroke-thin) border-zero-line bg-zero-void">
+      <div className="relative grid h-36 w-60 place-items-center rounded-zero-box border-(length:--zero-stroke-thin) border-zero-line bg-zero-void">
         <CrateIcon className="size-16 text-zero-text-2" />
         <FloatingTextLayer floats={floats} />
       </div>

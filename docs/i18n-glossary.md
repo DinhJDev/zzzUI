@@ -19,6 +19,8 @@ zzzUI 站点中文版的用词。中文是重写，不是翻译（user 级 `i18n
 | outline | 描边 | outline | thick outline → 粗描边 |
 | accent | 强调色 | accent | |
 | preset | 预设 | preset | |
+| corner preset | 圆角预设 | corner preset | `data-zero-radius`；圆角档位取代斜切 |
+| capsule | 胶囊形 | capsule | `full` 档的斜切块 |
 | ink | 墨黑 | ink | 强调色上的文字色、描边色 |
 | ground | 底色 | ground | 炭灰底色 |
 | surface / raised | 面板色 / 浮起色 | surface / raised | |

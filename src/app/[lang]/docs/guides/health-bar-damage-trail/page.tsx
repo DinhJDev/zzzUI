@@ -70,7 +70,7 @@ export default async function HealthBarGuide({ params }: LangProps) {
       />
 
       <DocSection id="try" title={pick({ en: "Try it", zh: "效果演示" })}>
-        <div className="grid justify-items-center border-(length:--zero-stroke-thin) border-zero-line bg-zero-ground bg-(image:--zero-hatch) p-4 sm:p-8">
+        <div className="grid justify-items-center rounded-zero-box border-(length:--zero-stroke-thin) border-zero-line bg-zero-ground bg-(image:--zero-hatch) p-4 sm:p-8">
           <GaugeHit />
         </div>
         <Prose>

@@ -18,7 +18,7 @@ function Textarea({
       render={<textarea />}
       className={cn(
         "field-sizing-content block min-h-28 w-full min-w-0 resize-none px-4 py-3 outline-none",
-        "border-(length:--zero-stroke) border-zero-line bg-zero-void",
+        "rounded-zero-box border-(length:--zero-stroke) border-zero-line bg-zero-void",
         "font-semibold font-zero-text text-zero-md text-zero-text caret-zero-accent",
         "placeholder:text-zero-text-3 selection:bg-zero-accent selection:text-zero-ink",
         "hover:not-focus-visible:border-zero-text-3 focus-visible:border-zero-focus",

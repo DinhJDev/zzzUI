@@ -19,9 +19,9 @@ const skeletonVariants = cva(
   {
     variants: {
       shape: {
-        block: "",
-        line: "h-(--sk-h) w-full [--sk-ce:1] [--sk-cs:1] [--sk-h:0.75em]",
-        slab: "h-(--sk-h) w-32 [--sk-ce:1] [--sk-h:var(--height-zero-md)]",
+        block: "rounded-zero-box",
+        line: "rounded-zero-control h-(--sk-h) w-full [--sk-ce:1] [--sk-cs:1] [--sk-h:0.75em]",
+        slab: "rounded-zero-control h-(--sk-h) w-32 [--sk-ce:1] [--sk-h:var(--height-zero-md)]",
       },
     },
     defaultVariants: { shape: "block" },

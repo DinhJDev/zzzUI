@@ -121,7 +121,7 @@ function Panel({
   return (
     <section
       aria-label={title}
-      className={`grid content-start gap-3 border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch) p-4 ${className}`}
+      className={`grid content-start gap-3 rounded-zero-box border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch) p-4 ${className}`}
     >
       <h2 className="flex items-baseline gap-2 border-zero-line border-b-(length:--zero-stroke-thin) pb-2 font-black font-zero text-zero-xs uppercase italic tracking-[0.14em]">
         <span className="text-zero-accent">{index}</span>
@@ -555,7 +555,7 @@ export function SignalBoard() {
                       .getElementById("board-filter")
                       ?.scrollIntoView({ block: "center" });
                   }}
-                  className="grid w-full gap-2 border-(length:--zero-stroke-thin) border-zero-line bg-zero-void p-4 text-start outline-none transition-colors duration-(--zero-dur-fast) hover:border-zero-accent focus-visible:outline-solid focus-visible:outline-(length:--zero-stroke-thin) focus-visible:outline-zero-focus focus-visible:outline-offset-2"
+                  className="grid w-full gap-2 rounded-zero-box border-(length:--zero-stroke-thin) border-zero-line bg-zero-void p-4 text-start outline-none transition-colors duration-(--zero-dur-fast) hover:border-zero-accent focus-visible:outline-solid focus-visible:outline-(length:--zero-stroke-thin) focus-visible:outline-zero-focus focus-visible:outline-offset-2"
                 >
                   <span className="flex items-center justify-between gap-3">
                     <span className="flex items-center gap-2">

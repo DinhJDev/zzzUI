@@ -18,7 +18,7 @@ import { cn } from "@/lib/zero/cn";
 const codeBlockVariants = cva(
   [
     "group/code-block relative flex w-full min-w-0 flex-col overflow-hidden",
-    "border-(length:--zero-stroke) bg-zero-void text-zero-text",
+    "rounded-zero-box border-(length:--zero-stroke) bg-zero-void text-zero-text",
     "has-[>[data-slot=code-block-content]:focus-visible]:border-zero-focus",
     "text-zero-sm data-[size=sm]:text-zero-xs",
   ],

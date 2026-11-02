@@ -13,7 +13,7 @@ import { cn } from "@/lib/zero/cn";
 
 const itemVariants = cva(
   [
-    "group/item flex flex-wrap items-center gap-4 outline-none",
+    "group/item rounded-zero-box flex flex-wrap items-center gap-4 outline-none",
     "transition-colors duration-(--zero-dur-fast) ease-(--zero-ease-out)",
     "[a]:hover:bg-zero-raised focus-visible:outline-solid focus-visible:outline-(length:--zero-stroke-thin) focus-visible:outline-zero-focus focus-visible:-outline-offset-2",
   ],
@@ -22,7 +22,7 @@ const itemVariants = cva(
       variant: {
         default: "",
         outline:
-          "border-(length:--zero-stroke-thin) border-zero-line bg-zero-surface",
+          "rounded-zero-box border-(length:--zero-stroke-thin) border-zero-line bg-zero-surface",
         muted: "bg-zero-raised [a]:hover:bg-zero-lifted",
       },
       size: {
@@ -113,7 +113,7 @@ const itemMediaVariants = cva(
         /** An icon in a small slanted black well. */
         icon: "slab slab-cut-both w-[calc(var(--height-zero-md)*(1+tan(var(--zero-slant))))] text-zero-text-2 [--slab-fill:var(--color-zero-void)] [--slab-h:var(--height-zero-md)] [--slab-line:var(--color-zero-line)] [--slab-o:var(--zero-stroke-thin)] [--slab-px:0px] [&_svg]:size-5",
         image:
-          "size-12 overflow-hidden border-(length:--zero-stroke) border-zero-ink [&_img]:size-full [&_img]:object-cover",
+          "size-12 overflow-hidden rounded-zero-control border-(length:--zero-stroke) border-zero-ink [&_img]:size-full [&_img]:object-cover",
       },
     },
     defaultVariants: { variant: "default" },

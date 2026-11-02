@@ -323,7 +323,7 @@ function SidebarInset({
       className: cn(
         "relative flex min-w-0 flex-1 flex-col",
         // beside an inset sidebar the page is a panel set into the black ground
-        "md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:border-(length:--zero-stroke) md:peer-data-[variant=inset]:border-zero-ink md:peer-data-[variant=inset]:bg-zero-ground md:peer-data-[variant=inset]:outline-(length:--zero-stroke-thin) md:peer-data-[variant=inset]:outline-zero-line",
+        "md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:rounded-zero-box md:peer-data-[variant=inset]:border-(length:--zero-stroke) md:peer-data-[variant=inset]:border-zero-ink md:peer-data-[variant=inset]:bg-zero-ground md:peer-data-[variant=inset]:outline-(length:--zero-stroke-thin) md:peer-data-[variant=inset]:outline-zero-line",
         "md:peer-data-[variant=inset]:peer-data-[side=left]:ms-0 md:peer-data-[variant=inset]:peer-data-[side=right]:me-0",
         className,
       ),

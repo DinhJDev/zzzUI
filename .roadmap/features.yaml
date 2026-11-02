@@ -761,6 +761,12 @@ features:
     completedAt: 2026-10-26
     shippedIn: v0.2.1
     note: '地基里三个强调色预设(lime 默认、cyan、magenta),在 <html> 或任意元素上写 data-zero-accent 即可;按含义挑色,避开焦点黄、危险红和五档稀有度的色相,墨黑字在上面都 ≥7:1。预设同时设 --zero-accent(宿主 inline 主题的工具类读它)与 --color-zero-accent(组件读它)。AccentSwitch 是一组斜切色块的单选组,只记住用户真正做出的选择;AccentScript 放在 <head> 里在首帧前套用。站点顶栏带一个。圆角不做切换(切角是规矩),方角用 --zero-slant: 0deg。'
+  - id: corner-presets
+    title: 圆角预设(从斜切直角到胶囊五档)
+    area: 地基
+    status: done
+    completedAt: 2026-11-02
+    note: '作者 2026-11-02 提出:原作的角几乎都是圆的,希望像其他组件库一样整体圆角分档可调。作者定:圆角档位取代斜切(不叠加),默认保持直角斜切。data-zero-radius 写在 <html> 或任意元素上:none(默认,斜切)、sm 4、md 8、lg 14、full(斜切块变胶囊);面板、卡片、表格用另一档 --zero-radius-box(4/10/16/20),不会变成胶囊。圆角档把 --zero-slant 设为 0。斜切块的三层改为各自带一圈与内缩同宽的透明边框、背景裁到 padding-box(边框内弧 = 外半径减边框宽),描边在圆角处也等宽;默认档逐像素不变。panel 工具类与 42 处边框盒子(组件、区块、示例、站点)接上 rounded-zero-box;标签页与开关里滑动的那块用 --slab-r 与外框同心。工作台加五档切换,主题指南加一节与现场示例。头像等天生圆形的不变,图标仍是切角。'
   - id: accent-picker
     title: 强调色扩充到十二种与取色器(Accent picker)
     area: 地基

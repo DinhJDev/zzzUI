@@ -169,7 +169,7 @@ function RadialMenuItem({
       onPointerEnter={() => setActive(i)}
       onClick={() => !disabled && choose(value)}
       className={cn(
-        "absolute grid size-14 -translate-x-1/2 -translate-y-1/2 -skew-x-(--zero-slant) place-items-center bg-zero-raised text-zero-text-2",
+        "rounded-zero-box absolute grid size-14 -translate-x-1/2 -translate-y-1/2 -skew-x-(--zero-slant) place-items-center bg-zero-raised text-zero-text-2",
         "shadow-[inset_0_0_0_var(--zero-stroke-thin)_var(--color-zero-line)]",
         "transition-[background-color,color,scale] duration-(--zero-dur-fast) ease-(--zero-ease-out)",
         "data-active:scale-110 data-active:bg-zero-accent data-active:text-zero-ink data-active:shadow-none",

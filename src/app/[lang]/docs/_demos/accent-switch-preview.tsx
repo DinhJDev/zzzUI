@@ -23,7 +23,7 @@ export default function AccentSwitchPreview() {
       <div
         ref={box}
         data-zero-accent="lime"
-        className="grid gap-5 border-(length:--zero-stroke) border-zero-ink bg-zero-surface p-5"
+        className="grid gap-5 rounded-zero-box border-(length:--zero-stroke) border-zero-ink bg-zero-surface p-5"
       >
         <div className="flex flex-wrap items-center gap-3">
           <Button>Take the job</Button>

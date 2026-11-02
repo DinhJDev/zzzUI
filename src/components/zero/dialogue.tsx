@@ -80,7 +80,7 @@ function Dialogue({
         data-typing={done ? undefined : ""}
         onKeyDown={pick}
         className={cn(
-          "group/dialogue relative grid gap-4 border-zero-accent border-t-(length:--zero-stroke-thick) bg-zero-void bg-(image:--zero-hatch) px-6 pt-7 pb-5",
+          "group/dialogue relative grid rounded-zero-box gap-4 border-zero-accent border-t-(length:--zero-stroke-thick) bg-zero-void bg-(image:--zero-hatch) px-6 pt-7 pb-5",
           className,
         )}
         {...props}

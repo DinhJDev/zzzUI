@@ -74,10 +74,13 @@
   --height-zero-lg: 3.25rem; /* 52 */
 
   /* ── Radius ─────────────────────────────────────────────────────────────
-   * Corners are cut, not rounded. The only radius is for things that are round by nature
-   * (avatars, dots). */
+   * By default corners are cut, not rounded; a corner preset (below) rounds them instead.
+   * control: slabs (buttons, inputs, tabs, badges); box: panels, cards, tables, alerts.
+   * round: things round by nature (avatars, dots), whatever the preset. */
   --radius-zero-none: 0;
   --radius-zero-round: 9999px;
+  --radius-zero-control: var(--zero-radius);
+  --radius-zero-box: var(--zero-radius-box);
 
   /* ── Layers ─────────────────────────────────────────────────────────── */
   --z-index-zero-raised: 1;
@@ -105,6 +108,12 @@
    * Measured from the vertical; a slab's cut is its height × tan(slant). */
   --zero-slant: 14deg;
   --zero-tilt: -6deg; /* big display lettering is rotated, not just italic */
+
+  /* ── Corners ──────────────────────────────────────────────────────────
+   * Rounding for slabs (--zero-radius) and for boxes (--zero-radius-box). None by default: the
+   * corners are cut on the slant. Set them through a corner preset, not one by one. */
+  --zero-radius: 0px;
+  --zero-radius-box: 0px;
 
   /* ── Texture ─────────────────────────────────────────────────────────
    * A fine diagonal hatching laid over dark fills, running with the slant. Its pitch (6px) is
@@ -215,4 +224,53 @@
 [data-zero-accent="orchid"] {
   --zero-accent: var(--zero-accent-orchid);
   --color-zero-accent: var(--zero-accent-orchid);
+}
+
+/* ── Corner presets ──────────────────────────────────────────────────────
+ * From cut to round: set data-zero-radius on <html> for the whole page, or on any element for
+ * what is inside it. "none" is zzzUI's own look, corners cut on the slant. The others round the
+ * corners instead of cutting them, so they set the slant to 0, and firmly (!important): a slant
+ * set anywhere else, inline included, would leave a slab rounded at one end and cut at the other.
+ * A slab becomes a rounded block and "full" a capsule. Boxes (panels, cards) round less steeply
+ * and never become capsules.
+ * A preset sets both names a radius goes by, as the accent presets do: --zero-radius, the raw value
+ * the slab reads and a host project's Tailwind utilities read, and --radius-zero-control, which
+ * this project's utilities read. */
+:where([data-zero-radius]) {
+  --radius-zero-control: var(--zero-radius);
+  --radius-zero-box: var(--zero-radius-box);
+}
+
+[data-zero-radius="none"] {
+  --zero-slant: 14deg;
+  --zero-radius: 0px;
+  --zero-radius-box: 0px;
+}
+
+[data-zero-radius="sm"] {
+  /* biome-ignore lint/complexity/noImportantStyles: a rounded preset must win over any slant, inline included */
+  --zero-slant: 0deg !important;
+  --zero-radius: 4px;
+  --zero-radius-box: 4px;
+}
+
+[data-zero-radius="md"] {
+  /* biome-ignore lint/complexity/noImportantStyles: a rounded preset must win over any slant, inline included */
+  --zero-slant: 0deg !important;
+  --zero-radius: 8px;
+  --zero-radius-box: 10px;
+}
+
+[data-zero-radius="lg"] {
+  /* biome-ignore lint/complexity/noImportantStyles: a rounded preset must win over any slant, inline included */
+  --zero-slant: 0deg !important;
+  --zero-radius: 14px;
+  --zero-radius-box: 16px;
+}
+
+[data-zero-radius="full"] {
+  /* biome-ignore lint/complexity/noImportantStyles: a rounded preset must win over any slant, inline included */
+  --zero-slant: 0deg !important;
+  --zero-radius: 9999px;
+  --zero-radius-box: 20px;
 }

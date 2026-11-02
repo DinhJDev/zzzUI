@@ -14,7 +14,7 @@ const log = Array.from({ length: 24 }, (_, index) => {
 
 export default function ScrollAreaLog() {
   return (
-    <ScrollArea className="h-64 w-full max-w-xs border-(length:--zero-stroke-thin) border-zero-line bg-zero-void">
+    <ScrollArea className="h-64 w-full max-w-xs rounded-zero-box border-(length:--zero-stroke-thin) border-zero-line bg-zero-void">
       <ol className="grid gap-2 p-4 font-medium font-zero-text text-zero-sm text-zero-text-2">
         {log.map((line) => (
           <li key={line}>{line}</li>

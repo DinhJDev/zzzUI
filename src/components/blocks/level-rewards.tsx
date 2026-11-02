@@ -104,7 +104,7 @@ export function LevelRewards({
     <section
       aria-labelledby={header ? "rank-title" : undefined}
       aria-label={header ? undefined : "Courier rank"}
-      className="grid w-full max-w-3xl border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch)"
+      className="grid w-full max-w-3xl overflow-hidden rounded-zero-box border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch)"
     >
       {header ? (
         <header className="flex flex-wrap items-end justify-between gap-4 bg-zero-void px-6 pt-6 pb-5">

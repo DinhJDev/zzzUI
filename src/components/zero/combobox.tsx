@@ -217,7 +217,7 @@ function ComboboxChips({
     <ComboboxPrimitive.InputGroup
       data-slot="combobox-chips"
       className={cn(
-        "flex min-h-(--height-zero-md) w-full min-w-0 cursor-text items-center border-(length:--zero-stroke) border-zero-line bg-zero-void p-1",
+        "flex min-h-(--height-zero-md) w-full min-w-0 cursor-text items-center rounded-zero-box border-(length:--zero-stroke) border-zero-line bg-zero-void p-1",
         "hover:not-has-focus-visible:border-zero-text-3 has-focus-visible:border-zero-focus",
         "has-aria-invalid:border-zero-danger has-disabled:pointer-events-none has-disabled:bg-zero-raised",
         className,

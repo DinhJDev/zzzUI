@@ -124,7 +124,7 @@ export function JobBoard() {
   return (
     <section
       aria-label="Job board"
-      className="grid min-w-0 border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch) outline-(length:--zero-stroke-thin) outline-zero-line outline-solid"
+      className="grid min-w-0 overflow-hidden rounded-zero-box border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch) outline-(length:--zero-stroke-thin) outline-zero-line outline-solid"
     >
       <header className="flex items-center justify-between gap-4 bg-zero-void px-5 py-4">
         <h2 className="rotate-(--zero-tilt) font-black font-zero text-zero-xl italic">

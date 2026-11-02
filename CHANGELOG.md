@@ -6,6 +6,18 @@ All notable changes to zzzUI are documented here. The format is based on
 
 ## [Unreleased]
 
+### Added
+
+- **Corner presets** — set `data-zero-radius` on `<html>` (or on any element
+  for what is inside it) to go from cut to round in five steps: `none`, the
+  default, keeps the corners cut on the slant; `sm`, `md` and `lg` round them
+  instead; `full` turns buttons, inputs, tabs and badges into capsules. A
+  rounded preset replaces the cut (it sets the slant to 0); panels, cards,
+  tables and alerts round with it, less steeply, through
+  `--zero-radius-box`, and outlines and focus frames follow the curve. New
+  utilities `rounded-zero-control` and `rounded-zero-box`, and a `--slab-r`
+  input for a slab nested in another. Nothing changes unless a preset is set.
+
 ## [0.2.2] - 2026-10-27
 
 Charts, and the site in Chinese: fifty-nine charts in a section of their own,

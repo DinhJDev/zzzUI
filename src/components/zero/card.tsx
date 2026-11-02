@@ -37,7 +37,7 @@ function Card({
       data-slot="card"
       data-rarity={rarity}
       className={cn(
-        "flex flex-col overflow-hidden border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch) text-zero-text",
+        "flex flex-col overflow-hidden rounded-zero-box border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch) text-zero-text",
         "[&>img:first-child]:w-full [&>img:first-child]:object-cover",
         rarity && cn("border-t-(length:--zero-stroke-thick)", rarities[rarity]),
         interactive &&

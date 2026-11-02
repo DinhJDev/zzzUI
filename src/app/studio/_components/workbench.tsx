@@ -92,6 +92,7 @@ function Dial({
   min,
   max,
   step,
+  disabled,
   onChange,
 }: {
   label: string;
@@ -100,6 +101,7 @@ function Dial({
   min: number;
   max: number;
   step: number;
+  disabled?: boolean;
   onChange: (value: number) => void;
 }) {
   return (
@@ -116,6 +118,7 @@ function Dial({
         max={max}
         step={step}
         value={value}
+        disabled={disabled}
         onValueChange={(next) => onChange(next as number)}
         aria-label={label}
       />
@@ -130,6 +133,9 @@ const accents = {
   amber: "#ffb020",
   magenta: "#ff5cae",
 } as const;
+
+/** The corner presets (tokens.css): cut on the slant, then rounder and rounder. */
+const corners = ["none", "sm", "md", "lg", "full"] as const;
 
 /** The timings the speed dial scales, in ms at 1×. */
 const timings = {
@@ -170,6 +176,7 @@ export function Workbench() {
   const [stroke, setStroke] = useState(3);
   const [speed, setSpeed] = useState(1);
   const [accent, setAccent] = useState<keyof typeof accents>("lime");
+  const [corner, setCorner] = useState<(typeof corners)[number]>("none");
   const [copied, setCopied] = useState(false);
   const tuned = tokens(slant, stroke, speed, accent);
   // the export is for a host project, where the registry declares each colour once as a raw
@@ -179,8 +186,18 @@ export function Workbench() {
       ([name, value]) =>
         `  ${name.replace(/^--color-zero-/, "--zero-")}: ${value};`,
     )
-    .join("\n")}\n}\n`;
+    .join("\n")}\n}\n${
+    corner === "none"
+      ? ""
+      : `/* corners: data-zero-radius="${corner}" on <html> */\n`
+  }`;
   // on the root, so popups (portalled to the body) are tuned too
+  useEffect(() => {
+    const root = document.documentElement;
+    if (corner === "none") root.removeAttribute("data-zero-radius");
+    else root.setAttribute("data-zero-radius", corner);
+    return () => root.removeAttribute("data-zero-radius");
+  }, [corner]);
   useEffect(() => {
     const root = document.documentElement;
     for (const [name, value] of Object.entries(tuned))
@@ -200,9 +217,11 @@ export function Workbench() {
           <span className="ml-3 text-zero-text-3">studio</span>
         </p>
         <div className="ml-auto flex flex-wrap items-center gap-6">
+          {/* a rounded corner preset replaces the cut, so the slant has nothing to turn */}
           <Dial
             label="Slant"
-            value={slant}
+            value={corner === "none" ? slant : 0}
+            disabled={corner !== "none"}
             unit="°"
             min={0}
             max={30}
@@ -245,10 +264,25 @@ export function Workbench() {
               </ToggleGroupItem>
             ))}
           </ToggleGroup>
+          <ToggleGroup
+            size="sm"
+            variant="secondary"
+            value={[corner]}
+            onValueChange={(next) =>
+              next[0] && setCorner(next[0] as (typeof corners)[number])
+            }
+            aria-label="Corners"
+          >
+            {corners.map((name) => (
+              <ToggleGroupItem key={name} value={name}>
+                {name}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
           <Button
             size="sm"
             variant="secondary"
-            disabled={Object.keys(tuned).length === 0}
+            disabled={Object.keys(tuned).length === 0 && corner === "none"}
             onClick={() => {
               navigator.clipboard.writeText(css).then(() => {
                 setCopied(true);

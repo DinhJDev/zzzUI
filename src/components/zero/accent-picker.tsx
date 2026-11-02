@@ -81,7 +81,7 @@ function OwnColour({
           value={hex ?? (accent.startsWith("#") ? accent : "#cde31c")}
           onChange={(event) => take(event.target.value)}
           className={cn(
-            "h-(--height-zero-sm) w-12 shrink-0 cursor-pointer appearance-none border-(length:--zero-stroke-thin) border-zero-line bg-zero-void p-0.5 outline-none",
+            "h-(--height-zero-sm) w-12 shrink-0 cursor-pointer appearance-none rounded-zero-control border-(length:--zero-stroke-thin) border-zero-line bg-zero-void p-0.5 outline-none",
             "[&::-moz-color-swatch]:border-none [&::-webkit-color-swatch]:border-none [&::-webkit-color-swatch-wrapper]:p-0",
             "focus-visible:outline-solid focus-visible:outline-(length:--zero-stroke-thin) focus-visible:outline-zero-focus focus-visible:outline-offset-2",
           )}

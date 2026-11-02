@@ -30,7 +30,7 @@ function Menubar({ className, ...props }: MenubarPrimitive.Props) {
     <MenubarPrimitive
       data-slot="menubar"
       className={cn(
-        "flex w-fit items-center gap-0.5 bg-zero-void p-(--zero-inset)",
+        "flex w-fit items-center gap-0.5 rounded-zero-box bg-zero-void p-(--zero-inset)",
         className,
       )}
       {...props}

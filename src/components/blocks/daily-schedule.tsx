@@ -93,7 +93,7 @@ export function DailySchedule() {
               key={shift.id}
               aria-current={isNow ? "time" : undefined}
               className={
-                "grid content-start gap-3 border-(length:--zero-stroke) border-zero-ink bg-zero-surface p-4 " +
+                "grid content-start gap-3 rounded-zero-box border-(length:--zero-stroke) border-zero-ink bg-zero-surface p-4 " +
                 (isNow
                   ? "outline-(length:--zero-stroke-thin) outline-solid outline-zero-focus outline-offset-2"
                   : past

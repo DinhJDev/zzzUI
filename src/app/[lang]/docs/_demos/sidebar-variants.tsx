@@ -39,7 +39,7 @@ export default function SidebarVariants() {
         <ToggleGroupItem value="inset">Inset</ToggleGroupItem>
       </ToggleGroup>
       {/* A box instead of a whole page: the sidebar's container is absolute here, not fixed. */}
-      <SidebarProvider className="relative h-80 min-h-0 w-full overflow-hidden border-(length:--zero-stroke-thin) border-zero-line">
+      <SidebarProvider className="relative h-80 min-h-0 w-full overflow-hidden rounded-zero-box border-(length:--zero-stroke-thin) border-zero-line">
         <Sidebar
           variant={variant}
           collapsible="icon"

@@ -39,7 +39,7 @@ export function IconSheet() {
       {set.map(([name, Icon]) => (
         <figure
           key={name}
-          className="grid gap-3 border-(length:--zero-stroke-thin) border-zero-line bg-zero-void p-3"
+          className="grid gap-3 rounded-zero-box border-(length:--zero-stroke-thin) border-zero-line bg-zero-void p-3"
         >
           <div className="relative aspect-square w-full">
             <Grid />
@@ -49,7 +49,7 @@ export function IconSheet() {
             <Icon className="size-4" />
             <Icon className="size-5" />
             <Icon className="size-6" />
-            <span className="bg-zero-accent p-1 text-zero-text">
+            <span className="rounded-zero-box bg-zero-accent p-1 text-zero-text">
               <Icon outline className="size-6" />
             </span>
           </div>

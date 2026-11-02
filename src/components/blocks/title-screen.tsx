@@ -40,7 +40,7 @@ export function TitleScreen({ onChoose }: { onChoose?: (id: string) => void }) {
   return (
     <section
       aria-label="Title screen"
-      className="@container relative grid min-h-[34rem] w-full max-w-6xl grid-rows-[1fr_auto] overflow-hidden border-(length:--zero-stroke) border-zero-ink"
+      className="@container relative grid min-h-[34rem] w-full max-w-6xl grid-rows-[1fr_auto] overflow-hidden rounded-zero-box border-(length:--zero-stroke) border-zero-ink"
       style={{
         // a backdrop: the accent low on the horizon, a far grid, the dark
         background:
@@ -89,7 +89,7 @@ export function TitleScreen({ onChoose }: { onChoose?: (id: string) => void }) {
         </div>
         <aside
           aria-label="News"
-          className="grid gap-2 border-zero-accent border-s-(length:--zero-stroke-thick) bg-[rgb(0_0_0/0.6)] p-4"
+          className="grid gap-2 rounded-zero-box border-zero-accent border-s-(length:--zero-stroke-thick) bg-[rgb(0_0_0/0.6)] p-4"
         >
           <Badge className="w-fit">New</Badge>
           <p className="font-black font-zero text-zero-lg italic">

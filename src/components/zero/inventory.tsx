@@ -95,7 +95,7 @@ function Inventory({
       style={{ "--inventory-columns": columns, ...style } as CSSProperties}
       className={cn(
         // columns of one slot each, narrowing when there is no room; the slots fill them
-        "grid w-fit max-w-full grid-cols-[repeat(var(--inventory-columns),minmax(0,var(--zero-slot)))] gap-1.5 [&>[data-slot=inventory-slot]]:w-auto",
+        "rounded-zero-box grid w-fit max-w-full grid-cols-[repeat(var(--inventory-columns),minmax(0,var(--zero-slot)))] gap-1.5 [&>[data-slot=inventory-slot]]:w-auto",
         className,
       )}
       {...props}
@@ -129,7 +129,7 @@ function InventorySlot({
       data-empty={empty ? "" : undefined}
       aria-pressed={selected}
       className={cn(
-        "relative grid aspect-square w-(--zero-slot) place-items-center overflow-hidden bg-zero-void outline-none",
+        "rounded-zero-box relative grid aspect-square w-(--zero-slot) place-items-center overflow-hidden bg-zero-void outline-none",
         "shadow-[inset_0_0_0_var(--zero-stroke-thin)_var(--color-zero-line)]",
         "transition-[background-color,outline-color] duration-(--zero-dur-fast) ease-(--zero-ease-out)",
         "hover:bg-zero-surface data-empty:bg-(image:--zero-hatch)",

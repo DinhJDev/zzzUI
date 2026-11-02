@@ -88,7 +88,7 @@ function RewardTier({
       data-state={state}
       data-current={current ? "" : undefined}
       className={cn(
-        "group/tier grid grid-cols-[4.5rem_1fr] items-center gap-x-4 gap-y-3 bg-zero-surface py-3 ps-3 pe-4 sm:grid-cols-[4.5rem_1fr_auto]",
+        "group/tier rounded-zero-box grid grid-cols-[4.5rem_1fr] items-center gap-x-4 gap-y-3 bg-zero-surface py-3 ps-3 pe-4 sm:grid-cols-[4.5rem_1fr_auto]",
         "shadow-[inset_0_0_0_var(--zero-stroke-thin)_var(--color-zero-line)]",
         "data-[state=ready]:shadow-[inset_var(--zero-stroke-thick)_0_0_var(--color-zero-accent),inset_0_0_0_var(--zero-stroke-thin)_var(--color-zero-line)]",
         "data-current:bg-zero-raised data-[state=locked]:bg-zero-ground",
@@ -102,7 +102,7 @@ function RewardTier({
       <span
         aria-hidden
         className={cn(
-          "grid h-12 -skew-x-(--zero-slant) place-items-center bg-zero-void font-black font-zero text-zero-xl italic tabular-nums",
+          "rounded-zero-box grid h-12 -skew-x-(--zero-slant) place-items-center bg-zero-void font-black font-zero text-zero-xl italic tabular-nums",
           "text-zero-text-3 group-data-[state=ready]/tier:text-zero-accent group-data-current/tier:text-zero-text",
         )}
       >

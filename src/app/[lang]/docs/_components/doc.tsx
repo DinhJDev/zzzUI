@@ -47,7 +47,7 @@ export function DocSection({
 
 export function Prose({ children }: { children: ReactNode }) {
   return (
-    <div className="grid max-w-2xl gap-3 font-medium text-zero-md text-zero-text-2 leading-relaxed [&_code]:bg-zero-raised [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.85em] [&_code]:text-zero-text [&_strong]:text-zero-text [&_a]:font-bold [&_a]:text-zero-accent [&_a]:underline-offset-4 [&_a]:outline-none [&_a:hover]:underline [&_a:focus-visible]:underline [&_a:focus-visible]:outline-solid [&_a:focus-visible]:outline-(length:--zero-stroke-thin) [&_a:focus-visible]:outline-zero-focus [&_a:focus-visible]:outline-offset-2">
+    <div className="grid max-w-2xl gap-3 font-medium text-zero-md text-zero-text-2 leading-relaxed [&_code]:rounded-[min(var(--zero-radius-box),0.25rem)] [&_code]:bg-zero-raised [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.85em] [&_code]:text-zero-text [&_strong]:text-zero-text [&_a]:font-bold [&_a]:text-zero-accent [&_a]:underline-offset-4 [&_a]:outline-none [&_a:hover]:underline [&_a:focus-visible]:underline [&_a:focus-visible]:outline-solid [&_a:focus-visible]:outline-(length:--zero-stroke-thin) [&_a:focus-visible]:outline-zero-focus [&_a:focus-visible]:outline-offset-2">
       {children}
     </div>
   );
@@ -102,7 +102,7 @@ export function PropsTable({
           })}
           // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling region must be reachable from the keyboard
           tabIndex={0}
-          className="overflow-x-auto border-(length:--zero-stroke-thin) border-zero-line outline-none focus-visible:outline-solid focus-visible:outline-(length:--zero-stroke-thin) focus-visible:outline-zero-focus focus-visible:-outline-offset-2"
+          className="overflow-x-auto rounded-zero-box border-(length:--zero-stroke-thin) border-zero-line outline-none focus-visible:outline-solid focus-visible:outline-(length:--zero-stroke-thin) focus-visible:outline-zero-focus focus-visible:-outline-offset-2"
         >
           <table className="w-full min-w-[36rem] border-collapse text-left text-zero-sm">
             <thead className="bg-zero-void font-bold font-zero text-zero-text-3 text-zero-xs uppercase italic tracking-[0.08em]">

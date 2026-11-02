@@ -36,7 +36,7 @@ const jobs = [
 export default function SidebarApp() {
   return (
     // A box instead of a whole page: the sidebar's container is absolute here, not fixed.
-    <SidebarProvider className="relative h-[26rem] min-h-0 w-full overflow-hidden border-(length:--zero-stroke-thin) border-zero-line">
+    <SidebarProvider className="relative h-[26rem] min-h-0 w-full overflow-hidden rounded-zero-box border-(length:--zero-stroke-thin) border-zero-line">
       <Sidebar collapsible="icon" className="absolute h-full">
         <SidebarHeader>
           <div className="flex items-center gap-3 px-3 py-2">

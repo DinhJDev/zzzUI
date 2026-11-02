@@ -4,18 +4,24 @@ import { JsonLd } from "@/lib/seo/json-ld";
 import { guideGraph } from "@/seo/graph";
 import { metadataFor } from "@/seo/site";
 import { CodeBlock } from "../../_components/code-block";
+import { Demo } from "../../_components/demo";
 import {
   DocHeader,
   DocSection,
   PropsTable,
   Prose,
 } from "../../_components/doc";
+import CornerPresets from "../../_demos/corner-presets";
 
 export const generateMetadata = metadataFor("/docs/guides/theme-tokens");
 
 const slant = `:root {
   --zero-slant: 8deg; /* a gentler cut than the default 14deg */
 }`;
+
+const corners = `<html lang="en" data-zero-radius="md">
+  …
+</html>`;
 
 const accent = `:root {
   --zero-accent: #2ee6d6;
@@ -48,8 +54,8 @@ export default async function ThemeTokensGuide({ params }: LangProps) {
           zh: "用设计 token 定制 zzzUI 主题",
         })}
         lead={pick({
-          en: "zzzUI's look comes from a handful of tokens: one slant angle, three outline weights, one accent and a set of timings. Override them on :root in your own stylesheet and every component follows, with nothing else to edit.",
-          zh: "zzzUI 是基于 shadcn、仅暗色的组件库，外观由少数几个设计 token 决定：一个斜切角度、三档描边粗细、一种强调色和一组动效时长。自定义主题时，只需在自己样式表的 :root 中覆盖这些值，所有组件都会随之改变，无需修改其他代码。",
+          en: "zzzUI's look comes from a handful of tokens: one slant angle, three outline weights, one accent and a set of timings, with presets for the corners and the accent. Override them on :root in your own stylesheet and every component follows, with nothing else to edit.",
+          zh: "zzzUI 是基于 shadcn、仅暗色的组件库，外观由少数几个设计 token 决定：一个斜切角度、三档描边粗细、一种强调色和一组动效时长，圆角和强调色另有预设可选。自定义主题时，只需在自己样式表的 :root 中覆盖这些值，所有组件都会随之改变，无需修改其他代码。",
         })}
       />
 
@@ -173,6 +179,65 @@ export default async function ThemeTokensGuide({ params }: LangProps) {
           })}
         </Prose>
         <CodeBlock code={slant} lang="css" title="globals.css" />
+      </DocSection>
+
+      <DocSection
+        id="corners"
+        title={pick({
+          en: "Round the corners with a preset",
+          zh: "用预设把切角改为圆角",
+        })}
+      >
+        <Prose>
+          {pick({
+            en: (
+              <>
+                <p>
+                  By default zzzUI cuts its corners on the slant. For a softer
+                  look, set a corner preset with <code>data-zero-radius</code>{" "}
+                  on <code>&lt;html&gt;</code>, or on any element to change only
+                  what is inside it: <code>none</code> (the default, cut on the
+                  slant), <code>sm</code>, <code>md</code>, <code>lg</code> or{" "}
+                  <code>full</code>, which turns buttons, inputs, tabs and
+                  badges into capsules.
+                </p>
+                <p>
+                  A rounded preset replaces the cut rather than adding to it: it
+                  sets the slant to 0 and rounds every slab. Panels, cards and
+                  tables round with it, less steeply, so they never become
+                  capsules. Outlines and the focus frame follow the curve.
+                  Things round by nature, such as avatars, stay round, and icons
+                  keep their cut corners.
+                </p>
+              </>
+            ),
+            zh: (
+              <>
+                <p>
+                  zzzUI 默认在斜切角度上切出棱角。想要更柔和的外观，可以在{" "}
+                  <code>&lt;html&gt;</code> 上设置圆角预设{" "}
+                  <code>data-zero-radius</code>
+                  ；设在其他元素上，则只改变该元素内部。可选值为{" "}
+                  <code>none</code>（默认，斜切）、<code>sm</code>、
+                  <code>md</code>、<code>lg</code> 和 <code>full</code>；选{" "}
+                  <code>full</code>{" "}
+                  时，按钮、输入框、标签页和徽章都会变成胶囊形。
+                </p>
+                <p>
+                  圆角预设会取代斜切，而不是与斜切叠加：它把斜切角度设为
+                  0，所有斜切块都改为圆角。面板、卡片和表格也随之变圆，但幅度更小，不会变成胶囊形。描边和焦点框都会沿圆角走。头像这类本来就是圆形的元素保持不变，图标也仍保留切角。
+                </p>
+              </>
+            ),
+          })}
+        </Prose>
+        <CodeBlock code={corners} lang="tsx" title="layout.tsx" />
+        <Demo
+          file="corner-presets"
+          title={pick({ en: "The presets side by side", zh: "各档预设对比" })}
+        >
+          <CornerPresets />
+        </Demo>
       </DocSection>
 
       <DocSection

@@ -5,7 +5,7 @@ export default function AspectRatioMap() {
     <div className="w-full max-w-md">
       <AspectRatio
         ratio={16 / 9}
-        className="border-(length:--zero-stroke) border-zero-ink"
+        className="rounded-zero-box border-(length:--zero-stroke) border-zero-ink"
       >
         {/* biome-ignore lint/performance/noImgElement: a small SVG sample, and the demo is copied into projects without next/image */}
         <img

@@ -116,7 +116,7 @@ function QuestionnaireChoice({
       data-slot="questionnaire-choice"
       className={cn(
         "group/choice relative flex min-h-(--height-zero-md) cursor-pointer items-start gap-3 px-4 py-3 text-start select-none",
-        "border-(length:--zero-stroke-thin) border-zero-line bg-zero-surface",
+        "rounded-zero-box border-(length:--zero-stroke-thin) border-zero-line bg-zero-surface",
         "transition-colors duration-(--zero-dur-fast) ease-(--zero-ease-out) hover:bg-zero-raised",
         "has-[>input:focus-visible]:border-zero-focus data-checked:border-zero-accent data-checked:bg-zero-raised data-invalid:border-zero-danger",
         "data-disabled:pointer-events-none data-disabled:text-zero-text-3",

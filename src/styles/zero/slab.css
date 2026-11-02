@@ -11,6 +11,11 @@
  * With no gap, the fill sits directly inside the outline. The focus frame opens a gap in ink, so
  * the frame reads against any fill, the accent included.
  *
+ * Corners: a corner preset (tokens.css) sets the slant to 0 and --zero-radius above it, and the
+ * slab rounds its corners instead. Each layer keeps the outer box and wears a transparent border
+ * as wide as its inset, its background clipped inside it: the inner curve of a border is the outer
+ * radius less the border, so the outline stays even around a rounded corner too.
+ *
  * Inputs, all custom properties on the element, all optional except --slab-h:
  *   --slab-h          height; the cut is --slab-h × tan(slant)
  *   --slab-o          outline weight                     var(--zero-stroke)
@@ -21,6 +26,7 @@
  *   --slab-hatch      a texture over the fill             none
  *   --slab-line       outline colour                      var(--color-zero-ink)
  *   --slab-ink        text colour                         var(--color-zero-text)
+ *   --slab-r          corner radius                       var(--zero-radius)
  *   --slab-cs / --slab-ce   1 cuts the start / end edge, 0 keeps it square (default: end cut).
  *                     Set them with slab-cut-start, slab-cut-end, slab-cut-both, slab-cut-none.
  *
@@ -70,6 +76,10 @@
   syntax: "*";
   inherits: false;
 }
+@property --slab-r {
+  syntax: "*";
+  inherits: false;
+}
 @property --slab-cs {
   syntax: "*";
   inherits: false;
@@ -98,12 +108,14 @@
   --_ce: var(--slab-ce, 1);
   --_t: tan(var(--zero-slant));
   --_cut: calc(var(--slab-h) * var(--_t));
+  --_r: var(--slab-r, var(--zero-radius));
 
   position: relative;
   isolation: isolate;
   height: var(--slab-h);
   padding-inline: calc(var(--slab-px, 1rem) + var(--_cs) * var(--_cut) * 0.5)
     calc(var(--slab-px, 1rem) + var(--_ce) * var(--_cut) * 0.5);
+  border-radius: var(--_r);
   background-color: var(--slab-line, var(--color-zero-ink));
   color: var(--slab-ink, var(--color-zero-text));
   clip-path: polygon(
@@ -123,6 +135,11 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
+    box-sizing: border-box;
+    border: var(--_d) solid transparent;
+    border-radius: var(--_r);
+    background-clip: padding-box;
+    background-origin: border-box;
     clip-path: polygon(
       calc(
           var(--_cs) *
@@ -159,7 +176,7 @@
 
   &::before {
     --_d: var(--_o);
-    background: var(--_gap-fill);
+    background-color: var(--_gap-fill);
   }
 
   &::after {

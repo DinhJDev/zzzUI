@@ -24,7 +24,7 @@ function PostCard({ className, ...props }: ComponentProps<"article">) {
     <article
       data-slot="post-card"
       className={cn(
-        "group/post relative flex flex-col overflow-hidden border-(length:--zero-stroke-thick) border-zero-ink bg-zero-surface text-zero-text",
+        "group/post relative flex flex-col overflow-hidden rounded-zero-box border-(length:--zero-stroke-thick) border-zero-ink bg-zero-surface text-zero-text",
         "outline-(length:--zero-stroke-thin) outline-transparent outline-offset-2",
         "transition-[translate,outline-color] duration-(--zero-dur-fast) ease-(--zero-ease-out)",
         "has-[a,button]:hover:-translate-y-1 has-[a,button]:hover:outline-solid has-[a,button]:hover:outline-zero-accent motion-reduce:hover:translate-y-0",

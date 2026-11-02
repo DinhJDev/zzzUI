@@ -62,7 +62,7 @@ export default async function GuidesPage({ params }: LangProps) {
             <li key={guide.href}>
               <Link
                 href={link(guide.href)}
-                className="group grid gap-1 border-(length:--zero-stroke-thin) border-zero-line bg-zero-void px-5 py-4 outline-none transition-colors duration-(--zero-dur-fast) hover:border-zero-accent focus-visible:outline-solid focus-visible:outline-(length:--zero-stroke-thin) focus-visible:outline-zero-focus focus-visible:outline-offset-2"
+                className="group grid gap-1 rounded-zero-box border-(length:--zero-stroke-thin) border-zero-line bg-zero-void px-5 py-4 outline-none transition-colors duration-(--zero-dur-fast) hover:border-zero-accent focus-visible:outline-solid focus-visible:outline-(length:--zero-stroke-thin) focus-visible:outline-zero-focus focus-visible:outline-offset-2"
               >
                 <span className="flex items-center justify-between gap-4 font-black font-zero text-zero-lg italic">
                   {pick(guide.title)}

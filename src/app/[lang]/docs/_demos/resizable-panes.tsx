@@ -14,7 +14,7 @@ function Pane({ name }: { name: string }) {
 
 export default function ResizablePanes() {
   return (
-    <div className="h-72 w-full max-w-xl border-(length:--zero-stroke-thin) border-zero-line bg-zero-void">
+    <div className="h-72 w-full max-w-xl rounded-zero-box border-(length:--zero-stroke-thin) border-zero-line bg-zero-void">
       <ResizablePanelGroup orientation="horizontal">
         <ResizablePanel defaultSize="30%" minSize="20%">
           <Pane name="Jobs" />

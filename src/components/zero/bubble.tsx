@@ -65,7 +65,7 @@ function BubbleContent({
       {
         className: cn(
           "w-fit max-w-full min-w-0 px-4 py-2.5 font-medium font-zero-text text-zero-md leading-relaxed wrap-break-word",
-          "bg-(--bubble-fill) text-(--bubble-ink) border-(length:--zero-stroke-thin) border-(--bubble-line,transparent)",
+          "rounded-zero-box bg-(--bubble-fill) text-(--bubble-ink) border-(length:--zero-stroke-thin) border-(--bubble-line,transparent)",
           // the corner nearest the speaker, cut at 45° (not on an outlined box: the cut would take its border)
           "[--bubble-cut:0.75rem] not-in-data-[variant=outline]:not-in-data-[variant=danger]:not-in-data-[variant=ghost]:[clip-path:polygon(0_0,100%_0,100%_100%,var(--bubble-cut)_100%,0_calc(100%-var(--bubble-cut)))]",
           "not-in-data-[variant=outline]:not-in-data-[variant=danger]:not-in-data-[variant=ghost]:in-data-[align=end]:[clip-path:polygon(0_0,100%_0,100%_calc(100%-var(--bubble-cut)),calc(100%-var(--bubble-cut))_100%,0_100%)]",

@@ -13,7 +13,7 @@ function Table({ className, ...props }: ComponentProps<"table">) {
   return (
     <div
       data-slot="table-container"
-      className="relative w-full overflow-x-auto border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch)"
+      className="relative w-full overflow-x-auto rounded-zero-box border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch)"
     >
       <table
         data-slot="table"

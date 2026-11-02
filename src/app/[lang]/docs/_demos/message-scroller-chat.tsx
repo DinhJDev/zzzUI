@@ -31,7 +31,7 @@ export default function MessageScrollerChat() {
   const [turns, setTurns] = useState(lines.slice(0, 4));
   return (
     <div className="grid w-full max-w-md gap-3">
-      <div className="h-72 border-(length:--zero-stroke-thin) border-zero-line bg-zero-void">
+      <div className="h-72 rounded-zero-box border-(length:--zero-stroke-thin) border-zero-line bg-zero-void">
         <MessageScrollerProvider>
           <MessageScroller>
             <MessageScrollerViewport>

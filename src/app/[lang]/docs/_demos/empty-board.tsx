@@ -11,7 +11,7 @@ import { SearchIcon } from "@/components/zero/icons";
 
 export default function EmptyBoard() {
   return (
-    <Empty className="border-(length:--zero-stroke-thin) border-zero-line border-dashed">
+    <Empty className="rounded-zero-box border-(length:--zero-stroke-thin) border-zero-line border-dashed">
       <EmptyHeader>
         <EmptyMedia>
           <SearchIcon />

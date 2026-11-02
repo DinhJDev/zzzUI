@@ -108,10 +108,10 @@ export function SettingsMenu() {
   return (
     <section
       aria-label="Settings"
-      className="grid w-full max-w-3xl border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch)"
+      className="grid w-full max-w-3xl rounded-zero-box border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch)"
     >
       <Tabs defaultValue="display" className="gap-0">
-        <header className="grid gap-5 bg-zero-void px-6 pt-6 pb-5">
+        <header className="grid gap-5 rounded-t-[max(0px,calc(var(--zero-radius-box)-var(--zero-stroke)))] bg-zero-void px-6 pt-6 pb-5">
           <h2 className="font-black font-zero text-zero-2xl italic">
             Settings
           </h2>
@@ -230,7 +230,7 @@ export function SettingsMenu() {
         </TabsPanel>
       </Tabs>
 
-      <footer className="flex flex-wrap items-center justify-between gap-3 border-zero-line border-t-(length:--zero-stroke-thin) bg-zero-void px-6 py-4">
+      <footer className="flex flex-wrap items-center justify-between gap-3 rounded-b-[max(0px,calc(var(--zero-radius-box)-var(--zero-stroke)))] border-zero-line border-t-(length:--zero-stroke-thin) bg-zero-void px-6 py-4">
         <HoldButton size="sm" onConfirm={() => setSettings(defaults)}>
           Hold to restore defaults
         </HoldButton>

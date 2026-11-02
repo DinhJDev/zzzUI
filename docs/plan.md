@@ -143,7 +143,8 @@ Decisions land here with their date, in the commit that acts on them.
   for a host's inline-theme utilities, `--color-zero-accent` for components). `AccentSwitch` is a
   radio group of swatches that writes the attribute and remembers only a choice someone made;
   `AccentScript` in `<head>` applies it before paint. The site header carries one. Corners stay
-  cut, not rounded: `--zero-slant: 0deg` is the square-corner knob.
+  cut, not rounded: `--zero-slant: 0deg` is the square-corner knob (until the corner presets of
+  2026-11-02).
 
 - **2026-10-26 — pages never go stale.** With Cache Components, the docs' cached highlighter gave
   98 of 110 pages Next's default 15-minute revalidate. On the Worker the static-assets cache
@@ -623,6 +624,26 @@ charts, every standard type covered, every chart a registry item, and an entranc
   read. The look comes from the colours, the panel tooltip, the slanted swatches and the cards.
 - **No game charts this time.** Character stats sit in the radar charts; charts made for game
   screens (drop rates, damage over a fight) were offered and not taken.
+
+### Corner presets (2026-11-02)
+
+The author, comparing with the game the name nods to, where nearly every corner is round, asked
+for the corners to be adjustable in steps, as other libraries allow. Decided by the author: a
+rounded step replaces the cut rather than adding to it, and the default stays cut. This reverses
+the note of 2026-10-26 that corners stay cut.
+
+- **Five steps on one attribute.** `data-zero-radius` on `<html>` or any element: `none` (the
+  default, cut on the slant), `sm`, `md`, `lg`, `full`. A rounded step sets `--zero-slant` to 0
+  and two radii: `--zero-radius` for slabs (`full` makes capsules) and `--zero-radius-box` for
+  panels, cards, tables and alerts, which round less steeply and never become capsules. Like the
+  accent presets, a step sets both names a value goes by.
+- **The slab keeps its outer box.** Each layer wears a transparent border as wide as its inset,
+  with its background clipped inside it and positioned from the outer box, so the inner curve is
+  the outer radius less the inset and the outline stays even round a corner, while the default
+  draws the same pixels as before. A slab nested in a track (Tabs, Switch) takes `--slab-r`, the
+  outer radius less the track's outline and inset, so the two curves are concentric.
+- **What stays.** Things round by nature stay round; icons keep their cut corners, being drawn
+  paths; the speech bubble keeps its cut corner toward the speaker.
 
 ## The look is ours
 

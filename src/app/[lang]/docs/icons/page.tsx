@@ -58,7 +58,7 @@ export default async function IconsPage({ params }: LangProps) {
           {set.map(([name, Icon]) => (
             <li
               key={name}
-              className="grid justify-items-center gap-3 border-(length:--zero-stroke-thin) border-zero-line bg-zero-void px-3 pt-5 pb-3"
+              className="grid justify-items-center gap-3 rounded-zero-box border-(length:--zero-stroke-thin) border-zero-line bg-zero-void px-3 pt-5 pb-3"
             >
               <Icon className="size-8 text-zero-text" />
               <span className="grid justify-items-center gap-0.5 text-center">

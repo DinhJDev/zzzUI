@@ -486,13 +486,13 @@ export const PAGES = [
     path: "/docs/guides/theme-tokens",
     title: "Theme zzzUI with its tokens",
     description:
-      "How to theme zzzUI: override the slant, outline weights, accent colour and motion timings on :root, and every component follows.",
+      "How to theme zzzUI: override the slant, outline weights, accent colour and motion timings on :root, or round the corners with a preset, and every component follows.",
     crumb: "Theming",
     group: "guides",
     zh: {
       title: "用设计 token 定制 zzzUI 主题",
       description:
-        "介绍如何定制 zzzUI 主题：在 :root 上覆盖斜切角度、描边粗细、强调色和动效时长的设计 token，所有组件随之改变。",
+        "介绍如何定制 zzzUI 主题：在 :root 上覆盖斜切角度、描边粗细、强调色和动效时长的设计 token，或用预设把切角改为圆角，所有组件随之改变。",
       crumb: "主题",
     },
   },

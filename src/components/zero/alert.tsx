@@ -22,7 +22,7 @@ import { cn } from "@/lib/zero/cn";
 const alertVariants = cva(
   [
     "grid grid-cols-[auto_1fr] items-start gap-x-3 gap-y-1 px-4 py-3.5",
-    "border-(length:--zero-stroke) border-zero-ink border-s-(length:--zero-stroke-thick) border-s-(--alert-tone)",
+    "border-(length:--zero-stroke) border-zero-ink rounded-zero-box border-s-(length:--zero-stroke-thick) border-s-(--alert-tone)",
     "bg-zero-surface bg-(image:--zero-hatch) text-zero-md text-zero-text",
   ],
   {

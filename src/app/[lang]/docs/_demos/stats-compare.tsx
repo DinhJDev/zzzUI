@@ -3,7 +3,7 @@ import { Stat, Stats } from "@/components/zero/stats";
 
 export default function StatsCompare() {
   return (
-    <div className="grid w-full max-w-sm gap-4 border-(length:--zero-stroke) border-zero-ink bg-zero-surface p-5">
+    <div className="grid w-full max-w-sm gap-4 rounded-zero-box border-(length:--zero-stroke) border-zero-ink bg-zero-surface p-5">
       <div className="grid gap-1.5">
         <Badge rarity="epic" className="w-fit">
           Epic

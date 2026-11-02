@@ -38,7 +38,7 @@ function Switch({ className, ...props }: SwitchPrimitive.Root.Props) {
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
         className={cn(
-          "slab slab-cut-both pointer-events-none absolute top-[calc(var(--zero-stroke-thin)+var(--zero-inset))] left-(--sw-x) block",
+          "slab slab-cut-both pointer-events-none [--slab-r:max(0px,calc(var(--zero-radius)-var(--zero-stroke-thin)-var(--zero-inset)))] absolute top-[calc(var(--zero-stroke-thin)+var(--zero-inset))] left-(--sw-x) block",
           "w-(--sw-tw) [--slab-h:var(--sw-th)] [--slab-o:0px] [--slab-px:0px] [--slab-line:transparent] [--slab-fill:var(--color-zero-text-3)]",
           "group-data-checked/switch:[--slab-fill:var(--color-zero-ink)] group-data-disabled/switch:[--slab-fill:var(--color-zero-lifted)]",
           // the slide: across the track, past the end and back, on the release timing

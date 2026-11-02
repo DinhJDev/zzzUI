@@ -13,7 +13,7 @@ export function SlantDial() {
   const [slant, setSlant] = useState(14);
   const { pick } = usePick();
   return (
-    <div className="grid min-w-0 gap-6 border-(length:--zero-stroke-thin) border-zero-line bg-zero-void p-5 sm:p-8">
+    <div className="grid min-w-0 gap-6 rounded-zero-box border-(length:--zero-stroke-thin) border-zero-line bg-zero-void p-5 sm:p-8">
       <div className="grid gap-2">
         <span className="flex items-baseline justify-between font-bold font-zero text-zero-sm text-zero-text-2 italic">
           --zero-slant

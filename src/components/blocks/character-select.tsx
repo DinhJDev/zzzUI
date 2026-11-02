@@ -83,7 +83,7 @@ export function CharacterSelect() {
     <div className="@container w-full max-w-5xl">
       <section
         aria-labelledby="select-title"
-        className="grid border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch)"
+        className="grid overflow-hidden rounded-zero-box border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch)"
       >
         <header className="bg-zero-void px-6 pt-6 pb-5">
           <h2
@@ -110,7 +110,7 @@ export function CharacterSelect() {
                 >
                   <span
                     className={
-                      "relative grid aspect-[4/3] w-full place-items-center bg-zero-void outline-offset-2 transition-[outline-color] duration-(--zero-dur-fast) " +
+                      "relative grid aspect-[4/3] rounded-zero-box w-full place-items-center bg-zero-void outline-offset-2 transition-[outline-color] duration-(--zero-dur-fast) " +
                       "shadow-[inset_0_0_0_var(--zero-stroke-thin)_var(--color-zero-line)] group-hover:bg-zero-raised " +
                       "group-aria-pressed:outline-solid group-aria-pressed:outline-(length:--zero-stroke-thin) group-aria-pressed:outline-zero-accent " +
                       "group-aria-disabled:opacity-50"
@@ -165,7 +165,7 @@ export function CharacterSelect() {
                 </Gauge>
               ))}
             </div>
-            <p className="border-zero-accent border-s-(length:--zero-stroke-thick) bg-zero-void px-4 py-3 font-medium font-zero-text text-zero-sm text-zero-text-2">
+            <p className="rounded-zero-box border-zero-accent border-s-(length:--zero-stroke-thick) bg-zero-void px-4 py-3 font-medium font-zero-text text-zero-sm text-zero-text-2">
               <span className="me-2 font-black font-zero text-zero-accent uppercase italic tracking-[0.06em]">
                 Perk
               </span>

@@ -133,7 +133,7 @@ export function Loadout() {
     <div className="@container w-full max-w-5xl">
       <section
         aria-labelledby="loadout-title"
-        className="grid border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch)"
+        className="grid overflow-hidden rounded-zero-box border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch)"
       >
         <header className="flex flex-wrap items-end justify-between gap-4 bg-zero-void px-6 pt-6 pb-5">
           <h2
