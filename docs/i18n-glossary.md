@@ -19,6 +19,7 @@ zzzUI 站点中文版的用词。中文是重写，不是翻译（user 级 `i18n
 | outline | 描边 | outline | thick outline → 粗描边 |
 | accent | 强调色 | accent | |
 | preset | 预设 | preset | |
+| coding agent | AI 编程助手 | coding agent | /docs/ai |
 | corner preset | 圆角预设 | corner preset | `data-zero-radius`；圆角档位取代斜切 |
 | capsule | 胶囊形 | capsule | `full` 档的斜切块 |
 | ink | 墨黑 | ink | 强调色上的文字色、描边色 |
@@ -27,6 +28,8 @@ zzzUI 站点中文版的用词。中文是重写，不是翻译（user 级 `i18n
 | hatch / hatching | 斜线纹理 | hatching | |
 | focus frame | 焦点框 | focus frame | 黄色，内有一道墨黑间隙 |
 | sheen | 高光 | sheen | 指向时斜扫过的一道光 |
+| live | 激活项高光 | live | `data-zero-live`：激活项定时扫过的高光 |
+| pattern | 流动图案 | pattern | `pattern` 工具类：大块深色区域的平铺小图形，五种预设 |
 | rarity | 稀有度 | rarity | 档位：普通、优秀、稀有、史诗、传说（common、uncommon、rare、epic、legendary） |
 | reduced motion | 减少动态效果 | reduced motion | 系统设置名 |
 | screen reader | 读屏软件 | screen reader | |

@@ -9,7 +9,10 @@ export const docsNav: NavGroup[] = [
   {
     group: "Start",
     zh: "开始",
-    pages: [{ href: "/docs", title: "Getting started", zh: "快速开始" }],
+    pages: [
+      { href: "/docs", title: "Getting started", zh: "快速开始" },
+      { href: "/docs/ai", title: "AI agents", zh: "AI 编程助手" },
+    ],
   },
   {
     group: "Blocks",

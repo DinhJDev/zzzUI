@@ -20,6 +20,10 @@ export const KEYWORDS: Record<PagePath, { phrases: string[]; where: string }> =
       phrases: ["install shadcn registry", "shadcn namespace registry add"],
       where: "title and the first two steps",
     },
+    "/docs/ai": {
+      phrases: ["shadcn mcp registry", "llms.txt component library"],
+      where: "title, description and the MCP section",
+    },
     "/docs/button": {
       phrases: ["slanted button component react", "game ui button shadcn"],
       where: "description and lead",

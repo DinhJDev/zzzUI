@@ -1,11 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { link, pick } from "@/lib/i18n/server";
+import { DocsSearch } from "./docs-search";
 import { LangSwitch } from "./lang-switch";
+import { searchGroups } from "./search-index";
 import { SiteAccentPicker } from "./site-accent-picker";
 
 const navLink =
-  "font-bold font-zero text-zero-sm text-zero-text-2 italic sm:text-zero-md outline-none hover:text-zero-text focus-visible:text-zero-focus";
+  "whitespace-nowrap font-bold font-zero text-zero-sm text-zero-text-2 italic sm:text-zero-md outline-none hover:text-zero-text focus-visible:text-zero-focus";
 
 /** The black bar across the top of every public page. `end` holds what sits at its right. */
 export function SiteHeader({ end }: { end?: ReactNode }) {
@@ -24,7 +26,11 @@ export function SiteHeader({ end }: { end?: ReactNode }) {
         <Link href={link("/docs")} className={navLink}>
           {pick({ en: "Docs", zh: "文档" })}
         </Link>
-        <Link href={link("/docs/button")} className={navLink}>
+        {/* on a phone the search takes its place */}
+        <Link
+          href={link("/docs/button")}
+          className={`${navLink} max-sm:hidden`}
+        >
           {pick({ en: "Components", zh: "组件" })}
         </Link>
         <Link
@@ -46,7 +52,8 @@ export function SiteHeader({ end }: { end?: ReactNode }) {
           {pick({ en: "Icons", zh: "图标" })}
         </Link>
       </nav>
-      <div className="ms-auto flex items-center gap-4 sm:gap-6">
+      <div className="ms-auto flex items-center gap-3 sm:gap-6">
+        <DocsSearch groups={searchGroups()} />
         <LangSwitch className={navLink} />
         {/* on a phone the swatch alone is the button: the chevron would push the bar off the screen */}
         <SiteAccentPicker className="max-sm:[&>svg]:hidden" />

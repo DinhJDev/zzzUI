@@ -8,6 +8,26 @@ All notable changes to zzzUI are documented here. The format is based on
 
 ### Added
 
+- **Live** — set `data-zero-live` on `<html>` (or any element) and the one
+  active thing in each group keeps a little motion: a band of light crosses
+  the selected tab, a pressed toggle, a switch turned on, a checked box and
+  the highlighted row of a select along the slant every few seconds. Off by
+  default; `data-zero-live="off"` turns it off inside, and it never runs under
+  reduced motion. Components mark their active part with the new `live`
+  utility.
+- **Pattern** — the `pattern` utility tiles small shapes of zzzUI's own over
+  a large dark area at a few percent and lets them flow slowly and smoothly
+  without end. Five presets with `data-zero-pattern`: `shapes` (the default),
+  `dots`, `cross`, `slant` and `grid`, or `none`; `--zero-pattern-alpha` sets
+  the strength. Card headers, empty states, the blocks' backdrops and header
+  bars, the examples' bars and the home page's first screen wear it. Still
+  under reduced motion.
+- **Search the docs** — a search in the site header, and ⌘K anywhere: every
+  docs page by its title and description, in the page's language (a Chinese
+  page also answers to its English name).
+- **AI agents** — a docs page on using zzzUI with coding agents: llms.txt,
+  installing through shadcn's MCP server, and rules to paste into AGENTS.md.
+
 - **Corner presets** — set `data-zero-radius` on `<html>` (or on any element
   for what is inside it) to go from cut to round in five steps: `none`, the
   default, keeps the corners cut on the slant; `sm`, `md` and `lg` round them
@@ -17,6 +37,12 @@ All notable changes to zzzUI are documented here. The format is based on
   `--zero-radius-box`, and outlines and focus frames follow the curve. New
   utilities `rounded-zero-control` and `rounded-zero-box`, and a `--slab-r`
   input for a slab nested in another. Nothing changes unless a preset is set.
+
+### Changed
+
+- **Docs navigation** stays in view beside the page and scrolls on its own,
+  with the current page brought into it. On a phone the header's Components
+  link gives way to the search.
 
 ## [0.2.2] - 2026-10-27
 

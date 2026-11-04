@@ -2,19 +2,40 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { usePick } from "@/lib/i18n/client";
 import { unlocalize } from "@/lib/i18n/locale";
 import { cn } from "@/lib/zero/cn";
 import { docsNav } from "../_nav";
 
-/** The docs' page list: a column beside the content, a scrolling row above it on a phone. */
+/**
+ * The docs' page list: a column beside the content, a scrolling row above it on a phone. The
+ * column stays in view and scrolls on its own, apart from the page, with the current page
+ * brought into it.
+ */
 export function DocsNav() {
   const { path } = unlocalize(usePathname());
   const { lang, link, pick } = usePick();
+  const nav = useRef<HTMLElement>(null);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs again on every page change, so the new current page is brought into view
+  useEffect(() => {
+    const current = nav.current?.querySelector<HTMLElement>(
+      '[aria-current="page"]',
+    );
+    if (!nav.current || !current) return;
+    // only within the nav itself: scrollIntoView would also move the page
+    const box = nav.current.getBoundingClientRect();
+    const at = current.getBoundingClientRect();
+    if (at.top < box.top || at.bottom > box.bottom)
+      nav.current.scrollTop += at.top - box.top - box.height / 3;
+    if (at.left < box.left || at.right > box.right)
+      nav.current.scrollLeft += at.left - box.left - 16;
+  }, [path]);
   return (
     <nav
+      ref={nav}
       aria-label={pick({ en: "Docs", zh: "文档" })}
-      className="flex gap-6 overflow-x-auto pb-2 [scrollbar-width:none] lg:sticky lg:top-24 lg:grid lg:self-start lg:content-start lg:gap-7 lg:overflow-visible lg:pb-0"
+      className="flex gap-6 overflow-x-auto pb-2 [scrollbar-width:none] lg:sticky lg:top-24 lg:grid lg:max-h-[calc(100svh-7.5rem)] lg:self-start lg:content-start lg:gap-7 lg:overflow-x-visible lg:overflow-y-auto lg:overscroll-contain lg:pe-3 lg:pb-6 lg:[scrollbar-color:var(--color-zero-line)_transparent] lg:[scrollbar-width:thin]"
     >
       {docsNav.map(({ group, zh, pages }) => (
         <div key={group} className="grid shrink-0 content-start gap-2">

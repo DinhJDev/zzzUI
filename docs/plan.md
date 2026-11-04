@@ -645,6 +645,34 @@ the note of 2026-10-26 that corners stay cut.
 - **What stays.** Things round by nature stay round; icons keep their cut corners, being drawn
   paths; the speech bubble keeps its cut corner toward the speaker.
 
+### A pattern that flows, and the active thing alive (2026-11-04)
+
+The author, again from the game the name nods to: a faint grey pattern moves slowly over much of
+its dark ground, and an active control keeps a little motion. Decided by the author: the pattern
+goes on large dark areas only, and the active motion goes into the components, off by default,
+in the style picked from four tried in the studio (the sheen).
+
+- **The pattern.** Small shapes of zzzUI's own, at a few percent, flowing down and to the right
+  about 4 px a second, in five presets (`data-zero-pattern`: shapes, dots, cross, slant, grid;
+  none). A first cut moved the background a pixel at a time, four times a second, to spare
+  repaints; the author found it juddering. It now moves a layer one tile larger than its box by
+  transform, smooth and never repainted, so the box clips it (`overflow: clip`): every box that
+  wears it was checked at 1280 and 375 for content reaching outside it. The 2026-10-26 rule still
+  holds where it was about: nothing flows under text to be read.
+- **Live.** `data-zero-live` on any element starts a sheen on the active part of each group,
+  once every 3.2 s; "off" stops it inside. It is switched by an inherited animation name, so off
+  means no animation at all rather than one paused halfway with a band showing. Flow, beat and
+  hatch were tried and dropped: one way of moving, as one slant.
+
+### Finding things in the docs (2026-11-04)
+
+- **Search.** ⌘K or the header's button opens a palette over every docs page, built from the
+  docs nav and the page list in src/seo/site.ts: titles and descriptions in the reader's language,
+  each word typed required. It is zzzUI's own Command, so the docs use what they document.
+- **The nav scrolls on its own** beside the page, which scrolls the content.
+- **AI agents** get a page: llms.txt, shadcn's MCP server reading `@zzzui` from components.json,
+  and rules for AGENTS.md. No MCP server of zzzUI's own: shadcn's already serves any registry.
+
 ## The look is ours
 
 (Since 2026-10-26 the library is zzzUI, named in tribute to the game; see that decision. What

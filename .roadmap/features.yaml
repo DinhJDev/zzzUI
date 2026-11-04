@@ -824,12 +824,41 @@ features:
     priority: high
     completedAt: 2026-11-02
     note: '作者 2026-11-02 在命路图里定为 zzzUI 到 90 分的三件事之一:希望像 shadcn 一样,角能从圆角一路变到直角。与现有规矩「角是切出来的,不做圆角」(docs/plan.md、docs/icons.md,--zero-slant: 0deg 是方角旋钮)冲突;动手前先和作者确认是加一个圆角模式与切角并存,还是改写规矩。 结果:作者 2026-11-02 提出:原作的角几乎都是圆的,希望像其他组件库一样整体圆角分档可调。作者定:圆角档位取代斜切(不叠加),默认保持直角斜切。data-zero-radius 写在 <html> 或任意元素上:none(默认,斜切)、sm 4、md 8、lg 14、full(斜切块变胶囊);面板、卡片、表格用另一档 --zero-radius-box(4/10/16/20),不会变成胶囊。圆角档把 --zero-slant 设为 0。斜切块的三层改为各自带一圈与内缩同宽的透明边框、背景裁到 padding-box(边框内弧 = 外半径减边框宽),描边在圆角处也等宽;默认档逐像素不变。panel 工具类与 42 处边框盒子(组件、区块、示例、站点)接上 rounded-zero-box;标签页与开关里滑动的那块用 --slab-r 与外框同心。工作台加五档切换,主题指南加一节与现场示例。头像等天生圆形的不变,图标仍是切角。'
+  - id: docs-search
+    title: 文档全局搜索(⌘K)
+    area: 站点与文档
+    status: done
+    priority: normal
+    completedAt: 2026-11-04
+    note: '作者 2026-11-04 提出。顶栏一个搜索按钮,⌘K / Ctrl K 随处打开,用 zzzUI 自己的 Command 做命令面板:按文档侧栏的分组列出每一页,标题与描述取自 src/seo/site.ts,按当前语言搜(中文页也认英文名);输入的每个词都要在标题、描述或关键词里出现。回车或点击跳转。手机上顶栏的 Components 链接让位给搜索。'
+  - id: docs-ai
+    title: AI 编程助手文档页(llms.txt、MCP、AGENTS.md)
+    area: 站点与文档
+    status: done
+    priority: normal
+    completedAt: 2026-11-04
+    note: '作者 2026-11-04 问该不该加,答应加。/docs/ai:让 agent 读 llms.txt;components.json 里登记 @zzzui 后用 shadcn 的 MCP 服务器浏览、按名安装(mcp init --client claude|cursor|vscode|codex|opencode,Codex 手写 config.toml;用法照 ui.shadcn.com/docs/mcp 核对过);一段可贴进 AGENTS.md 的 zzzUI 规则。放在「开始」分组,llms.txt 自动收录。代码高亮补了 json、toml、markdown 与纯文本。'
+  - id: docs-nav-scroll
+    title: 文档侧栏独立滚动
+    area: 站点与文档
+    status: done
+    priority: normal
+    completedAt: 2026-11-04
+    note: '作者 2026-11-04 提出:左边菜单与右边内容分别滚动。宽屏下侧栏固定在视口里、超出自己滚(overscroll-contain),打开页面时把当前页滚进侧栏可见处;手机上的横排同样滚到当前项。'
   - id: active-motion
     title: active 状态的跳动与渐变流动
     area: 地基
-    status: todo
+    status: done
     priority: high
-    note: 作者 2026-11-02 定:绝区零的 active 状态通常有一种跳动,甚至渐变流动;zzzUI 现在缺这层动感。相关的已有地基是 motion.css 与 hatch-drift(首页斜线流动),减少动态时要停住。
+    completedAt: 2026-11-04
+    note: '作者 2026-11-02 定:绝区零的 active 状态通常有一种跳动,甚至渐变流动;zzzUI 现在缺这层动感。相关的已有地基是 motion.css 与 hatch-drift(首页斜线流动),减少动态时要停住。 结果:作者 2026-11-02 定为进组件、默认关闭。工作台里做了 sheen、flow、beat、hatch 四种候选,作者 11-04 选 sheen,其余删去。data-zero-live 写在 <html> 或任意元素上即开启,="off" 在内部再关;用一个会继承的 --zero-live-name 控制,关时不挂动画(不会停在半道留一道光),减少动态时一律不播。live 工具类给斜切块的高光层一道沿斜切的亮带,每 3.2 秒扫过一次再停;标签页的选中滑块、按下的 Toggle、打开的 Switch、勾选的 Checkbox、Select 里高亮的一行带上它。工作台加开关,主题指南加一节。'
+  - id: pattern-drift
+    title: 大块深色区域的流动图案(五种预设)
+    area: 地基
+    status: done
+    priority: high
+    completedAt: 2026-11-04
+    note: '作者 2026-11-02 提出:原作很多地方有浅灰图案缓慢移动,不喧宾夺主,让黑灰背景多一分动感;定为只铺在大块深色区域,文档正文底下不铺。pattern 工具类画在 ::before:自画的小图形平铺,不透明度百分之几,向右下方约每秒 4px 流动。11-04 作者看过后要两件事:做几种预设,运动要丝滑无限流动(第一版为省重绘每秒只挪 4 次 1px,看着一卡一卡)。改为 data-zero-pattern 五种预设 shapes(默认,斜切条/十字/圆环/菱形/圆点错位)、dots、cross、slant、grid,另有 none;图层比宿主大一格、用 transform 平移一格再从头,亚像素平滑且不重绘,代价是宿主要 overflow: clip,于是逐个检查了每个铺图案的宿主在 1280 与 375 下有无内容伸出。减少动态时停住。卡片头部、空状态、区块头部黑条与三块大背景、任务简报左栏、三个示例应用的顶栏、首页第一屏铺上;工作台加切换,主题指南加一节。'
   - id: blocks-4
     title: 区块第四批
     area: 组件

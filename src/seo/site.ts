@@ -105,6 +105,20 @@ export const PAGES = [
     },
   },
   {
+    path: "/docs/ai",
+    title: "Use zzzUI with AI agents",
+    description:
+      "Let coding agents work with zzzUI: point them at llms.txt, install components through shadcn's MCP server, and give them zzzUI's rules in AGENTS.md.",
+    crumb: "AI agents",
+    group: "start",
+    zh: {
+      title: "在 AI 编程助手中使用 zzzUI",
+      description:
+        "让 AI 编程助手用好 zzzUI：读取 llms.txt，通过 shadcn 的 MCP 服务器安装组件，并在 AGENTS.md 中写明 zzzUI 的使用规则。",
+      crumb: "AI 编程助手",
+    },
+  },
+  {
     path: "/docs/blocks",
     title: "Blocks",
     description:

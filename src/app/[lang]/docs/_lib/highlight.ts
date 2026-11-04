@@ -71,9 +71,13 @@ const languages = {
   tsx: () => import("shiki/langs/tsx.mjs"),
   bash: () => import("shiki/langs/shellscript.mjs"),
   css: () => import("shiki/langs/css.mjs"),
+  json: () => import("shiki/langs/json.mjs"),
+  toml: () => import("shiki/langs/toml.mjs"),
+  md: () => import("shiki/langs/markdown.mjs"),
 };
 
-export type Language = keyof typeof languages;
+/** A language to colour, or "txt": plain text, shown as it is. */
+export type Language = keyof typeof languages | "txt";
 
 export type Token = { content: string; color?: string; style?: number };
 
@@ -97,11 +101,14 @@ export async function highlight(
     engine: createJavaScriptRegexEngine({ forgiving: true }),
   });
   const shiki = await highlighter;
-  if (!shiki.getLoadedLanguages().includes(lang)) {
+  if (lang !== "txt" && !shiki.getLoadedLanguages().includes(lang)) {
     await shiki.loadLanguage(languages[lang]);
   }
   return shiki
-    .codeToTokens(code.replace(/\n$/, ""), { lang, theme: "zero" })
+    .codeToTokens(code.replace(/\n$/, ""), {
+      lang: lang === "txt" ? "text" : lang,
+      theme: "zero",
+    })
     .tokens.map((line) =>
       line.map((token) => ({
         content: token.content,
