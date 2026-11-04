@@ -6,6 +6,14 @@ All notable changes to zzzUI are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-11-04
+
+Corners from cut to round, a pattern that flows, the active thing alive, and
+docs that are easier to find your way in: search with ⌘K, a page for AI
+agents, the keys of every interactive component, an accessibility guide,
+the changelog, and references for the utilities and hooks. Round the whole
+site with `<html data-zero-radius="md">`.
+
 ### Added
 
 - **Live** — set `data-zero-live` on `<html>` (or any element) and the one
@@ -59,6 +67,12 @@ All notable changes to zzzUI are documented here. The format is based on
 - **A folded Sidebar** (`collapsible="offcanvas"`) is inert, so Tab no longer
   reaches links off the screen; an active `SidebarMenuButton` and
   `SidebarMenuSubButton` carry `aria-current="page"`.
+- **Dates and chart totals** render the same on the server and in a browser in
+  another language (the calendar's days, seven charts' totals), so the page no
+  longer hydrates a different string.
+- **No script warning** when the browser renders the head again (switching
+  language, a hot reload): AccentScript and the theme script are data blocks
+  there; what they do is unchanged.
 - **Docs that disagreed with the code**: Accordion's headings are reached with
   Tab, not the arrows; a Tooltip opens at once on keyboard focus and closes on
   Escape; Space chooses in a Radial menu; Input OTP's cells say their place,
@@ -519,7 +533,8 @@ shadcn and Base UI, at https://zeroui.catforest.dev.
   can search, filter, take jobs from and hand them in, and a dial that turns
   the slant under a button, tabs and a field.
 
-[Unreleased]: https://github.com/maosensen/zzzUI/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/maosensen/zzzUI/compare/v0.2.3...HEAD
+[0.2.3]: https://github.com/maosensen/zzzUI/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/maosensen/zzzUI/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/maosensen/zzzUI/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/maosensen/zzzUI/compare/v0.1.7...v0.2.0
