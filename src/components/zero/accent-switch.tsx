@@ -279,8 +279,18 @@ function AccentSwitch({
 function AccentScript({ storageKey = "zero-accent" }: { storageKey?: string }) {
   const presets = JSON.stringify(ACCENTS.map((accent) => accent.value));
   const code = `try{var a=localStorage.getItem(${JSON.stringify(storageKey)}),e=document.documentElement;if(${presets}.indexOf(a)>-1)e.setAttribute("data-zero-accent",a);else if(/^#[0-9a-f]{6}$/i.test(a)){e.setAttribute("data-zero-accent","custom");e.style.setProperty("--zero-accent",a);e.style.setProperty("--color-zero-accent",a)}}catch(e){}`;
-  // biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed script built from the presets, no outside input
-  return <script dangerouslySetInnerHTML={{ __html: code }} />;
+  // It does its work once, from the server's markup, before the page paints. A script React makes
+  // in the browser (a remount, a hot reload) would never run, and React warns about one, so in the
+  // browser it is a plain-text data block instead; the two differ only in type, hence the
+  // suppressHydrationWarning.
+  return (
+    <script
+      suppressHydrationWarning
+      type={typeof window === "undefined" ? undefined : "text/plain"}
+      // biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed script built from the presets, no outside input
+      dangerouslySetInnerHTML={{ __html: code }}
+    />
+  );
 }
 
 export {
