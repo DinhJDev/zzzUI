@@ -857,6 +857,13 @@ features:
     completedAt: 2026-11-04
     shippedIn: v0.2.3
     note: '作者 2026-11-04 让对照成熟组件库(appica.dev/ui、shadcn、Base UI)找文档缺口,分三批,先做第一批。更新日志页 /docs/changelog 构建时读 CHANGELOG.md(不显示 Unreleased),顶栏 Logo 旁版本号徽章;宽屏右侧一栏:本页目录(标出正在读的一节)与「复制为 Markdown」(从页面本身生成,示例跳过、源码保留);/docs/utilities(斜切块输入属性与全部工具类)、/docs/hooks(cn、动效参数、useAccent 系列、AccentScript、chartMotion);/docs/guides/accessibility;52 个可交互组件页加「键盘与无障碍」一节,数据集中在 docs/_lib/a11y.ts,由子代理逐条对照组件源码与 Base UI 1.9 写成。对照中查出并修掉:Pagination/Breadcrumb 省略号整体 aria-hidden 导致 label 无效、Sidebar 收起后仍可 Tab 进入(改 inert)、SidebarMenuButton 的 isActive 不设 aria-current、Slider 两个滑块的名称只能是英文(加 labels);文档与代码不符的五处(Accordion 方向键、Tooltip 键盘延迟、Radial menu 空格键、Input OTP 读法、Accent switch 的圆角说法)。'
+  - id: docs-batch-2
+    title: 文档补齐第二批(动效、表单、多语言、组合用法、颜色、排版)
+    area: 站点与文档
+    status: done
+    priority: normal
+    completedAt: 2026-11-04
+    note: '第一批之后作者要求继续。七页由三个子代理并行起草(页面先由主会话统一登记进 site.ts、侧栏与指南总览,子代理只新建文件),逐条对照源码:指南 motion、forms、localization、composition,地基 colors、typography;中文经独立审校。起草中查出并修掉:magenta 实为 6.97:1(改 #ff5daf,7.01:1,取色器不再拒绝自家预设)、稀有度注释的 6.9 实为 6.897(改称至少 6.8)、两篇指南「避开焦点黄」与代码相反(统一为墨黑间隙在任何填充上都可见)、首页三个按钮式链接被读成 button(改为套 buttonVariants 的 Link,Base UI 文档也这样建议)、工作台速度旋钮方向反了且内联值压过减少动态(改为真正的速度并在减少动态时不写装饰时长)、主题指南对减少动态的说法过头、Compass 读屏句子写死英文标点(加 labels.marker)、表单页中文示例标题「职位」改「委托」。也起草了 RTL 指南并查出十几处尚未镜像(CornerClose、Drawer 左右、斜切块切角侧的内边距、Carousel 与 Inventory 的方向键、text-left 等);作者 11-04 定:不面向 RTL 地区,RTL 指南撤下(备份未入库),镜像修复不做,原有的 Direction 组件页保留。'
   - id: active-motion
     title: active 状态的跳动与渐变流动
     area: 地基

@@ -68,6 +68,18 @@ export const docsNav: NavGroup[] = [
         title: "Accessibility",
         zh: "无障碍",
       },
+      { href: "/docs/guides/motion", title: "Motion", zh: "动效" },
+      { href: "/docs/guides/forms", title: "Forms", zh: "表单" },
+      {
+        href: "/docs/guides/localization",
+        title: "Localization",
+        zh: "多语言",
+      },
+      {
+        href: "/docs/guides/composition",
+        title: "Composition",
+        zh: "组合用法",
+      },
     ],
   },
   {
@@ -226,6 +238,8 @@ export const docsNav: NavGroup[] = [
       { href: "/docs/accent-picker", title: "Accent picker" },
       { href: "/docs/rarity", title: "Rarity" },
       { href: "/docs/direction", title: "Direction" },
+      { href: "/docs/colors", title: "Colours", zh: "颜色" },
+      { href: "/docs/typography", title: "Typography", zh: "排版" },
       { href: "/docs/utilities", title: "Utilities", zh: "工具类" },
       { href: "/docs/hooks", title: "Hooks", zh: "Hooks" },
     ],

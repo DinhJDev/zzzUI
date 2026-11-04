@@ -31,7 +31,7 @@ export default async function FormPage({ params }: LangProps) {
           file="form-job"
           title={pick({
             en: "Post a job, with an error from the server",
-            zh: "发布职位，含服务器返回的错误",
+            zh: "发布委托，含服务器返回的错误",
           })}
         >
           <FormJob />

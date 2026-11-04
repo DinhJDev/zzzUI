@@ -35,6 +35,36 @@ export const KEYWORDS: Record<PagePath, { phrases: string[]; where: string }> =
       ],
       where: "title, description and the first section",
     },
+    "/docs/guides/motion": {
+      phrases: ["react animation tokens", "reduced motion react components"],
+      where: "title, description and the timings table",
+    },
+    "/docs/guides/composition": {
+      phrases: ["base ui render prop", "react button as link component"],
+      where: "title and the first example",
+    },
+    "/docs/guides/localization": {
+      phrases: [
+        "translate react component library",
+        "i18n component labels react",
+      ],
+      where: "title and description",
+    },
+    "/docs/guides/forms": {
+      phrases: [
+        "react hook form zod shadcn",
+        "accessible form validation react",
+      ],
+      where: "title, description and the first example",
+    },
+    "/docs/colors": {
+      phrases: ["dark ui color palette", "game ui color tokens"],
+      where: "title and the swatches",
+    },
+    "/docs/typography": {
+      phrases: ["game ui fonts", "montserrat italic ui"],
+      where: "title, description and the scale",
+    },
     "/docs/utilities": {
       phrases: [
         "tailwind slanted button css",

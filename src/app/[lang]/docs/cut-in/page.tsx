@@ -79,7 +79,7 @@ export default async function CutInPage({ params }: LangProps) {
                   两段动效都来自地基：<code>cut-in</code>{" "}
                   是边缘沿斜切角度倾斜的擦除过渡（时长取自{" "}
                   <code>--zero-dur-cut</code>）；<code>glitch</code>{" "}
-                  是几次阶跃式跳动，把标题错开成一红一蓝两道残影（时长取自{" "}
+                  是几次阶跃式跳动，把标题错开成一红一蓝两道重影（时长取自{" "}
                   <code>--zero-dur-glitch</code>）。<code>glitch</code>{" "}
                   可用于任意标题。系统开启「减少动态效果」时两者都不播放，横幅直接出现、直接消失。
                 </p>

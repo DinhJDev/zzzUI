@@ -6,6 +6,31 @@ All notable changes to zzzUI are documented here. The format is based on
 
 ## [Unreleased]
 
+### Added
+
+- **Four guides and two references** — Motion (every duration and easing,
+  what each named move is for, what reduced motion does to it, timing your
+  own), Forms (Field and Form with react-hook-form and zod, errors from the
+  server, focus on the first one), Localization (every component prop that
+  carries words, sentences with numbers, CJK fonts) and Composition (the
+  render prop, links styled as buttons, router links in a Sidebar or a
+  Breadcrumb, your own component with useRender); Colours and Typography show
+  every token with its contrast and the type scale live.
+- **Compass** takes `labels.marker`: one marker's sentence, so a language with
+  its own punctuation reads naturally.
+
+### Changed
+
+- **Magenta** is `#ff5daf`, so ink on it is 7 : 1 like every other preset, and
+  the picker no longer refuses magenta typed as a colour of your own.
+- **The home page's buttons** that go to another page are links styled as
+  buttons, read as links.
+
+### Fixed
+
+- **The studio's speed dial** plays at the speed it shows (2× is twice as
+  fast) and leaves the waiting loops still under reduced motion.
+
 ## [0.2.3] - 2026-11-04
 
 Corners from cut to round, a pattern that flows, the active thing alive, and

@@ -20,6 +20,7 @@ zzzUI 站点中文版的用词。中文是重写，不是翻译（user 级 `i18n
 | accent | 强调色 | accent | |
 | preset | 预设 | preset | |
 | coding agent | AI 编程助手 | coding agent | /docs/ai |
+| glitch doubles | 重影 | glitch | 故障效果里错开的一红一蓝两道文字；「残影」专指数值条的 trail |
 | focus colour / focus outline | 焦点色 / 焦点描边 | focus colour | 焦点框的黄色；焦点框本身仍叫「焦点框」 |
 | corner preset | 圆角预设 | corner preset | `data-zero-radius`；圆角档位取代斜切 |
 | capsule | 胶囊形 | capsule | `full` 档的斜切块 |

@@ -308,17 +308,17 @@ export default async function ThemeTokensGuide({ params }: LangProps) {
               <p>
                 The accent is the fill of primary buttons and selected tabs,
                 with ink-black text on it, so pick a bright colour that keeps
-                that text readable (zzzUI's lime is 13.8 : 1 against ink). Keep
-                it clear of the focus yellow, or a focused primary button loses
-                its frame, and of the red that means danger. Mix the hover and
-                pressed shades from it:
+                that text readable (zzzUI's lime is 13.8 : 1 against ink). It
+                may sit near the focus yellow: the focus frame keeps an ink gap
+                inside it, so it shows on any fill. Keep it clear of the red
+                that means danger. Mix the hover and pressed shades from it:
               </p>
             ),
             zh: (
               <p>
                 强调色是主按钮和选中标签页的填充色，上面是墨黑文字，因此应选一种足够亮、能让文字保持清晰的颜色（zzzUI
                 默认的 lime 与墨黑的对比度为 13.8 :
-                1）。它要与焦点框的黄色明显区分，否则主按钮获得焦点时，焦点框会融进填充色而难以分辨；也要避开表示危险的红色。悬停色和按下色由它混合得出：
+                1）。它可以接近焦点框的黄色：焦点框内侧留有一道墨黑间隙，因此在任何填充色上都清晰可见；但要避开表示危险的红色。悬停色和按下色由它混合得出：
               </p>
             ),
           })}
@@ -339,17 +339,23 @@ export default async function ThemeTokensGuide({ params }: LangProps) {
               <p>
                 Durations are tokens too, so scaling them changes the feel of
                 the whole set: presses, popups, tabs sliding, a gauge's trail.
-                Under reduced motion zzzUI already drops the decorative ones
-                (the sheen, the glitch, the waiting loops) to zero, whatever you
-                set here.
+                Under reduced motion zzzUI drops the decorative ones (the sheen,
+                the glitch, the waiting loops) to zero; if you change the loop,
+                glitch or hold durations, set them inside{" "}
+                <code>@media (prefers-reduced-motion: no-preference)</code> so
+                that still holds. See{" "}
+                <Link href={link("/docs/guides/motion")}>Motion</Link>.
               </p>
             ),
             zh: (
               <p>
                 时长同样是设计
                 token，整体缩放这些值，即可改变整套组件的手感：按下反馈、弹出层、标签页滑动、Gauge
-                的残影。开启「减少动态效果」时，无论这里如何设置，zzzUI
-                都会把装饰性动效（高光、故障效果、等待中的循环动画）的时长降为零。
+                的残影。开启「减少动态效果」时，zzzUI
+                会把装饰性动效（高光、故障效果、等待中的循环动画）的时长降为零；如果你修改了循环、故障效果或残影停留的时长，请写在{" "}
+                <code>@media (prefers-reduced-motion: no-preference)</code>{" "}
+                中，这一点才能继续成立。详见
+                <Link href={link("/docs/guides/motion")}>动效</Link>。
               </p>
             ),
           })}

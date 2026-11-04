@@ -43,6 +43,47 @@ const guides = [
     },
   },
   {
+    href: "/docs/guides/motion",
+    title: { en: "Motion in zzzUI", zh: "zzzUI 的动效" },
+    line: {
+      en: "The timings, the named moves, reduced motion, your own.",
+      zh: "时长与缓动、命名动效、「减少动态效果」，以及自定义动画。",
+    },
+  },
+  {
+    href: "/docs/guides/forms",
+    title: {
+      en: "Forms with zzzUI, react-hook-form and zod",
+      zh: "用 zzzUI、react-hook-form 与 zod 构建表单",
+    },
+    line: {
+      en: "Fields, validation, errors from the server.",
+      zh: "字段、校验，以及服务端返回的错误。",
+    },
+  },
+  {
+    href: "/docs/guides/localization",
+    title: {
+      en: "Put zzzUI's components in another language",
+      zh: "将 zzzUI 组件本地化为其他语言",
+    },
+    line: {
+      en: "labels and label, numbers in sentences, fonts.",
+      zh: "labels 与 label、句子中的数字，以及字体。",
+    },
+  },
+  {
+    href: "/docs/guides/composition",
+    title: {
+      en: "Compose zzzUI components with render",
+      zh: "用 render 组合 zzzUI 组件",
+    },
+    line: {
+      en: "A Button that is a link, your router in a Sidebar.",
+      zh: "把 Button 渲染成链接，在 Sidebar 中使用路由库。",
+    },
+  },
+  {
     href: "/docs/guides/theme-tokens",
     title: {
       en: "Theme zzzUI with its tokens",

@@ -382,7 +382,7 @@ provider, which a host can take from Base UI directly.
 - **Rarity** (the phase 1 token list named it; now built). Five tiers, common `#a6a6a6`, uncommon
   `#4fcf6a`, rare `#4a9eff`, epic `#b67cff`, legendary `#ff9b2f`: hues kept clear of the accent,
   the focus yellow and danger, each at least 6.3 : 1 on the ground and 5 : 1 on raised, ink on each
-  at least 6.9 : 1. Badge takes a `rarity` fill, Card a top edge, Item a title colour and start
+  at least 6.8 : 1. Badge takes a `rarity` fill, Card a top edge, Item a title colour and start
   edge. Card and Item spell the tier type out themselves, so neither depends on Badge.
 - **The cut-in and the glitch** (phase 1 named both and waited for a component that needed them;
   the Cut-in is that component). `glitch`: three stepped jumps over `--zero-dur-glitch` (320 ms),
@@ -679,8 +679,20 @@ in the style picked from four tried in the studio (the sheen).
   accessibility guide; and a Keyboard and accessibility section on each interactive component's
   page, from one table (`docs/_lib/a11y.ts`) written against each component's source and the
   Base UI part it wraps. Writing it found four accessibility bugs (fixed) and five places where
-  the docs said what the code does not (corrected). The second batch (motion, colour and type
-  references, localising the components, forms, RTL, composition) waits.
+  the docs said what the code does not (corrected).
+- **The second batch** (2026-11-04): guides for motion, forms, localization and composition, and
+  references for colours and typography. Drafted by three writers in parallel
+  against the source, after the pages were registered once by the main session so no two writers
+  touched a shared file. Drafting found: magenta short of 7 : 1 (now #ff5daf), the focus-yellow
+  advice contradicting the code (the ink gap makes the frame read on any fill), the home page's
+  link buttons read as buttons (links styled with buttonVariants now, as Base UI advises), the
+  studio's speed dial scaling the wrong way and overriding reduced motion, and Compass's sentence
+  joined with English punctuation (labels.marker).
+- **No right-to-left for now** (decided by the author, 2026-11-04): zzzUI is not aimed at
+  right-to-left markets. A drafted RTL guide found a dozen places that do not mirror (the corner
+  close button, Drawer's sides, the padding on a slab's cut side, Carousel's and Inventory's
+  arrow keys, text-left); it was withdrawn rather than published as a list of gaps, and the
+  mirroring is not done. The Direction page (Base UI's provider) stays as it was.
 
 ## The look is ours
 

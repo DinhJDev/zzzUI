@@ -525,6 +525,62 @@ export const PAGES = [
     },
   },
   {
+    path: "/docs/guides/motion",
+    title: "Motion in zzzUI",
+    description:
+      "zzzUI's motion: the timings and easings, what each named move is for, how reduced motion is handled, and how to time your own animations the same way.",
+    crumb: "Motion",
+    group: "guides",
+    zh: {
+      title: "zzzUI 的动效",
+      description:
+        "zzzUI 的动效：时长与缓动、每种命名动效的用途、开启「减少动态效果」后的处理，以及如何让自己的动画沿用同一套参数。",
+      crumb: "动效",
+    },
+  },
+  {
+    path: "/docs/guides/composition",
+    title: "Compose zzzUI components with render",
+    description:
+      "Render a zzzUI component as another element or component: the render prop, a router's link in a Button or a Sidebar row, useRender and mergeProps for your own.",
+    crumb: "Composition",
+    group: "guides",
+    zh: {
+      title: "用 render 组合 zzzUI 组件",
+      description:
+        "把 zzzUI 组件渲染成其他元素或组件：render 属性、在 Button 或 Sidebar 行中使用路由库的链接，以及用 useRender 和 mergeProps 编写自己的组件。",
+      crumb: "组合用法",
+    },
+  },
+  {
+    path: "/docs/guides/localization",
+    title: "Put zzzUI's components in another language",
+    description:
+      "Translate what zzzUI components say by themselves: the labels and label props, sentences with numbers as functions, and the Chinese font.",
+    crumb: "Localization",
+    group: "guides",
+    zh: {
+      title: "将 zzzUI 组件本地化为其他语言",
+      description:
+        "翻译 zzzUI 组件自带的文字：labels 与 label 属性、用函数生成含数字的句子，以及中文字体。",
+      crumb: "多语言",
+    },
+  },
+  {
+    path: "/docs/guides/forms",
+    title: "Forms with zzzUI, react-hook-form and zod",
+    description:
+      "Build a validated form with zzzUI's Field and Form, react-hook-form and zod: labels and errors tied to their controls, errors from the server, and focus on the first one.",
+    crumb: "Forms",
+    group: "guides",
+    zh: {
+      title: "用 zzzUI、react-hook-form 与 zod 构建表单",
+      description:
+        "用 zzzUI 的 Field 与 Form 搭配 react-hook-form 和 zod 构建带校验的表单：标签与错误信息关联到对应控件、显示服务端返回的错误，并聚焦到第一个错误。",
+      crumb: "表单",
+    },
+  },
+  {
     path: "/docs/guides/accessibility",
     title: "Accessibility in zzzUI",
     description:
@@ -1738,6 +1794,34 @@ export const PAGES = [
       description:
         "30 个 React 实心 SVG 图标，绘制在同一套网格上，笔画末端的斜角与 zzzUI 斜切块相同。",
       crumb: "图标",
+    },
+  },
+  {
+    path: "/docs/colors",
+    title: "Colours",
+    description:
+      "zzzUI's colour tokens: the charcoal grounds and surfaces, three text greys with their contrast, the accent and its twelve presets, focus, danger and the five rarity tiers.",
+    crumb: "Colours",
+    group: "foundation",
+    zh: {
+      title: "颜色",
+      description:
+        "zzzUI 的颜色设计 token：炭灰底色与面板色、三档文字灰及其对比度、强调色与十二个预设、焦点色、危险色和五档稀有度。",
+      crumb: "颜色",
+    },
+  },
+  {
+    path: "/docs/typography",
+    title: "Typography",
+    description:
+      "zzzUI's type: Montserrat for display, Outfit for text, Martian Mono for code, Noto Sans SC for Chinese, the type scale, the control heights and the tilt.",
+    crumb: "Typography",
+    group: "foundation",
+    zh: {
+      title: "排版",
+      description:
+        "zzzUI 的字体与排版：展示用 Montserrat、正文用 Outfit、代码用 Martian Mono、中文用 Noto Sans SC，以及字号阶梯、控件高度与倾斜文字。",
+      crumb: "排版",
     },
   },
   {

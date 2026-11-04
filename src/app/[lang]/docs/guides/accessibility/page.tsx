@@ -151,8 +151,9 @@ export default async function AccessibilityGuide({ params }: LangProps) {
                 </li>
                 <li>
                   If you write your own accent or colours, keep ink text on them
-                  at 7 : 1 (<code>accentContrast</code> measures it) and keep
-                  the accent clear of the focus yellow.
+                  at 7 : 1 (<code>accentContrast</code> measures it), and keep
+                  red for danger. The focus frame's ink gap keeps it visible on
+                  any accent, a yellow one included.
                 </li>
                 <li>
                   In another language, pass the components' words in it, and set{" "}
@@ -181,7 +182,7 @@ export default async function AccessibilityGuide({ params }: LangProps) {
                 <li>
                   自定义强调色或其他颜色时，墨黑文字在其上的对比度应保持在 7 : 1
                   以上（可用 <code>accentContrast</code>{" "}
-                  测量），并让强调色与焦点框的黄色明显区分。
+                  测量），并把红色留给危险状态。焦点框内侧留有墨黑间隙，因此在任何强调色上都清晰可见，黄色的强调色也不例外。
                 </li>
                 <li>
                   使用其他语言时，用该语言传入组件文案，并在{" "}
