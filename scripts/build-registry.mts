@@ -183,6 +183,8 @@ const registry = {
         family: "Montserrat",
         provider: "google",
         import: "Montserrat",
+        // what shadcn installs outside Next; without it, it guesses from the item's name
+        dependency: "@fontsource-variable/montserrat",
         variable: "--font-montserrat",
         subsets: ["latin"],
       },
@@ -197,6 +199,8 @@ const registry = {
         family: "Outfit",
         provider: "google",
         import: "Outfit",
+        // what shadcn installs outside Next; without it, it guesses from the item's name
+        dependency: "@fontsource-variable/outfit",
         variable: "--font-outfit",
         subsets: ["latin"],
       },
@@ -223,7 +227,7 @@ const registry = {
       ],
       cssVars: { theme: foundation.theme },
       css: foundation.css,
-      docs: 'zzzUI is dark only: put its components on a dark ground, or add @zzzui/theme to turn the project\'s shadcn variables to zzzUI\'s. For Montserrat\'s true italic, add style: ["normal", "italic"] where your layout loads it.',
+      docs: 'zzzUI is dark only: put its components on a dark ground, or add @zzzui/theme to turn the project\'s shadcn variables to zzzUI\'s. For Montserrat\'s true italic, in Next add style: ["normal", "italic"] where your layout loads it; elsewhere, @import "@fontsource-variable/montserrat/wght-italic.css" in your stylesheet.',
     },
     {
       name: "theme",
