@@ -6,6 +6,13 @@ All notable changes to zzzUI are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-11-05
+
+zzzUI outside Next: installing in Vite, TanStack Start, React Router or Astro
+works now (it failed on the fonts) and has its own page. Also an FAQ,
+playgrounds on six component pages, and every docs page ends with its source
+on GitHub and the pages around it.
+
 ### Added
 
 - **Other frameworks** — installing in Vite, TanStack Start, React Router and
@@ -588,7 +595,8 @@ shadcn and Base UI, at https://zeroui.catforest.dev.
   can search, filter, take jobs from and hand them in, and a dial that turns
   the slant under a button, tabs and a field.
 
-[Unreleased]: https://github.com/maosensen/zzzUI/compare/v0.2.4...HEAD
+[Unreleased]: https://github.com/maosensen/zzzUI/compare/v0.2.5...HEAD
+[0.2.5]: https://github.com/maosensen/zzzUI/compare/v0.2.4...v0.2.5
 [0.2.4]: https://github.com/maosensen/zzzUI/compare/v0.2.3...v0.2.4
 [0.2.3]: https://github.com/maosensen/zzzUI/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/maosensen/zzzUI/compare/v0.2.1...v0.2.2

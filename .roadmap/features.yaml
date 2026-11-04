@@ -871,6 +871,7 @@ features:
     status: done
     priority: normal
     completedAt: 2026-11-04
+    shippedIn: v0.2.5
     note: '作者 11-04 让按顺序做第三批。其他框架页:用 shadcn 4.23 的模板(vite、start、react-router、astro,-b base)逐个实测安装、生产构建与浏览器(字体是否真加载、Select 能否打开、控制台),Vite 由主会话做,另三个由子代理做。实测查出两个真问题并修掉:非 Next 项目里 shadcn 按条目名猜字体包(@fontsource-variable/font,安装直接失败),改为在字体条目里写 dependency;Fontsource 的字体名是「Montserrat Variable」,token 字体栈原本匹配不上,补进栈里。Astro 不加 client:load 时 Select 打不开、标签页滑块不出现。常见问题页十问,每条对照代码或实测(shadcn add --diff / --overwrite)。演练场:通用 Playground(客户端,代码由 token 直接生成、与 highlight.ts 同色),先上 Button、Badge、Input、Toggle、Tabs、Progress 六页,另带圆角预设与 live 开关。文档页页脚:上一页/下一页按侧栏顺序,GitHub 源码链接(页面文件,以及同名的组件或代码块文件)。「复制为 Markdown」跳过页脚与演练场的控件。'
   - id: active-motion
     title: active 状态的跳动与渐变流动
