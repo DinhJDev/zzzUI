@@ -40,6 +40,8 @@ type CompassLabels = {
   ahead: string;
   /** A marker off to one side: "30 degrees right". */
   turn: (degrees: number, side: "left" | "right") => string;
+  /** One marker's sentence, from its label and where it is: "Depot: 30 degrees right." */
+  marker: (label: string, where: string) => string;
 };
 
 const compassLabels: CompassLabels = {
@@ -57,6 +59,7 @@ const compassLabels: CompassLabels = {
   facing: (direction, degrees) => `Facing ${direction}, ${degrees} degrees.`,
   ahead: "ahead",
   turn: (degrees, side) => `${degrees} degrees ${side}`,
+  marker: (label, where) => `${label}: ${where}.`,
 };
 
 /** 0–360, whatever comes in. */
@@ -95,9 +98,14 @@ function Compass({
       aria-label={`${said.facing(said.directions[point(h)], Math.round(h))} ${markers
         .map((m) => {
           const t = Math.round(turn(h, m.bearing));
-          return `${m.label}: ${t === 0 ? said.ahead : said.turn(Math.abs(t), t > 0 ? "right" : "left")}`;
+          return said.marker(
+            m.label,
+            t === 0
+              ? said.ahead
+              : said.turn(Math.abs(t), t > 0 ? "right" : "left"),
+          );
         })
-        .join(". ")}`}
+        .join(" ")}`}
       data-slot="compass"
       className={cn(
         "grid w-full max-w-xl justify-items-center gap-1",

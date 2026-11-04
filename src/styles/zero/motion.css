@@ -7,7 +7,7 @@
   --zero-dur-instant: 70ms; /* press down */
   --zero-dur-fast: 140ms; /* colour changes, hover */
   --zero-dur-base: 240ms; /* release, small moves */
-  --zero-dur-slow: 420ms; /* reveals, the sheen */
+  --zero-dur-slow: 420ms; /* long throws (the cut-in, a drawer), the sheen */
   --zero-dur-loop: 1600ms; /* one pass of anything that repeats while waiting: a sweep, a glint */
   --zero-dur-glitch: 320ms; /* the glitch: a few hard jumps, once */
   --zero-dur-cut: var(--zero-dur-slow); /* a cut-in's wipe: a long throw */
@@ -221,7 +221,7 @@
 
 /*
  * The cut-in: a band crossing the screen arrives by a wipe whose edge leans on the slant, from
- * the left, on the reveal timing (slow, it is a long throw), and leaves the same way out to the
+ * the left, on the slow timing (it is a long throw), and leaves the same way out to the
  * right, faster. --cut-in-h is the band's height, for the lean. Driven by Base UI's
  * data-starting-style and data-ending-style; under reduced motion the wipe takes no time.
  */

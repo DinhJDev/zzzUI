@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Hud } from "@/components/blocks/hud";
-import { Button } from "@/components/zero/button";
+import { buttonVariants } from "@/components/zero/button";
 import { ArrowRightIcon } from "@/components/zero/icons";
 import { enter, type LangProps, link, pick } from "@/lib/i18n/server";
 import { JsonLd } from "@/lib/seo/json-ld";
@@ -94,13 +94,9 @@ export default async function Home({ params }: LangProps) {
       />
       <SiteHeader
         end={
-          <Button
-            size="sm"
-            nativeButton={false}
-            render={<Link href={link("/docs")} />}
-          >
+          <Link href={link("/docs")} className={buttonVariants({ size: "sm" })}>
             {pick({ en: "Get started", zh: "快速开始" })}
-          </Button>
+          </Link>
         }
       />
 
@@ -151,22 +147,20 @@ export default async function Home({ params }: LangProps) {
               })}
             </p>
             <div className="flex flex-wrap gap-3">
-              <Button
-                size="lg"
-                nativeButton={false}
-                render={<Link href={link("/docs")} />}
+              {/* links that look like buttons: they stay links for screen readers */}
+              <Link
+                href={link("/docs")}
+                className={buttonVariants({ size: "lg" })}
               >
                 {pick({ en: "Get started", zh: "快速开始" })}
                 <ArrowRightIcon />
-              </Button>
-              <Button
-                size="lg"
-                variant="secondary"
-                nativeButton={false}
-                render={<Link href={link("/docs/button")} />}
+              </Link>
+              <Link
+                href={link("/docs/button")}
+                className={buttonVariants({ size: "lg", variant: "secondary" })}
               >
                 {pick({ en: "Components", zh: "组件" })}
-              </Button>
+              </Link>
             </div>
             <CodeBlock
               lang="bash"

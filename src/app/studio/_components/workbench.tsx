@@ -131,7 +131,7 @@ const accents = {
   lime: "#cde31c",
   cyan: "#2ee6d6",
   amber: "#ffb020",
-  magenta: "#ff5cae",
+  magenta: "#ff5daf",
 } as const;
 
 /** The corner presets (tokens.css): cut on the slant, then rounder and rounder. */
@@ -149,10 +149,18 @@ const timings = {
   "--zero-dur-fast": 140,
   "--zero-dur-base": 240,
   "--zero-dur-slow": 420,
+  "--zero-dur-draw": 720,
   "--zero-dur-loop": 1600,
   "--zero-dur-glitch": 320,
   "--zero-dur-hold": 480,
 } as const;
+
+/** Reduced motion sets these to 0 in motion.css: an inline value would bring them back. */
+const decorative = new Set([
+  "--zero-dur-loop",
+  "--zero-dur-glitch",
+  "--zero-dur-hold",
+]);
 
 /** The token values the dials set, only where they differ from the defaults. */
 function tokens(
@@ -164,9 +172,15 @@ function tokens(
   const out: Record<string, string> = {};
   if (slant !== 14) out["--zero-slant"] = `${slant}deg`;
   if (stroke !== 3) out["--zero-stroke"] = `${stroke}px`;
-  if (speed !== 1)
+  // speed, not length: 2× plays everything in half the time
+  if (speed !== 1) {
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     for (const [name, ms] of Object.entries(timings))
-      out[name] = `${Math.round(ms * speed)}ms`;
+      if (!(reduced && decorative.has(name)))
+        out[name] = `${Math.round(ms / speed)}ms`;
+  }
   if (accent !== "lime") {
     out["--color-zero-accent"] = accents[accent];
     out["--color-zero-accent-hi"] =

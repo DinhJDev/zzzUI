@@ -35,7 +35,7 @@
 
   /* Rarity: five tiers of worth, the way a game sorts its loot, for badges, card edges and list
    * marks. Hues kept clear of the accent, the focus yellow and danger; each is at least
-   * 6.3 : 1 on the ground, 5 : 1 on raised, and ink on it at least 6.9 : 1. */
+   * 6.3 : 1 on the ground, 5 : 1 on raised, and ink on it at least 6.8 : 1 (epic, the least, is 6.9). */
   --color-zero-rarity-common: #a6a6a6;
   --color-zero-rarity-uncommon: #4fcf6a;
   --color-zero-rarity-rare: #4a9eff;
@@ -143,7 +143,7 @@
 :root {
   --zero-accent-lime: #cde31c;
   --zero-accent-cyan: #2ee6d6;
-  --zero-accent-magenta: #ff5cae;
+  --zero-accent-magenta: #ff5daf;
   --zero-accent-amber: #ffbf3c;
   --zero-accent-mint: #5ff0a8;
   --zero-accent-sky: #6cc8ff;
