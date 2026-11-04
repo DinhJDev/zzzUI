@@ -6,6 +6,7 @@ import { Demo } from "../_components/demo";
 import { DocHeader, DocSection, PropsTable, Prose } from "../_components/doc";
 import { Install } from "../_components/install";
 import ProgressKinds from "../_demos/progress-kinds";
+import ProgressPlayground from "../_playgrounds/progress";
 
 export const generateMetadata = metadataFor("/docs/progress");
 
@@ -23,6 +24,9 @@ export default async function ProgressPage({ params }: LangProps) {
       />
       <DocSection id="install">
         <Install item="progress" />
+      </DocSection>
+      <DocSection id="playground">
+        <ProgressPlayground />
       </DocSection>
       <DocSection id="examples">
         <Demo

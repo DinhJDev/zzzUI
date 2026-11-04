@@ -6,6 +6,7 @@ import { Demo } from "../_components/demo";
 import { DocHeader, DocSection, PropsTable, Prose } from "../_components/doc";
 import { Install } from "../_components/install";
 import BadgeVariants from "../_demos/badge-variants";
+import BadgePlayground from "../_playgrounds/badge";
 
 export const generateMetadata = metadataFor("/docs/badge");
 
@@ -23,6 +24,9 @@ export default async function BadgePage({ params }: LangProps) {
       />
       <DocSection id="install">
         <Install item="badge" />
+      </DocSection>
+      <DocSection id="playground">
+        <BadgePlayground />
       </DocSection>
       <DocSection id="examples">
         <Demo

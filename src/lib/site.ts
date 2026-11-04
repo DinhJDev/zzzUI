@@ -8,3 +8,6 @@ export const SITE_URL = "https://zzzui.catforest.dev";
 
 /** Where shadcn finds @zzzui items. */
 export const REGISTRY_URL = `${SITE_URL}/r/{name}.json`;
+
+/** The public repository: the docs link each page's source and the licence here. */
+export const REPO_URL = "https://github.com/maosensen/zzzUI";

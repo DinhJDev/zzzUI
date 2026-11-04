@@ -7,6 +7,7 @@ import { Demo } from "../_components/demo";
 import { DocHeader, DocSection, PropsTable, Prose } from "../_components/doc";
 import { Install } from "../_components/install";
 import ToggleBasic from "../_demos/toggle-basic";
+import TogglePlayground from "../_playgrounds/toggle";
 
 export const generateMetadata = metadataFor("/docs/toggle");
 
@@ -24,6 +25,9 @@ export default async function TogglePage({ params }: LangProps) {
       />
       <DocSection id="install">
         <Install item="toggle" />
+      </DocSection>
+      <DocSection id="playground">
+        <TogglePlayground />
       </DocSection>
       <DocSection id="examples">
         <Demo

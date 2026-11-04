@@ -52,10 +52,17 @@ function inline(node: Node): string {
   }
 }
 
-/** A block of the page as Markdown; live demos are left out, their source comes after them. */
+/**
+ * A block of the page as Markdown; live demos are left out (their source comes after them), and
+ * so are a playground's dials and the page's footer.
+ */
 function block(el: Element): string {
   if (!(el instanceof HTMLElement)) return "";
-  if (el.matches("[data-demo], button, [hidden], [aria-hidden='true']"))
+  if (
+    el.matches(
+      "[data-demo], [data-no-copy], footer, button, [hidden], [aria-hidden='true']",
+    )
+  )
     return "";
   // a page already left, kept hidden in the document
   if (!el.checkVisibility()) return "";

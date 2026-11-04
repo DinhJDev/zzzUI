@@ -20,6 +20,18 @@ export const KEYWORDS: Record<PagePath, { phrases: string[]; where: string }> =
       phrases: ["install shadcn registry", "shadcn namespace registry add"],
       where: "title and the first two steps",
     },
+    "/docs/frameworks": {
+      phrases: [
+        "shadcn vite component library",
+        "shadcn tanstack start",
+        "shadcn astro",
+      ],
+      where: "title, description and the framework sections",
+    },
+    "/docs/faq": {
+      phrases: ["zzzui faq", "shadcn registry troubleshooting"],
+      where: "title and the questions",
+    },
     "/docs/ai": {
       phrases: ["shadcn mcp registry", "llms.txt component library"],
       where: "title, description and the MCP section",

@@ -63,6 +63,8 @@ zzzUI 站点中文版的用词。中文是重写，不是翻译（user 级 `i18n
 | series | 数据系列 | series | 不简写成「系列」作主语 |
 | legend | 图例 | legend | |
 | tooltip（图表的） | 提示框 | tooltip | Tooltip 组件页沿用组件名 |
+| playground | 演练场 | playground | 组件页上调属性、看效果、出代码的一节；控件名保留属性名原样 |
+| other frameworks | 其他框架 | other frameworks | Next 以外的安装方式（Vite、TanStack Start、React Router、Astro） |
 
 ## 写法约定
 

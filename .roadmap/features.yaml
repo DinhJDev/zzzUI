@@ -865,6 +865,13 @@ features:
     completedAt: 2026-11-04
     shippedIn: v0.2.4
     note: '第一批之后作者要求继续。七页由三个子代理并行起草(页面先由主会话统一登记进 site.ts、侧栏与指南总览,子代理只新建文件),逐条对照源码:指南 motion、forms、localization、composition,地基 colors、typography;中文经独立审校。起草中查出并修掉:magenta 实为 6.97:1(改 #ff5daf,7.01:1,取色器不再拒绝自家预设)、稀有度注释的 6.9 实为 6.897(改称至少 6.8)、两篇指南「避开焦点黄」与代码相反(统一为墨黑间隙在任何填充上都可见)、首页三个按钮式链接被读成 button(改为套 buttonVariants 的 Link,Base UI 文档也这样建议)、工作台速度旋钮方向反了且内联值压过减少动态(改为真正的速度并在减少动态时不写装饰时长)、主题指南对减少动态的说法过头、Compass 读屏句子写死英文标点(加 labels.marker)、表单页中文示例标题「职位」改「委托」。也起草了 RTL 指南并查出十几处尚未镜像(CornerClose、Drawer 左右、斜切块切角侧的内边距、Carousel 与 Inventory 的方向键、text-left 等);作者 11-04 定:不面向 RTL 地区,RTL 指南撤下(备份未入库),镜像修复不做,原有的 Direction 组件页保留。'
+  - id: docs-batch-3
+    title: 文档补齐第三批(其他框架安装、常见问题、演练场、上一页下一页与源码链接)
+    area: 站点与文档
+    status: done
+    priority: normal
+    completedAt: 2026-11-04
+    note: '作者 11-04 让按顺序做第三批。其他框架页:用 shadcn 4.23 的模板(vite、start、react-router、astro,-b base)逐个实测安装、生产构建与浏览器(字体是否真加载、Select 能否打开、控制台),Vite 由主会话做,另三个由子代理做。实测查出两个真问题并修掉:非 Next 项目里 shadcn 按条目名猜字体包(@fontsource-variable/font,安装直接失败),改为在字体条目里写 dependency;Fontsource 的字体名是「Montserrat Variable」,token 字体栈原本匹配不上,补进栈里。Astro 不加 client:load 时 Select 打不开、标签页滑块不出现。常见问题页十问,每条对照代码或实测(shadcn add --diff / --overwrite)。演练场:通用 Playground(客户端,代码由 token 直接生成、与 highlight.ts 同色),先上 Button、Badge、Input、Toggle、Tabs、Progress 六页,另带圆角预设与 live 开关。文档页页脚:上一页/下一页按侧栏顺序,GitHub 源码链接(页面文件,以及同名的组件或代码块文件)。「复制为 Markdown」跳过页脚与演练场的控件。'
   - id: active-motion
     title: active 状态的跳动与渐变流动
     area: 地基

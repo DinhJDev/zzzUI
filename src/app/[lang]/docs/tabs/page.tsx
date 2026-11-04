@@ -10,6 +10,7 @@ import TabsBasic from "../_demos/tabs-basic";
 import TabsHotkeys from "../_demos/tabs-hotkeys";
 import TabsIcons from "../_demos/tabs-icons";
 import TabsSizes from "../_demos/tabs-sizes";
+import TabsPlayground from "../_playgrounds/tabs";
 
 export const generateMetadata = metadataFor("/docs/tabs");
 
@@ -29,6 +30,9 @@ export default async function TabsPage({ params }: LangProps) {
       />
       <DocSection id="install">
         <Install item="tabs" />
+      </DocSection>
+      <DocSection id="playground">
+        <TabsPlayground />
       </DocSection>
       <DocSection id="examples">
         <Demo

@@ -105,6 +105,20 @@ export const PAGES = [
     },
   },
   {
+    path: "/docs/frameworks",
+    title: "Install zzzUI in Vite, TanStack Start, React Router or Astro",
+    description:
+      "zzzUI outside Next.js: create the project with shadcn, add the @zzzui registry, and what differs per framework, from the fonts to the dark class.",
+    crumb: "Other frameworks",
+    group: "start",
+    zh: {
+      title: "在 Vite、TanStack Start、React Router 或 Astro 中安装 zzzUI",
+      description:
+        "在 Next.js 以外使用 zzzUI：用 shadcn 创建项目、添加 @zzzui registry，以及各框架在字体、暗色 class 等方面的差异。",
+      crumb: "其他框架",
+    },
+  },
+  {
     path: "/docs/ai",
     title: "Use zzzUI with AI agents",
     description:
@@ -116,6 +130,20 @@ export const PAGES = [
       description:
         "让 AI 编程助手用好 zzzUI：读取 llms.txt，通过 shadcn 的 MCP 服务器安装组件，并在 AGENTS.md 中写明 zzzUI 的使用规则。",
       crumb: "AI 编程助手",
+    },
+  },
+  {
+    path: "/docs/faq",
+    title: "FAQ and troubleshooting",
+    description:
+      "Answers to what comes up when installing zzzUI: the true italic, a light page, living next to shadcn/ui, versions, Server Components, corners, motion, updating and the licence.",
+    crumb: "FAQ",
+    group: "start",
+    zh: {
+      title: "常见问题与排错",
+      description:
+        "安装 zzzUI 时常见问题的解答：真正的斜体、亮色页面、与 shadcn/ui 共存、版本要求、服务端组件、圆角、动效、组件更新与许可证。",
+      crumb: "常见问题",
     },
   },
   {

@@ -33,15 +33,19 @@ export default async function GettingStartedPage({ params }: LangProps) {
                 A project already set up for shadcn (
                 <code>components.json</code>) on Tailwind CSS v4 and React 19.
                 zzzUI is built on <strong>Base UI</strong>, not Radix; the
-                components bring it with them. It is tested on Next.js.
+                components bring it with them. These steps are for Next.js; for
+                Vite, TanStack Start, React Router or Astro, see{" "}
+                <Link href={link("/docs/frameworks")}>Other frameworks</Link>.
               </p>
             ),
             zh: (
               <p>
                 需要一个已配置好 shadcn 的项目（含 <code>components.json</code>
                 ），使用 Tailwind CSS v4 与 React 19。zzzUI 基于{" "}
-                <strong>Base UI</strong> 而非 Radix，安装组件时会一并带上。已在
-                Next.js 上测试。
+                <strong>Base UI</strong> 而非
+                Radix，安装组件时会一并带上。以下步骤针对 Next.js；使用
+                Vite、TanStack Start、React Router 或 Astro 时，见
+                <Link href={link("/docs/frameworks")}>其他框架</Link>。
               </p>
             ),
           })}

@@ -11,6 +11,7 @@ import InputBasic from "../_demos/input-basic";
 import InputSizes from "../_demos/input-sizes";
 import InputSlots from "../_demos/input-slots";
 import InputStates from "../_demos/input-states";
+import InputPlayground from "../_playgrounds/input";
 
 export const generateMetadata = metadataFor("/docs/input");
 
@@ -28,6 +29,9 @@ export default async function InputPage({ params }: LangProps) {
       />
       <DocSection id="install">
         <Install item="input" />
+      </DocSection>
+      <DocSection id="playground">
+        <InputPlayground />
       </DocSection>
       <DocSection id="examples">
         <Demo file="input-basic" title={pick({ en: "Basic", zh: "基础" })}>

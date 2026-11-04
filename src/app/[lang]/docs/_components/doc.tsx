@@ -18,6 +18,7 @@ export function DocHeader({ title, lead }: { title: string; lead: string }) {
 /** The sections every component page has; their titles come in both languages from here. */
 const standard: Record<string, { en: string; zh: string }> = {
   install: { en: "Install", zh: "安装" },
+  playground: { en: "Playground", zh: "演练场" },
   examples: { en: "Examples", zh: "示例" },
   behaviour: { en: "Behaviour", zh: "行为" },
   accessibility: { en: "Keyboard and accessibility", zh: "键盘与无障碍" },
@@ -31,7 +32,7 @@ export function DocSection({
   children,
 }: {
   id: string;
-  /** Leave out for a standard section (install, examples, behaviour, accessibility, props, preview). */
+  /** Leave out for a standard section (install, playground, examples, behaviour, accessibility, props, preview). */
   title?: string;
   children: ReactNode;
 }) {

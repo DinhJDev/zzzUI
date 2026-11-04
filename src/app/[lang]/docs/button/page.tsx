@@ -10,6 +10,7 @@ import ButtonCuts from "../_demos/button-cuts";
 import ButtonIcon from "../_demos/button-icon";
 import ButtonSizes from "../_demos/button-sizes";
 import ButtonVariants from "../_demos/button-variants";
+import ButtonPlayground from "../_playgrounds/button";
 
 export const generateMetadata = metadataFor("/docs/button");
 
@@ -27,6 +28,9 @@ export default async function ButtonPage({ params }: LangProps) {
       />
       <DocSection id="install">
         <Install item="button" />
+      </DocSection>
+      <DocSection id="playground">
+        <ButtonPlayground />
       </DocSection>
       <DocSection id="examples">
         <Demo

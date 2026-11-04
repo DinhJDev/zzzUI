@@ -693,6 +693,16 @@ in the style picked from four tried in the studio (the sheen).
   close button, Drawer's sides, the padding on a slab's cut side, Carousel's and Inventory's
   arrow keys, text-left); it was withdrawn rather than published as a list of gaps, and the
   mirroring is not done. The Direction page (Base UI's provider) stays as it was.
+- **The third batch** (2026-11-04): other frameworks, an FAQ, playgrounds, and every page's
+  footer (prev / next, its source on GitHub). The frameworks page is written from installs that
+  were actually run: shadcn's own templates (vite, start, react-router, astro with `-b base`), the
+  registry from the dev server, a production build and a look in the browser for each. They found
+  that installing outside Next failed outright (shadcn names the Fontsource package after the font
+  item, `font`, unless the item gives a `dependency`) and that, once installed, the fonts did not
+  apply (Fontsource's faces are "Montserrat Variable", which the token stack did not list); both
+  fixed. Astro needs `client:load` on the island, or a select does not open and the tab slab, which
+  is measured in the browser, never appears. A playground writes its code from tokens it builds
+  itself rather than highlighting on the client; six component pages have one.
 
 ## The look is ours
 

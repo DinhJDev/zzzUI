@@ -130,6 +130,9 @@ props table per part. A demo is its own file in `_demos/`; the page renders it a
 file's source, so demo and code cannot drift. Code is highlighted on the server
 (`_lib/highlight.ts`, cached with `"use cache"`) in zzzUI's own colours. A new component gets demos,
 a page in both languages, and an entry in `_nav.ts`.
+A component whose props are few and enumerable can also get a playground
+(`_playgrounds/<slug>.tsx` on the shared `_components/playground.tsx`). Every page ends with its
+source on GitHub and the pages before and after it (`_components/page-footer.tsx`, from `_nav.ts`).
 
 ### Deploy
 

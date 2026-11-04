@@ -6,6 +6,30 @@ All notable changes to zzzUI are documented here. The format is based on
 
 ## [Unreleased]
 
+### Added
+
+- **Other frameworks** — installing in Vite, TanStack Start, React Router and
+  Astro, each tried with a production build: creating the project with
+  shadcn's template, the fonts from Fontsource and Montserrat's italic, the
+  dark class, and hydrating an Astro island with `client:load`.
+- **FAQ and troubleshooting** — the true italic, a light page, living next
+  to shadcn/ui's own components, the versions needed, Server Components,
+  corners, calming the motion, updating an installed component, the language
+  of what components say, the licence.
+- **Playgrounds** on the Button, Badge, Input, Toggle, Tabs and Progress
+  pages: dials for each prop and the corner preset (and live, where there is an
+  active part), the component as set, and its JSX to copy.
+- **Every docs page ends** with links to its source on GitHub (and to the
+  component's or block's) and to the pages before and after it.
+
+### Fixed
+
+- **Installing outside Next** failed: shadcn guessed the font packages from
+  the font items' names (`@fontsource-variable/font`). The items now name
+  Fontsource's packages, and the font tokens list Fontsource's face names
+  ("Montserrat Variable", "Outfit Variable"), which the fonts would otherwise
+  not have matched.
+
 ## [0.2.4] - 2026-11-04
 
 The rest of what a component library's docs are expected to have: guides for

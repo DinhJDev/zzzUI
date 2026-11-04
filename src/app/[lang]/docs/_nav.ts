@@ -11,7 +11,9 @@ export const docsNav: NavGroup[] = [
     zh: "开始",
     pages: [
       { href: "/docs", title: "Getting started", zh: "快速开始" },
+      { href: "/docs/frameworks", title: "Other frameworks", zh: "其他框架" },
       { href: "/docs/ai", title: "AI agents", zh: "AI 编程助手" },
+      { href: "/docs/faq", title: "FAQ", zh: "常见问题" },
       { href: "/docs/changelog", title: "Changelog", zh: "更新日志" },
     ],
   },
