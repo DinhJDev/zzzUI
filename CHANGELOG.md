@@ -6,6 +6,12 @@ All notable changes to zzzUI are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-11-04
+
+The rest of what a component library's docs are expected to have: guides for
+motion, forms, localization and composition, and references for every colour
+and the type scale. Magenta now holds ink at 7 : 1 like the other presets.
+
 ### Added
 
 - **Four guides and two references** — Motion (every duration and easing,
@@ -558,7 +564,8 @@ shadcn and Base UI, at https://zeroui.catforest.dev.
   can search, filter, take jobs from and hand them in, and a dial that turns
   the slant under a button, tabs and a field.
 
-[Unreleased]: https://github.com/maosensen/zzzUI/compare/v0.2.3...HEAD
+[Unreleased]: https://github.com/maosensen/zzzUI/compare/v0.2.4...HEAD
+[0.2.4]: https://github.com/maosensen/zzzUI/compare/v0.2.3...v0.2.4
 [0.2.3]: https://github.com/maosensen/zzzUI/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/maosensen/zzzUI/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/maosensen/zzzUI/compare/v0.2.0...v0.2.1
