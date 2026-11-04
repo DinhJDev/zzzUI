@@ -2,6 +2,7 @@ import { enter, type LangProps, pick } from "@/lib/i18n/server";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { docGraph } from "@/seo/graph";
 import { metadataFor } from "@/seo/site";
+import { A11ySection } from "../_components/a11y-section";
 import { Demo } from "../_components/demo";
 import { DocHeader, DocSection, PropsTable, Prose } from "../_components/doc";
 import { Install } from "../_components/install";
@@ -57,6 +58,7 @@ export default async function SliderPage({ params }: LangProps) {
           })}
         </Prose>
       </DocSection>
+      <A11ySection slug="slider" />
       <DocSection id="props">
         <PropsTable
           part="Slider"
@@ -109,6 +111,15 @@ export default async function SliderPage({ params }: LangProps) {
               description: pick({
                 en: "For a range: how close the two thumbs may come.",
                 zh: "范围选择时，两个滑块之间允许的最小间距（以步长计）。",
+              }),
+            },
+            {
+              name: "labels",
+              type: "Partial<SliderLabels>",
+              default: "sliderLabels",
+              description: pick({
+                en: "For a range: what its thumbs are called, in another language. thumb(label, index) gets the aria-label and 0 for the lower thumb.",
+                zh: "范围选择时，用其他语言为两个滑块命名。thumb(label, index) 接收 aria-label 与序号，较低的滑块为 0。",
               }),
             },
           ]}

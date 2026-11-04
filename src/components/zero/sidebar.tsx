@@ -251,6 +251,8 @@ function Sidebar({
       />
       <div
         data-slot="sidebar-container"
+        // folded off the screen, its links must not take focus either
+        inert={state === "collapsed" && collapsible === "offcanvas"}
         className={cn(
           "fixed inset-y-0 z-zero-sticky hidden h-svh w-(--sidebar-width) md:flex",
           "transition-[left,right,width] duration-(--zero-dur-base) ease-(--zero-ease-out)",
@@ -465,6 +467,8 @@ function SidebarMenuButton({
     defaultTagName: "button",
     props: mergeProps<"button">(
       {
+        // the active row is the page being shown, for screen readers as well as by its colour
+        "aria-current": isActive ? "page" : undefined,
         className: cn(
           row,
           "text-zero-md [--slab-h:var(--height-zero-md)] [&_svg]:size-[1.15em]",
@@ -537,6 +541,7 @@ function SidebarMenuSubButton({
     defaultTagName: "a",
     props: mergeProps<"a">(
       {
+        "aria-current": isActive ? "page" : undefined,
         className: cn(
           row,
           "text-zero-sm [--slab-h:var(--height-zero-sm)] [&_svg]:size-[1.1em]",

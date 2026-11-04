@@ -115,8 +115,8 @@ function PaginationEllipsis({
   label?: string;
 }) {
   return (
+    // the dots are drawn, the label is read: hiding the whole span would hide the label too
     <span
-      aria-hidden
       data-slot="pagination-ellipsis"
       className={cn(
         "flex h-(--height-zero-sm) w-[calc(var(--height-zero-sm)*(1+tan(var(--zero-slant))))] items-center justify-center text-zero-text-3",
@@ -124,7 +124,7 @@ function PaginationEllipsis({
       )}
       {...props}
     >
-      <MoreIcon />
+      <MoreIcon aria-hidden />
       <span className="sr-only">{label}</span>
     </span>
   );

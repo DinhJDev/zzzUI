@@ -8,16 +8,31 @@ import { cn } from "@/lib/zero/cn";
  * thumb: light, outlined in ink, lifting to the accent while it is dragged. Horizontal only; one
  * value, or two for a range (pass an array). Sized in em.
  */
+/** What a range's thumbs are called, in English; pass `labels` to say it in another language. */
+type SliderLabels = {
+  /** A thumb's name in a range: the slider's name and which end it holds (0 is the lower). */
+  thumb: (label: string, index: number) => string;
+};
+
+const sliderLabels: SliderLabels = {
+  thumb: (label, index) => `${label}, ${index === 0 ? "from" : "to"}`,
+};
+
 function Slider({
   className,
   "aria-label": label,
+  labels,
   ...props
-}: SliderPrimitive.Root.Props) {
+}: SliderPrimitive.Root.Props & {
+  /** A range's thumb names in another language: any part of sliderLabels. */
+  labels?: Partial<SliderLabels>;
+}) {
+  const said = { ...sliderLabels, ...labels };
   const initial = props.value ?? props.defaultValue;
   const values = Array.isArray(initial) ? initial.length : 1;
   // a thumb is the control a screen reader lands on, so the slider's name goes there
   const thumbLabel = (index: number) =>
-    label && values > 1 ? `${label}, ${index === 0 ? "from" : "to"}` : label;
+    label && values > 1 ? said.thumb(label, index) : label;
   return (
     <SliderPrimitive.Root
       data-slot="slider"
@@ -61,4 +76,4 @@ function Slider({
   );
 }
 
-export { Slider };
+export { Slider, type SliderLabels, sliderLabels };

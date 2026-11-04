@@ -108,14 +108,13 @@ function BreadcrumbEllipsis({
   label?: string;
 }) {
   return (
+    // the dots are drawn, the label is read: hiding the whole span would hide the label too
     <span
       data-slot="breadcrumb-ellipsis"
-      role="presentation"
-      aria-hidden="true"
       className={cn("flex items-center text-zero-text-3", className)}
       {...props}
     >
-      <MoreIcon />
+      <MoreIcon aria-hidden />
       <span className="sr-only">{label}</span>
     </span>
   );
