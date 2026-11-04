@@ -2,6 +2,7 @@ import { enter, type LangProps, pick } from "@/lib/i18n/server";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { docGraph } from "@/seo/graph";
 import { metadataFor } from "@/seo/site";
+import { A11ySection } from "../_components/a11y-section";
 import { Demo } from "../_components/demo";
 import { DocHeader, DocSection, PropsTable, Prose } from "../_components/doc";
 import { Install } from "../_components/install";
@@ -54,6 +55,7 @@ export default async function CollapsiblePage({ params }: LangProps) {
           })}
         </Prose>
       </DocSection>
+      <A11ySection slug="collapsible" />
       <DocSection id="props">
         <PropsTable
           part="Collapsible"

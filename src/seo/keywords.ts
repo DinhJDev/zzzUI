@@ -24,6 +24,28 @@ export const KEYWORDS: Record<PagePath, { phrases: string[]; where: string }> =
       phrases: ["shadcn mcp registry", "llms.txt component library"],
       where: "title, description and the MCP section",
     },
+    "/docs/changelog": {
+      phrases: ["zzzui changelog", "zzzui releases"],
+      where: "title and lead",
+    },
+    "/docs/guides/accessibility": {
+      phrases: [
+        "accessible game ui react",
+        "react component library accessibility",
+      ],
+      where: "title, description and the first section",
+    },
+    "/docs/utilities": {
+      phrases: [
+        "tailwind slanted button css",
+        "clip-path slanted shape tailwind",
+      ],
+      where: "title, description and the slab section",
+    },
+    "/docs/hooks": {
+      phrases: ["react accent color hook", "motion timing tokens react"],
+      where: "description and the accent section",
+    },
     "/docs/button": {
       phrases: ["slanted button component react", "game ui button shadcn"],
       where: "description and lead",

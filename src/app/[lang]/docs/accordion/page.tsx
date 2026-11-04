@@ -2,6 +2,7 @@ import { enter, type LangProps, pick } from "@/lib/i18n/server";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { docGraph } from "@/seo/graph";
 import { metadataFor } from "@/seo/site";
+import { A11ySection } from "../_components/a11y-section";
 import { Demo } from "../_components/demo";
 import { DocHeader, DocSection, PropsTable, Prose } from "../_components/doc";
 import { Install } from "../_components/install";
@@ -47,8 +48,8 @@ export default async function AccordionPage({ params }: LangProps) {
                   motion it simply appears.
                 </p>
                 <p>
-                  Arrow keys move between headings, Enter or Space opens one.
-                  Each heading is a button inside a heading element.
+                  Tab and Shift+Tab move between headings, Enter or Space opens
+                  one. Each heading is a button inside a heading element.
                 </p>
               </>
             ),
@@ -59,7 +60,7 @@ export default async function AccordionPage({ params }: LangProps) {
                   可让多项同时保持展开。内容展开到自身高度，收起时更快；开启「减少动态效果」时直接显示，不播放动画。
                 </p>
                 <p>
-                  用方向键在各标题间切换焦点，按 Enter
+                  按 Tab 和 Shift+Tab 在各标题间移动焦点，按 Enter
                   或空格键展开当前项。每个标题都是置于标题元素（heading）内的按钮。
                 </p>
               </>
@@ -67,6 +68,7 @@ export default async function AccordionPage({ params }: LangProps) {
           })}
         </Prose>
       </DocSection>
+      <A11ySection slug="accordion" />
       <DocSection id="props">
         <PropsTable
           part="Accordion"

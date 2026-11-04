@@ -672,6 +672,15 @@ in the style picked from four tried in the studio (the sheen).
 - **The nav scrolls on its own** beside the page, which scrolls the content.
 - **AI agents** get a page: llms.txt, shadcn's MCP server reading `@zzzui` from components.json,
   and rules for AGENTS.md. No MCP server of zzzUI's own: shadcn's already serves any registry.
+- **What mature libraries have and we lacked** (compared with appica.dev/ui, shadcn and Base UI;
+  the author took the first of three batches): a changelog page and the version in the header;
+  on a wide screen a third column with the page's sections and Copy as Markdown, made from the
+  page itself so it never drifts; reference pages for the utilities and the hooks; an
+  accessibility guide; and a Keyboard and accessibility section on each interactive component's
+  page, from one table (`docs/_lib/a11y.ts`) written against each component's source and the
+  Base UI part it wraps. Writing it found four accessibility bugs (fixed) and five places where
+  the docs said what the code does not (corrected). The second batch (motion, colour and type
+  references, localising the components, forms, RTL, composition) waits.
 
 ## The look is ours
 

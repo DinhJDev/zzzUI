@@ -2,6 +2,7 @@ import { enter, type LangProps, pick } from "@/lib/i18n/server";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { docGraph } from "@/seo/graph";
 import { metadataFor } from "@/seo/site";
+import { A11ySection } from "../_components/a11y-section";
 import { Demo } from "../_components/demo";
 import { DocHeader, DocSection, PropsTable, Prose } from "../_components/doc";
 import { Install } from "../_components/install";
@@ -41,7 +42,7 @@ export default async function RadialMenuPage({ params }: LangProps) {
                   Up to eight items around a ring, the first at the top, going
                   clockwise. Pointing anywhere picks the item in that direction,
                   so a flick of the mouse is enough; a bright wedge swings to it
-                  and the centre names it. A click or Enter chooses it.
+                  and the centre names it. A click, Enter or Space chooses it.
                 </p>
                 <p>
                   The arrow keys go round the ring. Focus stays on the wheel and
@@ -54,8 +55,8 @@ export default async function RadialMenuPage({ params }: LangProps) {
             zh: (
               <>
                 <p>
-                  最多八个选项环绕成一圈，第一个在正上方，按顺时针排列。指针指向任意位置，都会选中该方向上的选项，因此只需轻甩鼠标；一块高亮扇区随之转到该选项，中央显示其名称。单击或按
-                  Enter 确认选择。
+                  最多八个选项环绕成一圈，第一个在正上方，按顺时针排列。指针指向任意位置，都会选中该方向上的选项，因此只需轻甩鼠标；一块高亮扇区随之转到该选项，中央显示其名称。单击、按
+                  Enter 或空格键确认选择。
                 </p>
                 <p>
                   按方向键可沿圆环切换选项。焦点始终留在轮盘上，当前选项通过{" "}
@@ -67,6 +68,7 @@ export default async function RadialMenuPage({ params }: LangProps) {
           })}
         </Prose>
       </DocSection>
+      <A11ySection slug="radial-menu" />
       <DocSection id="props">
         <PropsTable
           part="RadialMenu"

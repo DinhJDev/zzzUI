@@ -224,10 +224,10 @@ export default async function ThemeTokensGuide({ params }: LangProps) {
             zh: (
               <>
                 <p>
-                  zzzUI 默认在斜切角度上切出棱角。想要更柔和的外观，可以在{" "}
+                  zzzUI 的边角默认按斜切角度斜切。想要更柔和的外观，可以在{" "}
                   <code>&lt;html&gt;</code> 上设置圆角预设{" "}
                   <code>data-zero-radius</code>
-                  ；设在其他元素上，则只改变该元素内部。可选值为{" "}
+                  ；设在其他元素上，则只影响该元素内部。可选值为{" "}
                   <code>none</code>（默认，斜切）、<code>sm</code>、
                   <code>md</code>、<code>lg</code> 和 <code>full</code>；选{" "}
                   <code>full</code>{" "}
@@ -235,7 +235,7 @@ export default async function ThemeTokensGuide({ params }: LangProps) {
                 </p>
                 <p>
                   圆角预设会取代斜切，而不是与斜切叠加：它把斜切角度设为
-                  0，所有斜切块都改为圆角。面板、卡片和表格也随之变圆，但幅度更小，不会变成胶囊形。描边和焦点框都会沿圆角走。头像这类本来就是圆形的元素保持不变，图标也仍保留切角。
+                  0，所有斜切块都改为圆角。面板、卡片和表格也随之变圆，但圆角更小，不会变成胶囊形。描边和焦点框都随圆角弯曲。头像这类本来就是圆形的元素保持不变，图标也仍保留切角。
                 </p>
               </>
             ),
@@ -381,11 +381,11 @@ export default async function ThemeTokensGuide({ params }: LangProps) {
             zh: (
               <p>
                 在 <code>&lt;html&gt;</code> 上设置 <code>data-zero-live</code>
-                ，每组中处于激活状态的那一项就会带上一点动态：一道高光沿斜切方向扫过选中的标签页、按下的
+                ，每组中的激活项就会带上一点动态效果：一道高光沿斜切方向扫过选中的标签页、按下的
                 Toggle、打开的
-                Switch、勾选的复选框，以及列表中高亮的那一行，随后停留几秒再扫过。这项效果默认关闭，控件多的页面因此保持安静；设置{" "}
+                Switch、勾选的复选框，以及列表中高亮的那一行，每次扫过后间隔几秒。这项效果默认关闭，控件多的页面因此保持安静；设置{" "}
                 <code>data-zero-live="off"</code>{" "}
-                可以在页面的某一部分里再次关闭它，开启「减少动态效果」时则始终不会播放。
+                可以在页面的局部重新关闭它，开启「减少动态效果」时则始终不会播放。
               </p>
             ),
           })}
@@ -422,14 +422,14 @@ export default async function ThemeTokensGuide({ params }: LangProps) {
             zh: (
               <p>
                 <code>pattern</code> 工具类会在元素上平铺一组 zzzUI
-                自己的小图形，不透明度只有百分之几，并让它们缓慢、无止境地向右下方流动，使静止的画面多一分动感，又不会出现需要阅读的内容。卡片头部、空状态和各区块的背景已经用上了它。图案有五种预设，在{" "}
+                自己设计的小图形，不透明度只有百分之几，并让它们缓慢、无止境地向右下方流动，使静止的界面多一分动感，又不添加任何需要阅读的内容。卡片头部、空状态和各代码块的背景已经用上了它。图案有五种预设，在{" "}
                 <code>&lt;html&gt;</code> 或任意元素上用{" "}
                 <code>data-zero-pattern</code> 选择：<code>shapes</code>
                 （默认）、<code>dots</code>、<code>cross</code>、
                 <code>slant</code> 和 <code>grid</code>，设为 <code>none</code>{" "}
-                则不显示。只应把它用在大块深色区域，不要放在需要长时间阅读的文字底下。图案会被元素裁切，因此元素需要设置定位、不能占用自身的{" "}
+                则不显示。只应把它用在大块深色区域，不要置于需要长时间阅读的文字下方。图案会被元素裁切，因此元素需要设置定位，自身不能再使用{" "}
                 <code>::before</code>
-                ，内容也不应超出元素。开启「减少动态效果」时图案会停住。
+                ，内容也不应超出元素。开启「减少动态效果」时图案停止流动。
               </p>
             ),
           })}

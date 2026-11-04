@@ -2,6 +2,7 @@ import { enter, type LangProps, link, pick } from "@/lib/i18n/server";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { docGraph } from "@/seo/graph";
 import { metadataFor } from "@/seo/site";
+import { A11ySection } from "../_components/a11y-section";
 import { Demo } from "../_components/demo";
 import { DocHeader, DocSection, PropsTable, Prose } from "../_components/doc";
 import { Install } from "../_components/install";
@@ -72,13 +73,14 @@ export default async function AccentSwitchPage({ params }: LangProps) {
                   two keep the accent the same way.
                 </p>
                 <p>
-                  Corners are not switchable: zzzUI cuts, it does not round. The
-                  nearest knob is the slant, <code>--zero-slant</code>; at{" "}
-                  <code>0deg</code> every cut becomes a square corner (see{" "}
+                  Corners switch the same way, with a preset:{" "}
+                  <code>data-zero-radius</code> on <code>&lt;html&gt;</code>{" "}
+                  goes from the cut (<code>none</code>, the default) to round (
+                  <code>sm</code> to <code>full</code>); see{" "}
                   <a href={link("/docs/guides/theme-tokens")}>
                     Theme zzzUI with its tokens
                   </a>
-                  ).
+                  .
                 </p>
               </>
             ),
@@ -111,20 +113,21 @@ export default async function AccentSwitchPage({ params }: LangProps) {
                   ；两者保存强调色的方式相同。
                 </p>
                 <p>
-                  圆角不可切换：zzzUI
-                  只用斜切，不用圆角。最接近的调节项是斜切角度{" "}
-                  <code>--zero-slant</code>；设为 <code>0deg</code>{" "}
-                  时，所有切角都变为直角（参见
+                  圆角也可以用预设切换：在 <code>&lt;html&gt;</code> 上设置{" "}
+                  <code>data-zero-radius</code>，即可从斜切（默认的{" "}
+                  <code>none</code>）切换到圆角（<code>sm</code> 至{" "}
+                  <code>full</code>），参见
                   <a href={link("/docs/guides/theme-tokens")}>
                     用设计 token 为 zzzUI 定制主题
                   </a>
-                  ）。
+                  。
                 </p>
               </>
             ),
           })}
         </Prose>
       </DocSection>
+      <A11ySection slug="accent-switch" />
       <DocSection id="props">
         <PropsTable
           part="AccentSwitch"

@@ -119,6 +119,20 @@ export const PAGES = [
     },
   },
   {
+    path: "/docs/changelog",
+    title: "Changelog",
+    description:
+      "Every release of zzzUI, newest first: the components, blocks and foundation changes each version added, changed and fixed.",
+    crumb: "Changelog",
+    group: "start",
+    zh: {
+      title: "更新日志",
+      description:
+        "zzzUI 的每一个版本，按时间倒序排列：各版本新增、变更和修复的组件、代码块与地基内容。",
+      crumb: "更新日志",
+    },
+  },
+  {
     path: "/docs/blocks",
     title: "Blocks",
     description:
@@ -508,6 +522,20 @@ export const PAGES = [
       description:
         "介绍如何定制 zzzUI 主题：在 :root 上覆盖斜切角度、描边粗细、强调色和动效时长的设计 token，或用预设把切角改为圆角，所有组件随之改变。",
       crumb: "主题",
+    },
+  },
+  {
+    path: "/docs/guides/accessibility",
+    title: "Accessibility in zzzUI",
+    description:
+      "What zzzUI's React components do for accessibility (keyboard, focus frame, contrast, reduced motion, screen-reader words), what is left to you, and how it is checked.",
+    crumb: "Accessibility",
+    group: "guides",
+    zh: {
+      title: "zzzUI 的无障碍设计",
+      description:
+        "zzzUI 的 React 组件在无障碍方面替你做了什么（键盘、焦点框、对比度、减少动态效果、读屏文案），哪些需要你自己完成，以及如何检查。",
+      crumb: "无障碍",
     },
   },
   {
@@ -1710,6 +1738,34 @@ export const PAGES = [
       description:
         "30 个 React 实心 SVG 图标，绘制在同一套网格上，笔画末端的斜角与 zzzUI 斜切块相同。",
       crumb: "图标",
+    },
+  },
+  {
+    path: "/docs/utilities",
+    title: "Utilities",
+    description:
+      "The CSS utilities zzzUI's components are drawn with: the slab and its inputs, the panel, the flowing pattern, the tilt and the motion utilities, to build your own in the same look.",
+    crumb: "Utilities",
+    group: "foundation",
+    zh: {
+      title: "工具类",
+      description:
+        "zzzUI 组件所用的 CSS 工具类：斜切块及其输入属性、面板、流动图案、倾斜文字与各种动效，可用来绘制同样风格的自定义组件。",
+      crumb: "工具类",
+    },
+  },
+  {
+    path: "/docs/hooks",
+    title: "Hooks and helpers",
+    description:
+      "zzzUI's JavaScript helpers: cn that knows the type scale, the motion timings, the useAccent hook with AccentScript, and chartMotion.",
+    crumb: "Hooks",
+    group: "foundation",
+    zh: {
+      title: "Hooks 与辅助函数",
+      description:
+        "zzzUI 的 JavaScript 辅助工具：能识别字号阶梯的 cn、动效参数、useAccent hook 与 AccentScript，以及 chartMotion。",
+      crumb: "Hooks",
     },
   },
 ] as const satisfies readonly Page[];

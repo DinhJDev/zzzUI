@@ -2,6 +2,7 @@ import { enter, type LangProps, pick } from "@/lib/i18n/server";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { docGraph } from "@/seo/graph";
 import { metadataFor } from "@/seo/site";
+import { A11ySection } from "../_components/a11y-section";
 import { Demo } from "../_components/demo";
 import { DocHeader, DocSection, PropsTable, Prose } from "../_components/doc";
 import { Install } from "../_components/install";
@@ -52,7 +53,7 @@ export default async function InputOTPPage({ params }: LangProps) {
                   with InputOTPSlot and InputOTPSeparator you can split them
                   into runs. Name it with a FieldLabel inside a Field (or a
                   label pointing at its id): the first cell takes that name, the
-                  others say which character they hold.
+                  others say which character of the code they are.
                 </p>
               </>
             ),
@@ -75,6 +76,7 @@ export default async function InputOTPPage({ params }: LangProps) {
           })}
         </Prose>
       </DocSection>
+      <A11ySection slug="input-otp" />
       <DocSection id="props">
         <PropsTable
           part="InputOTP"

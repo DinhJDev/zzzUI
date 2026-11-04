@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { link, pick } from "@/lib/i18n/server";
+import { version } from "../../../../package.json";
 import { DocsSearch } from "./docs-search";
 import { LangSwitch } from "./lang-switch";
 import { searchGroups } from "./search-index";
@@ -18,6 +19,16 @@ export function SiteHeader({ end }: { end?: ReactNode }) {
         className="rotate-(--zero-tilt) font-black font-zero text-zero-xl italic outline-none focus-visible:text-zero-focus"
       >
         zzz<span className="text-zero-accent">UI</span>
+      </Link>
+      <Link
+        href={link("/docs/changelog")}
+        aria-label={pick({
+          en: `v${version} changelog`,
+          zh: `v${version} 更新日志`,
+        })}
+        className="slab slab-cut-both inline-flex items-center font-bold font-zero-text text-zero-text-2 text-zero-xs outline-none [--slab-h:1.5rem] [--slab-o:var(--zero-stroke-thin)] [--slab-px:0.5rem] hover:[--slab-ink:var(--color-zero-text)] focus-visible:[--slab-line:var(--color-zero-focus)] max-lg:hidden"
+      >
+        v{version}
       </Link>
       <nav
         aria-label={pick({ en: "Site", zh: "站点" })}

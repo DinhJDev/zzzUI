@@ -845,6 +845,13 @@ features:
     priority: normal
     completedAt: 2026-11-04
     note: '作者 2026-11-04 提出:左边菜单与右边内容分别滚动。宽屏下侧栏固定在视口里、超出自己滚(overscroll-contain),打开页面时把当前页滚进侧栏可见处;手机上的横排同样滚到当前项。'
+  - id: docs-batch-1
+    title: 文档补齐第一批(更新日志、本页目录与复制 Markdown、工具类与 hooks、无障碍)
+    area: 站点与文档
+    status: done
+    priority: normal
+    completedAt: 2026-11-04
+    note: '作者 2026-11-04 让对照成熟组件库(appica.dev/ui、shadcn、Base UI)找文档缺口,分三批,先做第一批。更新日志页 /docs/changelog 构建时读 CHANGELOG.md(不显示 Unreleased),顶栏 Logo 旁版本号徽章;宽屏右侧一栏:本页目录(标出正在读的一节)与「复制为 Markdown」(从页面本身生成,示例跳过、源码保留);/docs/utilities(斜切块输入属性与全部工具类)、/docs/hooks(cn、动效参数、useAccent 系列、AccentScript、chartMotion);/docs/guides/accessibility;52 个可交互组件页加「键盘与无障碍」一节,数据集中在 docs/_lib/a11y.ts,由子代理逐条对照组件源码与 Base UI 1.9 写成。对照中查出并修掉:Pagination/Breadcrumb 省略号整体 aria-hidden 导致 label 无效、Sidebar 收起后仍可 Tab 进入(改 inert)、SidebarMenuButton 的 isActive 不设 aria-current、Slider 两个滑块的名称只能是英文(加 labels);文档与代码不符的五处(Accordion 方向键、Tooltip 键盘延迟、Radial menu 空格键、Input OTP 读法、Accent switch 的圆角说法)。'
   - id: active-motion
     title: active 状态的跳动与渐变流动
     area: 地基

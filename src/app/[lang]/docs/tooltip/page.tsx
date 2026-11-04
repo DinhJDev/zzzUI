@@ -2,6 +2,7 @@ import { enter, type LangProps, pick } from "@/lib/i18n/server";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { docGraph } from "@/seo/graph";
 import { metadataFor } from "@/seo/site";
+import { A11ySection } from "../_components/a11y-section";
 import { Demo } from "../_components/demo";
 import { DocHeader, DocSection, PropsTable, Prose } from "../_components/doc";
 import { Install } from "../_components/install";
@@ -38,10 +39,10 @@ export default async function TooltipPage({ params }: LangProps) {
             en: (
               <>
                 <p>
-                  It opens on hover and on keyboard focus after a short delay,
-                  and closes when the pointer leaves. Inside one
-                  TooltipProvider, moving from one trigger to the next opens the
-                  next tooltip at once.
+                  It opens on hover after a short delay and at once on keyboard
+                  focus, and closes when the pointer leaves, on Escape or on a
+                  click of the trigger. Inside one TooltipProvider, moving from
+                  one trigger to the next opens the next tooltip at once.
                 </p>
                 <p>
                   Keep it to a few words; anything longer belongs in a Popover.
@@ -51,8 +52,8 @@ export default async function TooltipPage({ params }: LangProps) {
             zh: (
               <>
                 <p>
-                  指针悬停或键盘聚焦时，经过短暂延迟后显示；指针移开即隐藏。在同一个
-                  TooltipProvider
+                  指针悬停时经过短暂延迟后显示，键盘聚焦时立即显示；指针移开、按
+                  Esc 或点击触发器时隐藏。在同一个 TooltipProvider
                   内，从一个触发器移到下一个时，下一个提示会立即显示。
                 </p>
                 <p>内容控制在几个字以内；更长的内容应放入 Popover。</p>
@@ -61,6 +62,7 @@ export default async function TooltipPage({ params }: LangProps) {
           })}
         </Prose>
       </DocSection>
+      <A11ySection slug="tooltip" />
       <DocSection id="props">
         <PropsTable
           part="TooltipContent"

@@ -27,6 +27,20 @@ All notable changes to zzzUI are documented here. The format is based on
   page also answers to its English name).
 - **AI agents** — a docs page on using zzzUI with coding agents: llms.txt,
   installing through shadcn's MCP server, and rules to paste into AGENTS.md.
+- **Keyboard and accessibility** on every interactive component's page (52 of
+  them): the keys and what they do, the roles and focus it provides, and what
+  is left to you; written from each component's source and the Base UI part it
+  wraps. An accessibility guide gathers the rest: the focus frame, contrast,
+  reduced motion, the words for screen readers, and how every page is checked.
+- **Changelog on the site**, with the version beside the logo, and two
+  reference pages: **Utilities** (the slab and its inputs, the panel, the
+  pattern, the tilt, the motion utilities) and **Hooks and helpers** (`cn`,
+  the motion timings, `useAccent`, `AccentScript`, `chartMotion`).
+- **On this page and Copy as Markdown** — beside a docs page on a wide screen,
+  its sections with the one being read marked, and a button that copies the
+  page as Markdown, made from the page itself.
+- **Slider** takes `labels`: a range's thumb names in another language
+  (`sliderLabels` holds the English).
 
 - **Corner presets** — set `data-zero-radius` on `<html>` (or on any element
   for what is inside it) to go from cut to round in five steps: `none`, the
@@ -37,6 +51,18 @@ All notable changes to zzzUI are documented here. The format is based on
   `--zero-radius-box`, and outlines and focus frames follow the curve. New
   utilities `rounded-zero-control` and `rounded-zero-box`, and a `--slab-r`
   input for a slab nested in another. Nothing changes unless a preset is set.
+
+### Fixed
+
+- **Pagination and Breadcrumb ellipses** are read as their `label`; the whole
+  ellipsis was hidden from screen readers, label and all.
+- **A folded Sidebar** (`collapsible="offcanvas"`) is inert, so Tab no longer
+  reaches links off the screen; an active `SidebarMenuButton` and
+  `SidebarMenuSubButton` carry `aria-current="page"`.
+- **Docs that disagreed with the code**: Accordion's headings are reached with
+  Tab, not the arrows; a Tooltip opens at once on keyboard focus and closes on
+  Escape; Space chooses in a Radial menu; Input OTP's cells say their place,
+  not their character; Accent switch no longer says corners cannot switch.
 
 ### Changed
 

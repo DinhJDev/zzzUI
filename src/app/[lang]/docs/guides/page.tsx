@@ -32,6 +32,17 @@ const guides = [
     },
   },
   {
+    href: "/docs/guides/accessibility",
+    title: {
+      en: "Accessibility in zzzUI",
+      zh: "zzzUI 的无障碍设计",
+    },
+    line: {
+      en: "What the components do, what is left to you, how it is checked.",
+      zh: "组件替你做了什么、哪些需要你完成，以及如何检查。",
+    },
+  },
+  {
     href: "/docs/guides/theme-tokens",
     title: {
       en: "Theme zzzUI with its tokens",

@@ -168,7 +168,7 @@ export default async function AiPage({ params }: LangProps) {
                 编程助手往往会直接写颜色值、手动设定高度，甚至加上浅色主题。把下面几行贴进项目的{" "}
                 <code>AGENTS.md</code>（或 <code>CLAUDE.md</code>
                 、编辑器的规则文件），它就会改用 zzzUI 的设计 token
-                和预设来写。可以按项目实际情况修改。
+                和预设来构建界面。这几行可按项目实际情况修改。
               </p>
             ),
           })}

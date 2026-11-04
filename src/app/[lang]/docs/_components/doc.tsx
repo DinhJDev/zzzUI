@@ -20,6 +20,7 @@ const standard: Record<string, { en: string; zh: string }> = {
   install: { en: "Install", zh: "安装" },
   examples: { en: "Examples", zh: "示例" },
   behaviour: { en: "Behaviour", zh: "行为" },
+  accessibility: { en: "Keyboard and accessibility", zh: "键盘与无障碍" },
   props: { en: "Props", zh: "属性" },
   preview: { en: "Preview", zh: "预览" },
 };
@@ -30,7 +31,7 @@ export function DocSection({
   children,
 }: {
   id: string;
-  /** Leave out for a standard section (install, examples, behaviour, props, preview). */
+  /** Leave out for a standard section (install, examples, behaviour, accessibility, props, preview). */
   title?: string;
   children: ReactNode;
 }) {
@@ -47,7 +48,7 @@ export function DocSection({
 
 export function Prose({ children }: { children: ReactNode }) {
   return (
-    <div className="grid max-w-2xl gap-3 font-medium text-zero-md text-zero-text-2 leading-relaxed [&_code]:rounded-[min(var(--zero-radius-box),0.25rem)] [&_code]:bg-zero-raised [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.85em] [&_code]:text-zero-text [&_strong]:text-zero-text [&_a]:font-bold [&_a]:text-zero-accent [&_a]:underline-offset-4 [&_a]:outline-none [&_a:hover]:underline [&_a:focus-visible]:underline [&_a:focus-visible]:outline-solid [&_a:focus-visible]:outline-(length:--zero-stroke-thin) [&_a:focus-visible]:outline-zero-focus [&_a:focus-visible]:outline-offset-2">
+    <div className="grid max-w-2xl gap-3 font-medium text-zero-md text-zero-text-2 leading-relaxed [&_code]:rounded-[min(var(--zero-radius-box),0.25rem)] [&_code]:bg-zero-raised [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.85em] [&_code]:text-zero-text [&_strong]:text-zero-text [&_ul]:grid [&_ul]:list-disc [&_ul]:gap-2 [&_ul]:ps-5 [&_ul]:marker:text-zero-text-3 [&_a]:font-bold [&_a]:text-zero-accent [&_a]:underline-offset-4 [&_a]:outline-none [&_a:hover]:underline [&_a:focus-visible]:underline [&_a:focus-visible]:outline-solid [&_a:focus-visible]:outline-(length:--zero-stroke-thin) [&_a:focus-visible]:outline-zero-focus [&_a:focus-visible]:outline-offset-2">
       {children}
     </div>
   );

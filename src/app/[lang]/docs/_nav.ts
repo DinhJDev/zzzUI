@@ -12,6 +12,7 @@ export const docsNav: NavGroup[] = [
     pages: [
       { href: "/docs", title: "Getting started", zh: "快速开始" },
       { href: "/docs/ai", title: "AI agents", zh: "AI 编程助手" },
+      { href: "/docs/changelog", title: "Changelog", zh: "更新日志" },
     ],
   },
   {
@@ -62,6 +63,11 @@ export const docsNav: NavGroup[] = [
         zh: "血条残影",
       },
       { href: "/docs/guides/theme-tokens", title: "Theming", zh: "主题" },
+      {
+        href: "/docs/guides/accessibility",
+        title: "Accessibility",
+        zh: "无障碍",
+      },
     ],
   },
   {
@@ -220,6 +226,8 @@ export const docsNav: NavGroup[] = [
       { href: "/docs/accent-picker", title: "Accent picker" },
       { href: "/docs/rarity", title: "Rarity" },
       { href: "/docs/direction", title: "Direction" },
+      { href: "/docs/utilities", title: "Utilities", zh: "工具类" },
+      { href: "/docs/hooks", title: "Hooks", zh: "Hooks" },
     ],
   },
 ] as const;
