@@ -21,7 +21,7 @@ export function Board() {
   const backTo = usePick().link("/examples");
   return (
     <Tabs defaultValue="board" className="min-h-svh gap-0">
-      <header className="z-zero-sticky flex flex-wrap items-center gap-x-4 gap-y-3 bg-zero-void px-4 py-3 sm:sticky sm:top-0 sm:gap-x-6 sm:px-8">
+      <header className="pattern relative z-zero-sticky flex flex-wrap items-center gap-x-4 gap-y-3 bg-zero-void px-4 py-3 sm:sticky sm:top-0 sm:gap-x-6 sm:px-8">
         <Link
           href={backTo}
           aria-label="Back to the examples"

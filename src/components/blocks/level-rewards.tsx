@@ -107,7 +107,7 @@ export function LevelRewards({
       className="grid w-full max-w-3xl overflow-hidden rounded-zero-box border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch)"
     >
       {header ? (
-        <header className="flex flex-wrap items-end justify-between gap-4 bg-zero-void px-6 pt-6 pb-5">
+        <header className="pattern relative flex flex-wrap items-end justify-between gap-4 bg-zero-void px-6 pt-6 pb-5">
           <h2
             id="rank-title"
             className="font-black font-zero text-zero-2xl italic"

@@ -593,7 +593,7 @@ export function OpsConsole() {
       onValueChange={(value) => setTab(value as Tab)}
       className="min-h-svh gap-0 bg-zero-ground bg-(image:--zero-hatch) text-zero-text"
     >
-      <header className="z-zero-sticky flex flex-wrap items-center gap-x-6 gap-y-3 bg-zero-void px-4 py-3 sm:sticky sm:top-0 sm:px-8">
+      <header className="pattern relative z-zero-sticky flex flex-wrap items-center gap-x-6 gap-y-3 bg-zero-void px-4 py-3 sm:sticky sm:top-0 sm:px-8">
         <Link
           href={backTo}
           aria-label="Back to the examples"

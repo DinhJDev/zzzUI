@@ -275,7 +275,7 @@ export function SignalBoard() {
         ))}
       </Ticker>
 
-      <header className="flex flex-wrap items-center gap-x-6 gap-y-3 bg-zero-void px-4 py-3 sm:px-8">
+      <header className="pattern relative flex flex-wrap items-center gap-x-6 gap-y-3 bg-zero-void px-4 py-3 sm:px-8">
         <Link
           href={backTo}
           aria-label="Back to the examples"

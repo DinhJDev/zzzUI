@@ -12,7 +12,7 @@ function Empty({ className, ...props }: ComponentProps<"div">) {
     <div
       data-slot="empty"
       className={cn(
-        "flex min-w-0 flex-1 flex-col items-center justify-center gap-5 p-8 text-center",
+        "pattern relative flex min-w-0 flex-1 flex-col items-center justify-center gap-5 p-8 text-center",
         className,
       )}
       {...props}

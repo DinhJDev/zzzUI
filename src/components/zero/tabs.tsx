@@ -95,7 +95,7 @@ function TabsSlab({ left, width }: { left: number; width: number }) {
       style={{ x, width: w }}
       className={cn(
         "slab slab-cut-both pointer-events-none [--slab-r:max(0px,calc(var(--zero-radius)-var(--zero-stroke-thin)-var(--zero-inset)))] absolute top-[calc(var(--zero-stroke-thin)+var(--zero-inset))] left-0",
-        "[--slab-h:var(--tabs-h)] [--slab-o:0px] [--slab-px:0px] [--slab-fill:var(--color-zero-accent)]",
+        "live [--slab-h:var(--tabs-h)] [--slab-o:0px] [--slab-px:0px] [--slab-fill:var(--color-zero-accent)]",
       )}
     />
   );

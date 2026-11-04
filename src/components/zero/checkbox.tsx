@@ -20,7 +20,7 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
         "[--slab-h:1.375em] [--slab-o:var(--zero-stroke-thin)] [--slab-px:0px] w-[calc(1.375em*(1+tan(var(--zero-slant))))]",
         "[--slab-fill:var(--color-zero-void)] [--slab-line:var(--color-zero-line)] [--slab-ink:var(--color-zero-ink)]",
         "hover:[--slab-line:var(--color-zero-text-3)]",
-        "data-checked:[--slab-fill:var(--color-zero-accent)] data-checked:[--slab-line:var(--color-zero-ink)] data-indeterminate:[--slab-fill:var(--color-zero-accent)] data-indeterminate:[--slab-line:var(--color-zero-ink)]",
+        "data-checked:live data-checked:[--slab-fill:var(--color-zero-accent)] data-checked:[--slab-line:var(--color-zero-ink)] data-indeterminate:[--slab-fill:var(--color-zero-accent)] data-indeterminate:[--slab-line:var(--color-zero-ink)]",
         "focus-visible:[--slab-line:var(--color-zero-focus)] data-checked:focus-visible:[--slab-line:var(--color-zero-focus)] data-indeterminate:focus-visible:[--slab-line:var(--color-zero-focus)] focus-visible:[--slab-gap:var(--zero-stroke-thin)] focus-visible:[--slab-gap-fill:var(--color-zero-ink)]",
         "aria-invalid:[--slab-line:var(--color-zero-danger)] data-invalid:[--slab-line:var(--color-zero-danger)]",
         "data-disabled:pointer-events-none data-disabled:[--slab-fill:var(--color-zero-raised)] data-disabled:[--slab-line:var(--color-zero-ink)] data-disabled:[--slab-ink:var(--color-zero-text-3)]",

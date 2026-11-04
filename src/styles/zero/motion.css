@@ -299,6 +299,60 @@
   }
 }
 
+/*
+ * Live: the one active thing in a group keeps a little motion (the selected tab, a pressed
+ * toggle, a switch turned on, a checked box, the highlighted row of a list): a band of light
+ * crosses it along the slant, then it rests, every few seconds. Off unless data-zero-live is set
+ * on <html> or any element; data-zero-live="off" turns it off again inside. A component marks
+ * what is active with the `live` utility (data-checked:live and so on); it acts on slabs, through
+ * the sheen layer of their fill. Never under reduced motion.
+ */
+:root {
+  --zero-live-dur: 3.2s;
+  --zero-live-name: none;
+}
+
+[data-zero-live] {
+  --zero-live-name: zero-live;
+}
+
+[data-zero-live="off"] {
+  --zero-live-name: none;
+}
+
+@theme {
+  --animate-zero-live: zero-live var(--zero-live-dur) var(--zero-ease-out)
+    infinite;
+
+  @keyframes zero-live {
+    0% {
+      background-position:
+        -100% 0,
+        0 0;
+    }
+    40%,
+    100% {
+      background-position:
+        200% 0,
+        0 0;
+    }
+  }
+}
+
+@utility live {
+  --slab-sheen: linear-gradient(
+    calc(90deg + var(--zero-slant)),
+    transparent 30%,
+    rgb(255 255 255 / 0.4) 50%,
+    transparent 70%
+  );
+
+  &::after {
+    animation: var(--animate-zero-live);
+    animation-name: var(--zero-live-name);
+  }
+}
+
 @media (hover: none) {
   :root {
     --zero-sheen-dur: 0s;
@@ -307,6 +361,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root {
+    --zero-pattern-play: paused;
     --zero-press-scale: 1;
     --zero-sheen-dur: 0s;
     --zero-dur-loop: 0s;
@@ -315,5 +370,9 @@
     --zero-dur-hold: 0s;
     --zero-pop-from: 1;
     --zero-pop-to: 1;
+  }
+
+  [data-zero-live] {
+    --zero-live-name: none;
   }
 }

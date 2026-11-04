@@ -190,7 +190,7 @@ export function Leaderboard() {
       className="grid w-full max-w-3xl rounded-zero-box border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch)"
     >
       <Tabs defaultValue="week" size="sm" className="gap-0">
-        <header className="flex flex-wrap items-end justify-between gap-4 rounded-t-[max(0px,calc(var(--zero-radius-box)-var(--zero-stroke)))] bg-zero-void px-6 pt-6 pb-5">
+        <header className="pattern relative flex flex-wrap items-end justify-between gap-4 rounded-t-[max(0px,calc(var(--zero-radius-box)-var(--zero-stroke)))] bg-zero-void px-6 pt-6 pb-5">
           <h2
             id="leaderboard-title"
             className="font-black font-zero text-zero-2xl italic"

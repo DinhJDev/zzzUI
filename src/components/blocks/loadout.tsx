@@ -135,7 +135,7 @@ export function Loadout() {
         aria-labelledby="loadout-title"
         className="grid overflow-hidden rounded-zero-box border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch)"
       >
-        <header className="flex flex-wrap items-end justify-between gap-4 bg-zero-void px-6 pt-6 pb-5">
+        <header className="pattern relative flex flex-wrap items-end justify-between gap-4 bg-zero-void px-6 pt-6 pb-5">
           <h2
             id="loadout-title"
             className="font-black font-zero text-zero-2xl italic"

@@ -86,6 +86,7 @@ export default async function Home({ params }: LangProps) {
         className="pointer-events-none absolute inset-x-0 top-0 h-svh overflow-hidden [mask-image:linear-gradient(to_bottom,black_65%,transparent)]"
       >
         <div className="absolute inset-y-0 left-0 right-[calc(-1*var(--zero-drift-step))] animate-zero-drift bg-(image:--zero-hatch) motion-reduce:animate-none" />
+        <div className="pattern absolute inset-0" />
       </div>
       <div
         aria-hidden

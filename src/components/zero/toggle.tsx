@@ -19,7 +19,7 @@ type ToggleProps = TogglePrimitive.Props & {
 
 /** The classes a toggle adds to a Button: the accent while pressed, lighter while pointed at. */
 const pressed = cn(
-  "data-pressed:[--slab-fill:var(--color-zero-accent)] data-pressed:[--slab-ink:var(--color-zero-ink)]",
+  "data-pressed:live data-pressed:[--slab-fill:var(--color-zero-accent)] data-pressed:[--slab-ink:var(--color-zero-ink)]",
   "data-pressed:hover:[--slab-fill:var(--color-zero-accent-hi)] data-pressed:hover:[--slab-ink:var(--color-zero-ink)]",
 );
 

@@ -26,7 +26,7 @@ export function PauseMenu() {
     <section
       aria-label="Game"
       onKeyDown={toggle}
-      className="relative grid min-h-[30rem] w-full max-w-5xl place-items-center overflow-hidden rounded-zero-box border-(length:--zero-stroke) border-zero-ink p-4"
+      className="pattern relative grid min-h-[30rem] w-full max-w-5xl place-items-center overflow-hidden rounded-zero-box border-(length:--zero-stroke) border-zero-ink p-4"
       style={{
         background:
           "radial-gradient(ellipse at 50% 110%, color-mix(in srgb, var(--color-zero-accent) 20%, transparent), transparent 60%), repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-zero-text) 5%, transparent) 0 1px, transparent 1px 48px), linear-gradient(var(--color-zero-void), var(--color-zero-ground))",

@@ -139,7 +139,7 @@ function SelectItem({
         "slab slab-cut-end flex w-full cursor-default items-center gap-2.5 outline-none select-none",
         "font-bold font-zero text-zero-md italic",
         "[--slab-h:var(--height-zero-md)] [--slab-o:0px] [--slab-px:0.75rem] [--slab-fill:transparent] [--slab-line:transparent]",
-        "data-highlighted:[--slab-fill:var(--color-zero-accent)] data-highlighted:[--slab-ink:var(--color-zero-ink)]",
+        "data-highlighted:live data-highlighted:[--slab-fill:var(--color-zero-accent)] data-highlighted:[--slab-ink:var(--color-zero-ink)]",
         "data-disabled:pointer-events-none data-disabled:[--slab-ink:var(--color-zero-text-3)]",
         className,
       )}

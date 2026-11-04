@@ -132,7 +132,7 @@ export function Hud() {
     <section
       aria-label="Heads-up display"
       onKeyDown={keys}
-      className="grid min-h-[28rem] w-full max-w-6xl grid-rows-[auto_1fr_auto] gap-6 overflow-hidden rounded-zero-box border-(length:--zero-stroke) border-zero-ink p-4 sm:p-6"
+      className="pattern relative grid min-h-[28rem] w-full max-w-6xl grid-rows-[auto_1fr_auto] gap-6 overflow-hidden rounded-zero-box border-(length:--zero-stroke) border-zero-ink p-4 sm:p-6"
       style={{
         // the backdrop: a glow low in the accent, a floor grid, and a dark sky
         background:

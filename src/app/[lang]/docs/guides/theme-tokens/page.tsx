@@ -36,6 +36,16 @@ const preset = `<html lang="en" data-zero-accent="cyan" suppressHydrationWarning
   …
 </html>`;
 
+const live = `<html lang="en" data-zero-live>
+  …
+  <section data-zero-live="off">{/* still in here */}</section>
+</html>`;
+
+const pattern = `<html lang="en" data-zero-pattern="dots">
+  …
+  <header className="pattern relative bg-zero-void">…</header>
+</html>`;
+
 const speed = `:root {
   /* everything a little quicker */
   --zero-dur-fast: 110ms;
@@ -345,6 +355,86 @@ export default async function ThemeTokensGuide({ params }: LangProps) {
           })}
         </Prose>
         <CodeBlock code={speed} lang="css" title="globals.css" />
+      </DocSection>
+
+      <DocSection
+        id="live"
+        title={pick({
+          en: "Let the active thing shine",
+          zh: "让激活项带上高光",
+        })}
+      >
+        <Prose>
+          {pick({
+            en: (
+              <p>
+                Set <code>data-zero-live</code> on <code>&lt;html&gt;</code> and
+                the one active thing in each group keeps a little motion: a band
+                of light crosses the selected tab, a pressed toggle, a switch
+                turned on, a checked box and the highlighted row of a list along
+                the slant, then rests for a few seconds. It is off by default,
+                so a page with many controls stays calm;{" "}
+                <code>data-zero-live="off"</code> turns it off again for a part
+                of the page, and under reduced motion it never runs.
+              </p>
+            ),
+            zh: (
+              <p>
+                在 <code>&lt;html&gt;</code> 上设置 <code>data-zero-live</code>
+                ，每组中处于激活状态的那一项就会带上一点动态：一道高光沿斜切方向扫过选中的标签页、按下的
+                Toggle、打开的
+                Switch、勾选的复选框，以及列表中高亮的那一行，随后停留几秒再扫过。这项效果默认关闭，控件多的页面因此保持安静；设置{" "}
+                <code>data-zero-live="off"</code>{" "}
+                可以在页面的某一部分里再次关闭它，开启「减少动态效果」时则始终不会播放。
+              </p>
+            ),
+          })}
+        </Prose>
+        <CodeBlock code={live} lang="tsx" title="layout.tsx" />
+      </DocSection>
+
+      <DocSection
+        id="pattern"
+        title={pick({
+          en: "A flowing pattern for large dark areas",
+          zh: "为大块深色区域铺上流动图案",
+        })}
+      >
+        <Prose>
+          {pick({
+            en: (
+              <p>
+                The <code>pattern</code> utility tiles small shapes of zzzUI's
+                own over a box at a few percent and lets them flow slowly down
+                and to the right without end, so a still screen feels alive with
+                nothing in it to read. Card headers, empty states and the
+                blocks' backdrops already wear it. Five presets set what it
+                draws, with <code>data-zero-pattern</code> on{" "}
+                <code>&lt;html&gt;</code> or any element: <code>shapes</code>{" "}
+                (the default), <code>dots</code>, <code>cross</code>,{" "}
+                <code>slant</code> and <code>grid</code>, or <code>none</code>.
+                Give it to large dark areas only, never under text meant to be
+                read at length. The box clips it, so it needs a position, must
+                not use its own <code>::before</code> and should hold content
+                that fits. It stops under reduced motion.
+              </p>
+            ),
+            zh: (
+              <p>
+                <code>pattern</code> 工具类会在元素上平铺一组 zzzUI
+                自己的小图形，不透明度只有百分之几，并让它们缓慢、无止境地向右下方流动，使静止的画面多一分动感，又不会出现需要阅读的内容。卡片头部、空状态和各区块的背景已经用上了它。图案有五种预设，在{" "}
+                <code>&lt;html&gt;</code> 或任意元素上用{" "}
+                <code>data-zero-pattern</code> 选择：<code>shapes</code>
+                （默认）、<code>dots</code>、<code>cross</code>、
+                <code>slant</code> 和 <code>grid</code>，设为 <code>none</code>{" "}
+                则不显示。只应把它用在大块深色区域，不要放在需要长时间阅读的文字底下。图案会被元素裁切，因此元素需要设置定位、不能占用自身的{" "}
+                <code>::before</code>
+                ，内容也不应超出元素。开启「减少动态效果」时图案会停住。
+              </p>
+            ),
+          })}
+        </Prose>
+        <CodeBlock code={pattern} lang="tsx" title="layout.tsx" />
       </DocSection>
 
       <DocSection

@@ -111,7 +111,7 @@ export function SettingsMenu() {
       className="grid w-full max-w-3xl rounded-zero-box border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch)"
     >
       <Tabs defaultValue="display" className="gap-0">
-        <header className="grid gap-5 rounded-t-[max(0px,calc(var(--zero-radius-box)-var(--zero-stroke)))] bg-zero-void px-6 pt-6 pb-5">
+        <header className="pattern relative grid gap-5 rounded-t-[max(0px,calc(var(--zero-radius-box)-var(--zero-stroke)))] bg-zero-void px-6 pt-6 pb-5">
           <h2 className="font-black font-zero text-zero-2xl italic">
             Settings
           </h2>

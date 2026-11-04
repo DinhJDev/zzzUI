@@ -1,0 +1,88 @@
+/*
+ * The pattern: small shapes of zzzUI's own tiled over a large dark area, drifting down and to the
+ * right without end, so a still screen feels alive with nothing in it to read. For big dark areas
+ * only (a page's first screen, a block's backdrop, a card's header bar, an empty state), never
+ * under text meant to be read at length.
+ *
+ * Five presets, set with data-zero-pattern on <html> or any element (the default is "shapes"):
+ *   shapes  slanted bars, crosses, a ring, a diamond and dots, staggered
+ *   dots    a staggered dot grid          cross   small crosses, staggered
+ *   slant   short slanted bars            grid    thin lines, a square grid
+ *   none    no pattern
+ * Every preset drifts at the same pace, about 4 px a second: its duration is its tile over 4.
+ *
+ * It is drawn on ::before, one tile larger than the box above and to the left, and slid by
+ * transform one tile down and to the right before it starts again, so the motion is smooth and
+ * nothing is repainted. The box clips it (overflow: clip, following its corners), so it needs a
+ * position (relative, sticky…), must not use its own ::before, and must hold content that fits.
+ * Still under reduced motion. --zero-pattern-alpha makes it fainter or stronger.
+ */
+:root {
+  --zero-pattern: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMTkyIDE5MiIgZmlsbD0iI2ZmZiI+PHBhdGggZD0iTTE0IDE4aDI4bC01IDEwSDl6TTQ4IDE4aDEwbC01IDEwaC0xMHoiLz48cGF0aCBkPSJNMTE4IDZoN3Y5aDl2N2gtOXY5aC03di05aC05di03aDl6Ii8+PHBhdGggZD0iTTc2IDU2aDlMNzMgODBoLTl6Ii8+PGNpcmNsZSBjeD0iMTY0IiBjeT0iNzAiIHI9IjExIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNC41Ii8+PHBhdGggZD0iTTMwIDEwNGwxMCAxMC0xMCAxMC0xMC0xMHoiLz48Y2lyY2xlIGN4PSIxMDYiIGN5PSIxMjIiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIxMTYiIGN5PSIxMjIiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIxMjYiIGN5PSIxMjIiIHI9IjIuNzUiLz48cGF0aCBkPSJNMTUyIDE2NGgyNGwtNSAxMGgtMjR6Ii8+PHBhdGggZD0iTTcwIDE2Nmg2djhoOHY2aC04djhoLTZ2LThoLTh2LTZoOHoiLz48cGF0aCBkPSJNMTcwIDExOGw3IDAtMTAgMjBoLTd6Ii8+PC9zdmc+");
+  --zero-pattern-size: 192px;
+  --zero-pattern-alpha: 0.05;
+  --zero-pattern-dur: 48s;
+}
+
+[data-zero-pattern="dots"] {
+  --zero-pattern: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIiBmaWxsPSIjZmZmIj48Y2lyY2xlIGN4PSI4IiBjeT0iOCIgcj0iMS43NSIvPjxjaXJjbGUgY3g9IjI0IiBjeT0iMjQiIHI9IjEuNzUiLz48L3N2Zz4=");
+  --zero-pattern-size: 32px;
+  --zero-pattern-alpha: 0.09;
+  --zero-pattern-dur: 8s;
+}
+
+[data-zero-pattern="cross"] {
+  --zero-pattern: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NiIgaGVpZ2h0PSI1NiIgdmlld0JveD0iMCAwIDU2IDU2IiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNMTIuNzUgOGgyLjV2NC43NUgyMHYyLjVoLTQuNzVWMjBoLTIuNXYtNC43NUg4di0yLjVoNC43NXoiLz48cGF0aCBkPSJNNDAuNzUgMzZoMi41djQuNzVINDh2Mi41aC00Ljc1VjQ4aC0yLjV2LTQuNzVIMzZ2LTIuNWg0Ljc1eiIvPjwvc3ZnPg==");
+  --zero-pattern-size: 56px;
+  --zero-pattern-alpha: 0.07;
+  --zero-pattern-dur: 14s;
+}
+
+[data-zero-pattern="slant"] {
+  --zero-pattern: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0IiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNMTAgMTJoMTZsLTIuNSA2aC0xNnoiLz48cGF0aCBkPSJNNDIgNDRoMTZsLTIuNSA2aC0xNnoiLz48L3N2Zz4=");
+  --zero-pattern-size: 64px;
+  --zero-pattern-alpha: 0.07;
+  --zero-pattern-dur: 16s;
+}
+
+[data-zero-pattern="grid"] {
+  --zero-pattern: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDQ4IDQ4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMSI+PHBhdGggZD0iTTAgLjVoNDhNLjUgMHY0OCIvPjwvc3ZnPg==");
+  --zero-pattern-size: 48px;
+  --zero-pattern-alpha: 0.05;
+  --zero-pattern-dur: 12s;
+}
+
+[data-zero-pattern="none"] {
+  --zero-pattern: none;
+}
+
+@theme {
+  --animate-zero-pattern: zero-pattern var(--zero-pattern-dur) linear infinite;
+
+  @keyframes zero-pattern {
+    to {
+      translate: var(--zero-pattern-size) var(--zero-pattern-size);
+    }
+  }
+}
+
+@utility pattern {
+  isolation: isolate;
+  overflow: clip;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: calc(-1 * var(--zero-pattern-size));
+    left: calc(-1 * var(--zero-pattern-size));
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--zero-pattern);
+    background-size: var(--zero-pattern-size);
+    opacity: var(--zero-pattern-alpha);
+    animation: var(--animate-zero-pattern);
+    animation-play-state: var(--zero-pattern-play, running);
+  }
+}

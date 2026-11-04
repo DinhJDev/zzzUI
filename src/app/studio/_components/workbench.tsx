@@ -137,6 +137,12 @@ const accents = {
 /** The corner presets (tokens.css): cut on the slant, then rounder and rounder. */
 const corners = ["none", "sm", "md", "lg", "full"] as const;
 
+/** The pattern presets (pattern.css): what the `pattern` utility draws. */
+const patterns = ["shapes", "dots", "cross", "slant", "grid", "none"] as const;
+
+/** Whether the active thing in a group keeps its sheen running (motion.css, `live`). */
+const lives = ["off", "on"] as const;
+
 /** The timings the speed dial scales, in ms at 1×. */
 const timings = {
   "--zero-dur-instant": 70,
@@ -177,6 +183,8 @@ export function Workbench() {
   const [speed, setSpeed] = useState(1);
   const [accent, setAccent] = useState<keyof typeof accents>("lime");
   const [corner, setCorner] = useState<(typeof corners)[number]>("none");
+  const [live, setLive] = useState<(typeof lives)[number]>("off");
+  const [pattern, setPattern] = useState<(typeof patterns)[number]>("shapes");
   const [copied, setCopied] = useState(false);
   const tuned = tokens(slant, stroke, speed, accent);
   // the export is for a host project, where the registry declares each colour once as a raw
@@ -198,6 +206,18 @@ export function Workbench() {
     else root.setAttribute("data-zero-radius", corner);
     return () => root.removeAttribute("data-zero-radius");
   }, [corner]);
+  useEffect(() => {
+    const root = document.documentElement;
+    if (live === "off") root.removeAttribute("data-zero-live");
+    else root.setAttribute("data-zero-live", live);
+    return () => root.removeAttribute("data-zero-live");
+  }, [live]);
+  useEffect(() => {
+    const root = document.documentElement;
+    if (pattern === "shapes") root.removeAttribute("data-zero-pattern");
+    else root.setAttribute("data-zero-pattern", pattern);
+    return () => root.removeAttribute("data-zero-pattern");
+  }, [pattern]);
   useEffect(() => {
     const root = document.documentElement;
     for (const [name, value] of Object.entries(tuned))
@@ -274,6 +294,36 @@ export function Workbench() {
             aria-label="Corners"
           >
             {corners.map((name) => (
+              <ToggleGroupItem key={name} value={name}>
+                {name}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+          <ToggleGroup
+            size="sm"
+            variant="secondary"
+            value={[live]}
+            onValueChange={(next) =>
+              next[0] && setLive(next[0] as (typeof lives)[number])
+            }
+            aria-label="Live"
+          >
+            {lives.map((name) => (
+              <ToggleGroupItem key={name} value={name}>
+                {name}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+          <ToggleGroup
+            size="sm"
+            variant="secondary"
+            value={[pattern]}
+            onValueChange={(next) =>
+              next[0] && setPattern(next[0] as (typeof patterns)[number])
+            }
+            aria-label="Pattern"
+          >
+            {patterns.map((name) => (
               <ToggleGroupItem key={name} value={name}>
                 {name}
               </ToggleGroupItem>

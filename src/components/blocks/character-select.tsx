@@ -85,7 +85,7 @@ export function CharacterSelect() {
         aria-labelledby="select-title"
         className="grid overflow-hidden rounded-zero-box border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch)"
       >
-        <header className="bg-zero-void px-6 pt-6 pb-5">
+        <header className="pattern relative bg-zero-void px-6 pt-6 pb-5">
           <h2
             id="select-title"
             className="font-black font-zero text-zero-2xl italic"

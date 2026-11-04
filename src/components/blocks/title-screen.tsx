@@ -40,7 +40,7 @@ export function TitleScreen({ onChoose }: { onChoose?: (id: string) => void }) {
   return (
     <section
       aria-label="Title screen"
-      className="@container relative grid min-h-[34rem] w-full max-w-6xl grid-rows-[1fr_auto] overflow-hidden rounded-zero-box border-(length:--zero-stroke) border-zero-ink"
+      className="@container pattern relative grid min-h-[34rem] w-full max-w-6xl grid-rows-[1fr_auto] overflow-hidden rounded-zero-box border-(length:--zero-stroke) border-zero-ink"
       style={{
         // a backdrop: the accent low on the horizon, a far grid, the dark
         background:

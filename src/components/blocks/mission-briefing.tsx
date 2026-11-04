@@ -45,7 +45,7 @@ export function MissionBriefing() {
         aria-labelledby="briefing-title"
         className="grid overflow-hidden rounded-zero-box border-(length:--zero-stroke) border-zero-ink bg-zero-surface bg-(image:--zero-hatch) @4xl:grid-cols-[1.25fr_1fr]"
       >
-        <div className="grid content-start gap-5 bg-zero-void p-6">
+        <div className="pattern relative grid content-start gap-5 bg-zero-void p-6">
           <div className="grid gap-3">
             <p className="flex items-center gap-2.5 font-black font-zero text-zero-accent text-zero-sm uppercase italic tracking-[0.14em] before:h-[0.9em] before:w-[0.45em] before:-skew-x-(--zero-slant) before:bg-zero-accent">
               Contract · J-104
