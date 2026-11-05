@@ -128,7 +128,9 @@ export function exampleGraph(
     | "/examples"
     | "/examples/board"
     | "/examples/signal-board"
-    | "/examples/ops-console",
+    | "/examples/ops-console"
+    | "/examples/landing-slant"
+    | "/examples/landing-split",
 ) {
   const h = here();
   const p = h.copy(path);

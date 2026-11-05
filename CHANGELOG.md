@@ -11,8 +11,17 @@ All notable changes to zzzUI are documented here. The format is based on
 - **A new home page**, laid out as a game's loadout screen: pick a block (title
   screen, HUD, pause menu, settings, leaderboard) and it runs on the stage, with
   what it is built from and the command that installs it; one dial re-cuts
-  every slab on the page; the install on a band of the accent; and every part
-  in a codex by family instead of a wall of cards.
+  every slab on the page; a wall of ten working app cards (a shop, earnings, a
+  ledger, a run being tracked, a crew, ratings, a channel and more) to show the
+  same slabs in an ordinary product; the install on a band of the accent; and
+  every part in a codex by family instead of a wall of cards.
+
+### Added
+
+- **Two landing page examples**, the home page's other two layouts:
+  One-angle landing (a slider re-cuts the page, then three blocks each on a
+  screen of their own) and Code-and-screen landing (tabs pick a block, its
+  source file beside it running).
 
 ## [0.2.5] - 2026-11-05
 

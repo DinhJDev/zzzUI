@@ -385,6 +385,34 @@ export const PAGES = [
     },
   },
   {
+    path: "/examples/landing-slant",
+    title: "One-angle landing",
+    description:
+      "A shadcn landing page example built with zzzUI, mechanism first: one slider sets the slant of every cut on the page, then a HUD, a pause menu and a leaderboard each get a screen of their own.",
+    crumb: "One-angle landing",
+    group: "examples",
+    zh: {
+      title: "One-angle landing",
+      description:
+        "用 zzzUI 与 shadcn 构建的落地页示例。开场先演示机制：一根滑杆控制整页切角的角度，随后 HUD、Pause menu 与 Leaderboard 各占一屏。",
+      crumb: "One-angle landing",
+    },
+  },
+  {
+    path: "/examples/landing-split",
+    title: "Code-and-screen landing",
+    description:
+      "A landing page with code preview, built with zzzUI and shadcn: tabs pick a block, and its own source file sits beside it running, so what you read is what you install.",
+    crumb: "Code-and-screen landing",
+    group: "examples",
+    zh: {
+      title: "Code-and-screen landing",
+      description:
+        "用 zzzUI 与 shadcn 构建的落地页示例，附代码预览：用标签页切换代码块，源文件与运行中的界面并排显示，页面上读到的源码就是安装后得到的那一份。",
+      crumb: "Code-and-screen landing",
+    },
+  },
+  {
     path: "/docs/charts",
     title: "Charts",
     description:

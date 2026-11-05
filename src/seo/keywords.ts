@@ -472,6 +472,14 @@ export const KEYWORDS: Record<PagePath, { phrases: string[]; where: string }> =
       phrases: ["incident management ui react", "status dashboard example"],
       where: "description and lead",
     },
+    "/examples/landing-slant": {
+      phrases: ["shadcn landing page example", "landing page react"],
+      where: "description and lead",
+    },
+    "/examples/landing-split": {
+      phrases: ["landing page with code preview", "react component showcase"],
+      where: "description and lead",
+    },
     "/examples/signal-board": {
       phrases: [
         "news aggregator ui react",

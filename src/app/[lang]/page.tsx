@@ -6,8 +6,8 @@ import { JsonLd } from "@/lib/seo/json-ld";
 import { REGISTRY_URL, REPO_URL } from "@/lib/site";
 import { homeGraph } from "@/seo/graph";
 import { metadataFor } from "@/seo/site";
+import { AppWall } from "./_showcase/app-wall";
 import { Codex, counts } from "./_showcase/codex";
-import { Console } from "./_showcase/console";
 import { SlantBand } from "./_showcase/slant-band";
 import { Stage } from "./_showcase/stage";
 import { SiteHeader } from "./_site/site-header";
@@ -167,8 +167,8 @@ export default async function Home({ params }: LangProps) {
               </h2>
               <p className="font-medium text-zero-md text-zero-text-2 leading-relaxed">
                 {pick({
-                  en: "The same slabs make an app: a command palette, a channel, a chart. Run a command, or say something to the district.",
-                  zh: "同一套斜切块也能搭建应用：命令面板、频道、图表。可以执行命令，也可以在街区频道里发言。",
+                  en: "The same slabs make an ordinary product: a shop, a ledger, a run on its way, a crew, a channel. Every card works; pick a size, filter the ledger, run a command.",
+                  zh: "同一套斜切块也能搭建日常应用：商店、账本、配送追踪、团队、频道。每张卡片都可以实际操作：选择尺码、筛选账目、执行命令。",
                 })}
               </p>
             </div>
@@ -180,7 +180,7 @@ export default async function Home({ params }: LangProps) {
               <ArrowRightIcon />
             </Link>
           </div>
-          <Console />
+          <AppWall />
         </section>
 
         {/* the install, on a field of the accent */}
@@ -196,7 +196,7 @@ export default async function Home({ params }: LangProps) {
               <p className="max-w-md font-semibold text-zero-md leading-relaxed">
                 {pick({
                   en: "shadcn copies each component into your project, to change as you like. Nothing to keep up to date behind your back.",
-                  zh: "shadcn 会把组件逐个复制到你的项目中，之后可随意修改，也不会在你不知情时被自动更新。",
+                  zh: "shadcn 把组件逐个复制进你的项目，文件随你修改，也不会在你不知情时被自动更新。",
                 })}
               </p>
               <ul className="flex flex-wrap gap-2">

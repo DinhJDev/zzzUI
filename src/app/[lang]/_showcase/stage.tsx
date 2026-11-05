@@ -80,7 +80,7 @@ const slots: Slot[] = [
     name: "Leaderboard",
     line: {
       en: "Periods as tabs, the top three marked by rarity, your own row pinned.",
-      zh: "按周期分标签页，前三名按稀有度着色，本人所在行始终可见。",
+      zh: "按周期分标签页，前三名按稀有度着色，自己所在的行始终可见。",
     },
     parts: ["table", "tabs", "avatar", "badge"],
     block: <Leaderboard />,

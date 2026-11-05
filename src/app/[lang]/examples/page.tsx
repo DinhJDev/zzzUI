@@ -33,6 +33,22 @@ const examples = [
       zh: "值班的一个下午：实时更新的服务状态墙、待确认的告警队列，以及一起事故：在作战室中对照运维手册处理，直至解决。由聊天类组件、Gauge、Feed、Table 与 HoldButton 构成。",
     },
   },
+  {
+    href: "/examples/landing-slant",
+    title: "One-angle landing",
+    line: {
+      en: "zzzUI's home page laid out another way, mechanism first: a slider re-cuts every slab on the page, then a HUD, a pause menu and a leaderboard each on a screen of their own.",
+      zh: "zzzUI 首页的另一种布局，开场先演示机制：一根滑杆同时改变整页斜切块的切角，随后 HUD、Pause menu 与 Leaderboard 各占一屏。",
+    },
+  },
+  {
+    href: "/examples/landing-split",
+    title: "Code-and-screen landing",
+    line: {
+      en: "zzzUI's home page laid out a third way: tabs pick a block, and its own source file sits beside it running.",
+      zh: "zzzUI 首页的第三种布局：用标签页切换代码块，源文件与运行中的界面并排显示。",
+    },
+  },
 ];
 
 export default async function Examples({ params }: LangProps) {
