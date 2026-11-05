@@ -895,3 +895,10 @@ features:
     status: todo
     priority: normal
     note: 作者 2026-11-02 定:多补一些 blocks。具体做哪几块动手前与作者定。
+  - id: home-loadout
+    title: 首页改版为装备界面
+    area: 站点与文档
+    status: done
+    priority: high
+    completedAt: 2026-11-05
+    note: '作者 11-05 觉得首页不够吸引人、不够高级,最怕「像模板站」(一格格同样的灰盒子排到底)。定访客为做游戏相关站的前端,演示内容可重编排。三种结构(装备界面、一个角度、代码与画面并排)里作者让按推荐做,选装备界面:首屏左侧选代码块(Title screen、HUD、Pause menu、Settings menu、Leaderboard),中间实际运行,下方信息栏列出用到的组件和安装命令,数字键与方向键可切换,切换时沿斜切角度擦入;斜切角度滑杆作用于整页;调度台保留为「不只用于游戏」;安装放在强调色色带上;六十多张组件卡改为从文档导航生成的分组索引;页尾「Press start.」收尾。去掉标题上方的小标签。落选的两种结构作者说以后可以做进示例页。'

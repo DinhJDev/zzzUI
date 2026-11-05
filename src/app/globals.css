@@ -98,9 +98,38 @@
   color-scheme: dark;
 }
 
+/* The site's own motion, on the foundation's timings: the home page's stage wipes a block in on
+   the slant, the way a cut-in crosses the screen. */
+@theme {
+  --animate-stage-in: stage-in var(--zero-dur-cut) var(--zero-ease-out);
+
+  @keyframes stage-in {
+    from {
+      clip-path: polygon(
+        0 0,
+        0 0,
+        calc(0% - 12rem * tan(var(--zero-slant))) 100%,
+        calc(0% - 12rem * tan(var(--zero-slant))) 100%
+      );
+    }
+    to {
+      clip-path: polygon(
+        0 0,
+        calc(100% + 12rem * tan(var(--zero-slant))) 0,
+        100% 100%,
+        calc(0% - 12rem * tan(var(--zero-slant))) 100%
+      );
+    }
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+  ::selection {
+    background-color: var(--color-zero-accent);
+    color: var(--color-zero-ink);
   }
   body {
     @apply bg-background text-foreground;

@@ -98,8 +98,11 @@ component in every state); it 404s in production builds.
 
 ### Site
 
-`/` is the showcase (src/app/[lang]/page.tsx, pieces in `_showcase/`): a working job board built
-from the components, a dial on `--zero-slant`, and the component index. `_site/site-header.tsx` is
+`/` is the showcase (src/app/[lang]/page.tsx, pieces in `_showcase/`), laid out as a game's loadout
+screen: the first screen picks a block and shows it working (`stage.tsx`), one dial re-cuts the
+whole page (`slant-band.tsx`, on `[data-slant-root]`), the dispatch console, the install on a band
+of the accent, and the codex (`codex.tsx`, read from the docs nav, which also gives the counts the
+page quotes). No eyebrow labels over headings. `_site/site-header.tsx` is
 the bar shared by the showcase and the docs, with the language switch. Everything written into the
 showcase is invented for it.
 

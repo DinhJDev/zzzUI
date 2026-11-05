@@ -1,40 +1,25 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { Hud } from "@/components/blocks/hud";
 import { buttonVariants } from "@/components/zero/button";
 import { ArrowRightIcon } from "@/components/zero/icons";
 import { enter, type LangProps, link, pick } from "@/lib/i18n/server";
 import { JsonLd } from "@/lib/seo/json-ld";
-import { REGISTRY_URL } from "@/lib/site";
+import { REGISTRY_URL, REPO_URL } from "@/lib/site";
 import { homeGraph } from "@/seo/graph";
 import { metadataFor } from "@/seo/site";
-import { ComponentIndex } from "./_showcase/component-index";
+import { Codex, counts } from "./_showcase/codex";
 import { Console } from "./_showcase/console";
-import { JobBoard } from "./_showcase/job-board";
-import { SlantDial } from "./_showcase/slant-dial";
+import { SlantBand } from "./_showcase/slant-band";
+import { Stage } from "./_showcase/stage";
 import { SiteHeader } from "./_site/site-header";
 import { CodeBlock } from "./docs/_components/code-block";
 
-/** The showcase: what zzzUI looks like at work, and the way into the docs. */
+/*
+ * The showcase, laid out as a game's loadout screen: the first screen picks a block and shows it
+ * working, then one dial re-cuts the whole page, then the same slabs as an app, the install on a
+ * band of the accent, the codex of every part, and a title-screen close.
+ */
 
 export const generateMetadata = metadataFor("/");
-
-function Heading({
-  eyebrow,
-  children,
-}: {
-  eyebrow: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className="grid gap-2">
-      <p className="font-bold font-zero text-zero-accent text-zero-xs uppercase italic tracking-[0.12em]">
-        {eyebrow}
-      </p>
-      <h2 className="font-black font-zero text-zero-2xl italic">{children}</h2>
-    </div>
-  );
-}
 
 const rules = [
   {
@@ -60,38 +45,35 @@ const rules = [
   },
 ];
 
-const blocks = [
-  ["/docs/blocks/settings-menu", "Settings menu"],
-  ["/docs/blocks/mission-briefing", "Mission briefing"],
-  ["/docs/blocks/loadout", "Loadout"],
-  ["/docs/blocks/leaderboard", "Leaderboard"],
-  ["/docs/blocks/title-screen", "Title screen"],
-  ["/docs/blocks/pause-menu", "Pause menu"],
-  ["/docs/blocks/character-select", "Character select"],
-  ["/docs/blocks/community-feed", "Community feed"],
-  ["/docs/blocks/level-rewards", "Level rewards"],
-  ["/docs/blocks/daily-schedule", "Daily schedule"],
+const install = `pnpm dlx shadcn@latest registry add @zzzui=${REGISTRY_URL}
+pnpm dlx shadcn@latest add @zzzui/button @zzzui/tabs @zzzui/hud`;
+
+const frameworks = [
+  "Next",
+  "Vite",
+  "TanStack Start",
+  "React Router",
+  "Astro",
 ] as const;
 
 export default async function Home({ params }: LangProps) {
   await enter(params);
   return (
-    <div className="relative min-h-svh overflow-x-clip bg-zero-ground">
+    <div
+      data-slant-root
+      className="relative min-h-svh overflow-x-clip bg-zero-ground"
+    >
       <JsonLd data={homeGraph()} />
 
-      {/* the hatching: drifting on the first screen, then fading into the still hatching below,
-          so it settles where the content to be read begins */}
+      {/* the hatching drifts behind the first screen, and stops where the reading begins */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-svh overflow-hidden [mask-image:linear-gradient(to_bottom,black_65%,transparent)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[min(100svh,64rem)] overflow-hidden [mask-image:linear-gradient(to_bottom,black_60%,transparent)]"
       >
         <div className="absolute inset-y-0 left-0 right-[calc(-1*var(--zero-drift-step))] animate-zero-drift bg-(image:--zero-hatch) motion-reduce:animate-none" />
-        <div className="pattern absolute inset-0" />
+        <div className="pattern absolute inset-0 opacity-70" />
       </div>
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-[65svh] bottom-0 bg-(image:--zero-hatch) [mask-image:linear-gradient(to_bottom,transparent,black_35svh)]"
-      />
+
       <SiteHeader
         end={
           <Link href={link("/docs")} className={buttonVariants({ size: "sm" })}>
@@ -100,160 +82,219 @@ export default async function Home({ params }: LangProps) {
         }
       />
 
-      {/* lettering in the ground, barely lighter than it */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-16 h-[52rem] overflow-hidden"
-      >
-        <p className="absolute -left-8 top-24 rotate-(--zero-tilt) whitespace-nowrap font-black font-zero text-[clamp(7rem,18vw,15rem)] text-zero-surface italic leading-none">
-          CUT ON THE SLANT
-        </p>
-        <p className="absolute top-[30rem] left-[20%] rotate-(--zero-tilt) whitespace-nowrap font-black font-zero text-[clamp(5rem,12vw,10rem)] text-zero-surface italic leading-none">
-          ZZZ
-        </p>
-      </div>
+      <main className="relative">
+        {/* the loadout */}
+        <section className="mx-auto max-w-[90rem] px-4 pt-10 pb-24 sm:px-8 lg:pt-14">
+          <Stage
+            lead={
+              <div className="grid justify-items-start gap-6">
+                <h1 className="tilt origin-left font-black font-zero text-[clamp(3rem,5.2vw,4.5rem)] italic leading-[0.95]">
+                  {pick({
+                    en: (
+                      <>
+                        Cut on
+                        <br />
+                        <span className="text-zero-accent">the slant.</span>
+                      </>
+                    ),
+                    zh: (
+                      <>
+                        一切
+                        <br />
+                        <span className="text-zero-accent">皆斜切。</span>
+                      </>
+                    ),
+                  })}
+                </h1>
+                <p className="font-medium text-zero-md text-zero-text-2 leading-relaxed">
+                  {pick({
+                    en: "Components that make a site look like a game's menus: slabs cut on one angle, thick ink outlines, one fluorescent accent. For shadcn, on Base UI, dark only.",
+                    zh: "一套让网站看起来像游戏菜单的组件：同一角度的斜切块、墨黑粗描边、一种荧光强调色。适用于 shadcn，基于 Base UI，仅暗色。",
+                  })}
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  {/* links that look like buttons: they stay links for screen readers */}
+                  <Link href={link("/docs")} className={buttonVariants()}>
+                    {pick({ en: "Get started", zh: "快速开始" })}
+                    <ArrowRightIcon />
+                  </Link>
+                  <Link
+                    href={link("/docs/blocks")}
+                    className={buttonVariants({ variant: "secondary" })}
+                  >
+                    {pick({ en: "All blocks", zh: "全部代码块" })}
+                  </Link>
+                </div>
+                <p className="font-bold font-zero text-zero-text-3 text-zero-xs italic">
+                  {pick({
+                    en: `${counts.components} components · ${counts.blocks} blocks · 12 accents · MIT`,
+                    zh: `${counts.components} 个组件 · ${counts.blocks} 个代码块 · 12 种强调色 · MIT`,
+                  })}
+                </p>
+              </div>
+            }
+          />
+        </section>
 
-      <main className="relative mx-auto grid max-w-6xl gap-28 px-4 pt-14 pb-24 sm:px-8 sm:pt-20">
-        <section className="grid items-start gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:pt-6">
-          <div className="grid justify-items-start gap-7">
-            <p className="font-bold font-zero text-zero-text-2 text-zero-xs uppercase italic tracking-[0.12em]">
-              {pick({
-                en: "Components for shadcn, on Base UI",
-                zh: "基于 Base UI 的 shadcn 组件",
-              })}
-            </p>
-            <h1 className="origin-left rotate-(--zero-tilt) font-black font-zero text-zero-3xl italic">
-              {pick({
-                en: (
-                  <>
-                    Cut on
-                    <br />
-                    <span className="text-zero-accent">the slant.</span>
-                  </>
-                ),
-                zh: (
-                  <>
-                    一切
-                    <br />
-                    <span className="text-zero-accent">皆斜切。</span>
-                  </>
-                ),
-              })}
-            </h1>
-            <p className="max-w-md font-medium text-zero-lg text-zero-text-2">
-              {pick({
-                en: "zzzUI is a dark-only component library with a strong game-UI look: black bars, a charcoal ground, one fluorescent accent, slabs with thick outlines.",
-                zh: "zzzUI 是一套仅暗色的组件库，游戏 UI 风格鲜明：黑色横条、炭灰底色、一种荧光强调色，以及粗描边的斜切块。",
-              })}
-            </p>
-            <div className="flex flex-wrap gap-3">
-              {/* links that look like buttons: they stay links for screen readers */}
-              <Link
-                href={link("/docs")}
-                className={buttonVariants({ size: "lg" })}
-              >
-                {pick({ en: "Get started", zh: "快速开始" })}
-                <ArrowRightIcon />
-              </Link>
-              <Link
-                href={link("/docs/button")}
-                className={buttonVariants({ size: "lg", variant: "secondary" })}
-              >
-                {pick({ en: "Components", zh: "组件" })}
-              </Link>
-            </div>
-            <CodeBlock
-              lang="bash"
-              title="terminal"
-              className="w-full"
-              code={`pnpm dlx shadcn@latest registry add @zzzui=${REGISTRY_URL}
-pnpm dlx shadcn@latest add @zzzui/button`}
+        {/* one angle: a black field across the page */}
+        <section className="bg-zero-void">
+          <div className="mx-auto max-w-[90rem] px-4 py-24 sm:px-8 lg:py-32">
+            <SlantBand
+              rules={
+                <dl className="grid gap-x-10 gap-y-8 border-zero-line border-t-(length:--zero-stroke-thin) pt-10 md:grid-cols-3">
+                  {rules.map(({ title, text }) => (
+                    <div key={title.en} className="grid content-start gap-2">
+                      <dt className="flex items-center gap-2.5 font-black font-zero text-zero-lg italic before:h-[0.9em] before:w-[0.4em] before:-skew-x-(--zero-slant) before:bg-zero-accent">
+                        {pick(title)}
+                      </dt>
+                      <dd className="max-w-sm font-medium text-zero-sm text-zero-text-2 leading-relaxed">
+                        {pick(text)}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              }
             />
           </div>
-          <JobBoard />
         </section>
 
-        <section className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-          <div className="grid gap-5">
-            <Heading eyebrow={pick({ en: "The foundation", zh: "地基" })}>
-              {pick({ en: "One angle, everywhere", zh: "一个角度，贯穿全局" })}
-            </Heading>
-            <p className="max-w-md font-medium text-zero-md text-zero-text-2 leading-relaxed">
-              {pick({
-                en: "Every slanted cut comes from a single token, set to sit with the italic. Turn it and the buttons, the tabs and the wells all re-cut together, with their outlines still even.",
-                zh: "所有斜切都出自同一个设计 token，角度与斜体字的倾角一致。调整它，按钮、标签页和输入框会一起重新切角，描边依旧均匀。",
-              })}
-            </p>
-            <ul className="grid gap-4">
-              {rules.map(({ title, text }) => (
-                <li key={title.en} className="grid gap-1">
-                  <span className="flex items-center gap-2.5 font-black font-zero text-zero-md italic before:h-[0.9em] before:w-[0.4em] before:-skew-x-(--zero-slant) before:bg-zero-accent">
-                    {pick(title)}
-                  </span>
-                  <span className="max-w-md font-medium text-zero-sm text-zero-text-2">
-                    {pick(text)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <SlantDial />
-        </section>
-
-        <section className="grid gap-8">
-          <div className="grid gap-4">
-            <Heading eyebrow={pick({ en: "At work", zh: "实战" })}>
-              {pick({ en: "A dispatch console", zh: "调度控制台" })}
-            </Heading>
-            <p className="max-w-xl font-medium text-zero-md text-zero-text-2 leading-relaxed">
-              {pick({
-                en: "A command palette, a channel and a chart, built from the same slabs. Run a command, or say something to the district.",
-                zh: "命令面板、频道与图表，都由同一套斜切块搭成。可以执行命令，也可以在街区频道里发言。",
-              })}
-            </p>
+        {/* the same slabs, as an app */}
+        <section className="mx-auto grid max-w-[90rem] gap-10 px-4 py-24 sm:px-8 lg:py-32">
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+            <div className="grid max-w-xl gap-4">
+              <h2 className="break-keep font-black font-zero text-zero-2xl italic">
+                {pick({ en: "Not only for games", zh: "不只用于游戏" })}
+              </h2>
+              <p className="font-medium text-zero-md text-zero-text-2 leading-relaxed">
+                {pick({
+                  en: "The same slabs make an app: a command palette, a channel, a chart. Run a command, or say something to the district.",
+                  zh: "同一套斜切块也能搭建应用：命令面板、频道、图表。可以执行命令，也可以在街区频道里发言。",
+                })}
+              </p>
+            </div>
+            <Link
+              href={link("/examples")}
+              className={buttonVariants({ variant: "secondary" })}
+            >
+              {pick({ en: "Example apps", zh: "示例应用" })}
+              <ArrowRightIcon />
+            </Link>
           </div>
           <Console />
         </section>
 
-        <section className="grid gap-8">
-          <div className="grid gap-4">
-            <Heading eyebrow={pick({ en: "In the game", zh: "游戏内" })}>
-              {pick({ en: "A HUD that works", zh: "能实际操作的 HUD" })}
-            </Heading>
-            <p className="max-w-xl font-medium text-zero-md text-zero-text-2 leading-relaxed">
-              {pick({
-                en: "Gauges that leave a trail, a hotbar with cooldowns, objectives that strike through. Use the hotbar: the kit patches the hull, the flare and the key finish the shift.",
-                zh: "会留下残影的数值条、带冷却的快捷栏、完成后划掉的目标。快捷栏可以直接使用：维修包（kit）修补船体，信号弹（flare）和钥匙（key）用来完成这一班。",
-              })}
-            </p>
+        {/* the install, on a field of the accent */}
+        <section className="bg-zero-accent text-zero-ink selection:bg-zero-ink selection:text-zero-accent">
+          <div className="mx-auto grid max-w-[90rem] items-center gap-10 px-4 py-20 sm:px-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:py-24">
+            <div className="grid justify-items-start gap-5">
+              <h2 className="break-keep font-black font-zero text-[clamp(2.25rem,4.5vw,3.5rem)] italic leading-[1.02]">
+                {pick({
+                  en: "Two commands. Then the code is yours.",
+                  zh: "两条命令，代码就归你了。",
+                })}
+              </h2>
+              <p className="max-w-md font-semibold text-zero-md leading-relaxed">
+                {pick({
+                  en: "shadcn copies each component into your project, to change as you like. Nothing to keep up to date behind your back.",
+                  zh: "shadcn 会把组件逐个复制到你的项目中，之后可随意修改，也不会在你不知情时被自动更新。",
+                })}
+              </p>
+              <ul className="flex flex-wrap gap-2">
+                {frameworks.map((name) => (
+                  <li
+                    key={name}
+                    className="slab slab-cut-both inline-flex items-center font-black font-zero text-zero-xs italic [--slab-fill:var(--color-zero-accent)] [--slab-h:1.75rem] [--slab-ink:var(--color-zero-ink)] [--slab-o:var(--zero-stroke-thin)] [--slab-px:0.75rem]"
+                  >
+                    {name}
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap gap-x-6 gap-y-2 font-black font-zero text-zero-md italic">
+                <Link
+                  href={link("/docs")}
+                  className="-mx-1.5 inline-flex items-center gap-2 px-1.5 underline decoration-2 underline-offset-4 outline-none hover:no-underline focus-visible:bg-zero-ink focus-visible:text-zero-accent focus-visible:no-underline focus-visible:outline-solid focus-visible:outline-(length:--zero-stroke-thin) focus-visible:outline-zero-focus"
+                >
+                  {pick({ en: "Getting started", zh: "快速开始" })}
+                  <ArrowRightIcon />
+                </Link>
+                <Link
+                  href={link("/docs/frameworks")}
+                  className="-mx-1.5 inline-flex items-center gap-2 px-1.5 underline decoration-2 underline-offset-4 outline-none hover:no-underline focus-visible:bg-zero-ink focus-visible:text-zero-accent focus-visible:no-underline focus-visible:outline-solid focus-visible:outline-(length:--zero-stroke-thin) focus-visible:outline-zero-focus"
+                >
+                  {pick({ en: "Outside Next", zh: "其他框架" })}
+                  <ArrowRightIcon />
+                </Link>
+              </div>
+            </div>
+            <CodeBlock
+              lang="bash"
+              title="terminal"
+              className="w-full min-w-0 text-zero-text selection:bg-zero-accent selection:text-zero-ink"
+              code={install}
+            />
           </div>
-          <Hud />
-          <p className="flex flex-wrap items-center gap-x-5 gap-y-2 font-bold font-zero text-zero-sm italic">
-            <span className="text-zero-text-3">
-              {pick({ en: "More blocks:", zh: "更多代码块：" })}
-            </span>
-            {blocks.map(([href, name]) => (
-              <Link
-                key={href}
-                href={link(href)}
-                className="text-zero-text-2 underline decoration-zero-line decoration-2 underline-offset-4 outline-none transition-colors hover:text-zero-accent focus-visible:text-zero-focus"
-              >
-                {name}
-              </Link>
-            ))}
-          </p>
         </section>
 
-        <section className="grid gap-8">
-          <Heading eyebrow={pick({ en: "The set", zh: "一览" })}>
-            {pick({ en: "Components", zh: "全部组件" })}
-          </Heading>
-          <ComponentIndex />
+        {/* the codex */}
+        <section className="mx-auto grid max-w-[90rem] gap-12 px-4 py-24 sm:px-8 lg:py-32">
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+            <div className="grid max-w-xl gap-4">
+              <h2 className="break-keep font-black font-zero text-zero-2xl italic">
+                {pick({ en: "Everything in the box", zh: "全套内容" })}
+              </h2>
+              <p className="font-medium text-zero-md text-zero-text-2 leading-relaxed">
+                {pick({
+                  en: "General parts, the parts only a game needs (gauges, a hotbar, cut-ins, a reward track), whole blocks, and the foundation under them.",
+                  zh: "通用组件、游戏专用组件（数值条、快捷栏、横幅、奖励进度）、整屏的代码块，以及它们共同的地基。",
+                })}
+              </p>
+            </div>
+          </div>
+          <Codex />
         </section>
       </main>
 
       <footer className="relative bg-zero-void">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-8 font-bold font-zero text-zero-sm text-zero-text-3 italic sm:px-8">
+        {/* the close: a title screen's last word */}
+        <div className="mx-auto grid max-w-[90rem] gap-10 px-4 pt-24 pb-16 sm:px-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+          <p
+            aria-hidden
+            className="tilt origin-left font-black font-zero text-[clamp(4rem,11vw,9rem)] uppercase italic leading-[0.85]"
+          >
+            {pick({
+              en: (
+                <>
+                  Press
+                  <br />
+                  <span className="text-zero-accent">start.</span>
+                </>
+              ),
+              zh: (
+                <>
+                  按下
+                  <br />
+                  <span className="text-zero-accent">开始。</span>
+                </>
+              ),
+            })}
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href={link("/docs")}
+              className={buttonVariants({ size: "lg" })}
+            >
+              {pick({ en: "Get started", zh: "快速开始" })}
+              <ArrowRightIcon />
+            </Link>
+            <a
+              href={REPO_URL}
+              className={buttonVariants({ size: "lg", variant: "secondary" })}
+            >
+              GitHub
+            </a>
+          </div>
+        </div>
+        <div className="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-4 border-zero-line border-t-(length:--zero-stroke-thin) px-4 py-8 font-bold font-zero text-zero-sm text-zero-text-3 italic sm:px-8">
           <span>
             zzz<span className="text-zero-accent">UI</span> ·{" "}
             {pick({

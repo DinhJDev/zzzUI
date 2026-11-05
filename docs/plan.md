@@ -703,6 +703,12 @@ in the style picked from four tried in the studio (the sheen).
   fixed. Astro needs `client:load` on the island, or a select does not open and the tab slab, which
   is measured in the browser, never appears. A playground writes its code from tokens it builds
   itself rather than highlighting on the client; six component pages have one.
+- **The home page as a loadout screen** (2026-11-05): the author found the old home page a
+  template (the same grey boxes down the page, no lead and no rhythm). The visitor it is for builds
+  game-related sites; the first screen now picks a block and runs it, so they see their own site
+  in it before reading a word. The slant dial acts on the whole page, the install sits on a field
+  of the accent, and the sixty cards became a codex read from the docs nav. Eyebrow labels over
+  headings are gone. Product facts for design work are in PRODUCT.md.
 
 ## The look is ours
 

@@ -6,6 +6,14 @@ All notable changes to zzzUI are documented here. The format is based on
 
 ## [Unreleased]
 
+### Changed
+
+- **A new home page**, laid out as a game's loadout screen: pick a block (title
+  screen, HUD, pause menu, settings, leaderboard) and it runs on the stage, with
+  what it is built from and the command that installs it; one dial re-cuts
+  every slab on the page; the install on a band of the accent; and every part
+  in a codex by family instead of a wall of cards.
+
 ## [0.2.5] - 2026-11-05
 
 zzzUI outside Next: installing in Vite, TanStack Start, React Router or Astro
