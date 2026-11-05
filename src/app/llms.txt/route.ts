@@ -1,3 +1,4 @@
+import { counts } from "@/app/[lang]/_showcase/codex";
 import { IDENTITY } from "@/lib/seo/identity";
 import { llmsTxt } from "@/lib/seo/llms";
 import { REGISTRY_URL, SITE_URL } from "@/lib/site";
@@ -24,9 +25,20 @@ export function GET() {
     details: [
       `Made by ${IDENTITY.name}. zzzUI is installed the shadcn way: once per project, \`shadcn registry add @zzzui=${REGISTRY_URL}\`, then \`shadcn add @zzzui/<component>\` copies the component into the project, along with its foundation (tokens, motion and the slab shape, written into the project's stylesheet).`,
       "Fan-made and unofficial: the name is a tribute to Zenless Zone Zero; zzzUI is not affiliated with HoYoverse or the game and uses none of its logos, fonts, art or text.",
-      "Dark only: there is no light theme. Seventy-eight components (forms, overlays, feedback, data display, navigation, disclosure, commands, chat, layout, and game pieces: gauges, inventory, dialogue, a compass, a radial menu), eleven blocks (whole game screens) and thirty icons, each listed below. Requires Tailwind CSS v4 and React 19; built on Base UI, not Radix.",
+      `Dark only: there is no light theme. ${counts.components} components (forms, overlays, feedback, data display, navigation, disclosure, commands, chat, layout, and game pieces: gauges, inventory, dialogue, a compass, a radial menu), ${counts.blocks} blocks (whole game screens) and thirty icons, each listed below. Requires Tailwind CSS v4 and React 19; built on Base UI, not Radix.`,
+      `For agents: every docs page below is also Markdown at its address plus .md (${SITE_URL}/docs/button.md), with the install command, each example's source, the keys and the props. All of them in one file: ${SITE_URL}/llms-full.txt. A prompt that sets zzzUI up, and rules for AGENTS.md: ${SITE_URL}/docs/ai.md.`,
     ],
     sections: [
+      {
+        heading: "For agents",
+        links: [
+          {
+            title: "Full docs",
+            url: `${SITE_URL}/llms-full.txt`,
+            note: "Every docs page as Markdown, in one file, in the order of the docs nav.",
+          },
+        ],
+      },
       { heading: "Start", links: section("start") },
       { heading: "Blocks", links: section("blocks") },
       { heading: "Charts", links: section("charts") },

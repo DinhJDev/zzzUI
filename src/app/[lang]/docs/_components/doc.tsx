@@ -1,13 +1,17 @@
 import type { ReactNode } from "react";
 import { ExternalIcon } from "@/components/zero/icons";
 import { pick } from "@/lib/i18n/server";
+import { PageActions } from "./page-actions";
 
 /** The parts every docs page is made of. */
 
 export function DocHeader({ title, lead }: { title: string; lead: string }) {
   return (
     <header className="grid gap-4">
-      <h1 className="font-black font-zero text-zero-2xl italic">{title}</h1>
+      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+        <h1 className="font-black font-zero text-zero-2xl italic">{title}</h1>
+        <PageActions />
+      </div>
       <p className="max-w-2xl font-medium text-zero-lg text-zero-text-2">
         {lead}
       </p>

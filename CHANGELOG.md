@@ -6,6 +6,24 @@ All notable changes to zzzUI are documented here. The format is based on
 
 ## [Unreleased]
 
+### Added
+
+- **Every docs page as Markdown**, at its address plus `.md`
+  (`/docs/button.md`): the install command, each example's source, the keys
+  and the props. `llms-full.txt` holds all of them in one file, and llms.txt
+  points to both. They are built from the pages' own source, so they stay in
+  step with the site.
+- **Copy as Markdown, Open in Claude and Open in ChatGPT** at the top of every
+  docs page, on every screen size.
+- **One prompt that sets zzzUI up through a coding agent**: on the home page,
+  in Getting started, on the AI agents page and in the README.
+
+### Changed
+
+- The README, rewritten, and now in English, Chinese and Japanese.
+- The home page's install band offers the prompt and the commands side by side.
+- The share card counts the components from the docs (81).
+
 ## [0.2.6] - 2026-11-05
 
 A new home page: laid out as a game's loadout screen, where you pick a block

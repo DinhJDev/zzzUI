@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SETUP_PROMPT } from "@/lib/agent-prompt";
 import { enter, type LangProps, link, pick } from "@/lib/i18n/server";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { REGISTRY_URL, SITE_URL } from "@/lib/site";
@@ -51,39 +52,103 @@ export default async function AiPage({ params }: LangProps) {
           zh: "在 AI 编程助手中使用 zzzUI",
         })}
         lead={pick({
-          en: "Coding agents can read zzzUI's docs, browse and install its components through shadcn's MCP server, and follow its rules from your AGENTS.md. Three steps, each optional.",
-          zh: "AI 编程助手可以读取 zzzUI 的文档，通过 shadcn 的 MCP 服务器浏览并安装组件，再按照项目 AGENTS.md 中的规则使用它们。下面三步都可以按需选用。",
+          en: "zzzUI is written to be used through a coding agent: one prompt sets it up, every docs page is also Markdown, shadcn's MCP server browses and installs it, and a few lines in AGENTS.md keep the agent on zzzUI's tokens.",
+          zh: "zzzUI 从一开始就考虑了 AI 编程助手的使用方式：一段提示词即可完成安装，每页文档都有 Markdown 版本，shadcn 的 MCP 服务器可以浏览并安装组件，AGENTS.md 中的几行规则让 AI 编程助手始终使用 zzzUI 的设计 token。",
         })}
       />
 
       <DocSection
-        id="llms"
-        title={pick({ en: "Point it at llms.txt", zh: "让它读取 llms.txt" })}
+        id="prompt"
+        title={pick({
+          en: "One prompt sets it up",
+          zh: "一段提示词完成安装",
+        })}
       >
         <Prose>
           {pick({
             en: (
               <p>
-                <a href="/llms.txt">llms.txt</a> lists every page of these docs
-                with a line on what it covers: components, blocks, charts,
-                guides and the registry index. It is plain text, built from the
-                same page list as the sitemap, so it is never out of date. Give
-                an agent its address, or paste it into a prompt, and it knows
-                where to look before it writes any code.
+                Paste this into Claude Code, Cursor, Codex or any agent that can
+                run commands in your project. It adds the registry, the theme
+                and a first component, loads the true italic, and copies the
+                rules below into your <code>AGENTS.md</code>. The same prompt is
+                on the home page and in{" "}
+                <Link href={link("/docs")}>Getting started</Link>.
               </p>
             ),
             zh: (
               <p>
-                <a href="/llms.txt">llms.txt</a>{" "}
-                列出了这套文档的每一页，并用一行文字说明各页的内容，涵盖组件、代码块、图表、指南和
-                registry
-                索引。它是纯文本，与站点地图由同一份页面列表生成，因此始终与文档同步。把它的地址交给
-                AI 编程助手，或直接贴进提示词，它在动手写代码前就知道该查哪里。
+                把这段提示词粘贴给 Claude Code、Cursor、Codex
+                等能在项目中执行命令的 AI 编程助手。它会添加
+                registry、主题和第一个组件，加载真正的斜体，并把下文的规则写进{" "}
+                <code>AGENTS.md</code>。首页和
+                <Link href={link("/docs")}>快速开始</Link>
+                里也是同一段提示词。
               </p>
             ),
           })}
         </Prose>
-        <CodeBlock code={`${SITE_URL}/llms.txt`} lang="txt" title="llms.txt" />
+        <CodeBlock
+          code={SETUP_PROMPT}
+          lang="md"
+          title="prompt"
+          className="[&_pre]:whitespace-pre-wrap"
+        />
+      </DocSection>
+
+      <DocSection
+        id="llms"
+        title={pick({
+          en: "Let it read the docs",
+          zh: "让它先读文档",
+        })}
+      >
+        <Prose>
+          {pick({
+            en: (
+              <>
+                <p>
+                  <a href="/llms.txt">llms.txt</a> lists every page of these
+                  docs with a line on what it covers: components, blocks,
+                  charts, guides and the registry index. It is built from the
+                  same page list as the sitemap, so it is never out of date.
+                </p>
+                <p>
+                  Every docs page is also plain Markdown at its address plus{" "}
+                  <code>.md</code>: the description, the install command, each
+                  example's source, the keys and the props. The buttons at the
+                  top of each page copy it, or open it in Claude or ChatGPT.{" "}
+                  <a href="/llms-full.txt">llms-full.txt</a> is all of them in
+                  one file, for tools that read a whole file at once.
+                </p>
+              </>
+            ),
+            zh: (
+              <>
+                <p>
+                  <a href="/llms.txt">llms.txt</a>{" "}
+                  列出了这套文档的每一页，并用一行文字说明各页的内容，涵盖组件、代码块、图表、指南和
+                  registry
+                  索引。它与站点地图由同一份页面列表生成，始终与文档同步。
+                </p>
+                <p>
+                  每页文档还有纯 Markdown 版本，地址末尾加上 <code>.md</code>{" "}
+                  即可，内容包括说明、安装命令、每个示例的源码、按键与属性。每页顶部的按钮可以复制这份
+                  Markdown，或在 Claude、ChatGPT 中直接打开。
+                  <a href="/llms-full.txt">llms-full.txt</a>{" "}
+                  把所有页面合为一个文件，适合一次读入整个文件的工具。
+                </p>
+              </>
+            ),
+          })}
+        </Prose>
+        <CodeBlock
+          code={`${SITE_URL}/llms.txt
+${SITE_URL}/docs/button.md
+${SITE_URL}/llms-full.txt`}
+          lang="txt"
+          title={pick({ en: "Addresses", zh: "地址" })}
+        />
       </DocSection>
 
       <DocSection

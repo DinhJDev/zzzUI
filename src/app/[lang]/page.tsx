@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { buttonVariants } from "@/components/zero/button";
 import { ArrowRightIcon } from "@/components/zero/icons";
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/zero/tabs";
+import { SETUP_PROMPT } from "@/lib/agent-prompt";
 import { enter, type LangProps, link, pick } from "@/lib/i18n/server";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { REGISTRY_URL, REPO_URL } from "@/lib/site";
@@ -10,6 +12,7 @@ import { AppWall } from "./_showcase/app-wall";
 import { Codex, counts } from "./_showcase/codex";
 import { SlantBand } from "./_showcase/slant-band";
 import { Stage } from "./_showcase/stage";
+import { CopyPrompt } from "./_site/copy-prompt";
 import { SiteHeader } from "./_site/site-header";
 import { CodeBlock } from "./docs/_components/code-block";
 
@@ -125,6 +128,15 @@ export default async function Home({ params }: LangProps) {
                     {pick({ en: "All blocks", zh: "全部代码块" })}
                   </Link>
                 </div>
+                <div className="grid w-full justify-items-start gap-2.5">
+                  <p className="font-medium text-zero-sm text-zero-text-2 leading-relaxed">
+                    {pick({
+                      en: "Or let your agent do it: one prompt sets zzzUI up in Claude Code, Cursor or Codex.",
+                      zh: "也可以交给 AI 编程助手：一段提示词，就能在 Claude Code、Cursor 或 Codex 中装好 zzzUI。",
+                    })}
+                  </p>
+                  <CopyPrompt />
+                </div>
                 <p className="font-bold font-zero text-zero-text-3 text-zero-xs italic">
                   {pick({
                     en: `${counts.components} components · ${counts.blocks} blocks · 12 accents · MIT`,
@@ -189,14 +201,14 @@ export default async function Home({ params }: LangProps) {
             <div className="grid justify-items-start gap-5">
               <h2 className="break-keep font-black font-zero text-[clamp(2.25rem,4.5vw,3.5rem)] italic leading-[1.02]">
                 {pick({
-                  en: "Two commands. Then the code is yours.",
-                  zh: "两条命令，代码就归你了。",
+                  en: "One prompt, or two commands. Then the code is yours.",
+                  zh: "一段提示词，或两条命令，代码就归你了。",
                 })}
               </h2>
               <p className="max-w-md font-semibold text-zero-md leading-relaxed">
                 {pick({
-                  en: "shadcn copies each component into your project, to change as you like. Nothing to keep up to date behind your back.",
-                  zh: "shadcn 把组件逐个复制进你的项目，文件随你修改，也不会在你不知情时被自动更新。",
+                  en: "shadcn copies each component into your project, to change as you like. Every docs page is Markdown too, so an agent reads the docs before it writes.",
+                  zh: "shadcn 把组件逐个复制进你的项目，文件随你修改。每页文档都有 Markdown 版本，AI 编程助手动手前会先读文档。",
                 })}
               </p>
               <ul className="flex flex-wrap gap-2">
@@ -224,14 +236,46 @@ export default async function Home({ params }: LangProps) {
                   {pick({ en: "Outside Next", zh: "其他框架" })}
                   <ArrowRightIcon />
                 </Link>
+                <Link
+                  href={link("/docs/ai")}
+                  className="-mx-1.5 inline-flex items-center gap-2 px-1.5 underline decoration-2 underline-offset-4 outline-none hover:no-underline focus-visible:bg-zero-ink focus-visible:text-zero-accent focus-visible:no-underline focus-visible:outline-solid focus-visible:outline-(length:--zero-stroke-thin) focus-visible:outline-zero-focus"
+                >
+                  {pick({ en: "AI agents", zh: "AI 编程助手" })}
+                  <ArrowRightIcon />
+                </Link>
               </div>
             </div>
-            <CodeBlock
-              lang="bash"
-              title="terminal"
-              className="w-full min-w-0 text-zero-text selection:bg-zero-accent selection:text-zero-ink"
-              code={install}
-            />
+            <Tabs
+              defaultValue="agent"
+              className="min-w-0 gap-3 text-zero-text selection:bg-zero-accent selection:text-zero-ink"
+            >
+              <TabsList
+                aria-label={pick({ en: "How to install", zh: "安装方式" })}
+              >
+                <TabsTab value="agent">
+                  {pick({ en: "Your agent", zh: "AI 编程助手" })}
+                </TabsTab>
+                <TabsTab value="terminal">
+                  {pick({ en: "Terminal", zh: "终端" })}
+                </TabsTab>
+              </TabsList>
+              <TabsPanel value="agent">
+                <CodeBlock
+                  lang="md"
+                  title="prompt"
+                  className="w-full min-w-0 [&_pre]:max-h-none [&_pre]:whitespace-pre-wrap"
+                  code={SETUP_PROMPT}
+                />
+              </TabsPanel>
+              <TabsPanel value="terminal">
+                <CodeBlock
+                  lang="bash"
+                  title="terminal"
+                  className="w-full min-w-0"
+                  code={install}
+                />
+              </TabsPanel>
+            </Tabs>
           </div>
         </section>
 

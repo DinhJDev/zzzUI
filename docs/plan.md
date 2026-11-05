@@ -709,6 +709,18 @@ in the style picked from four tried in the studio (the sheen).
   in it before reading a word. The slant dial acts on the whole page, the install sits on a field
   of the accent, and the sixty cards became a codex read from the docs nav. Eyebrow labels over
   headings are gone. Product facts for design work are in PRODUCT.md.
+- **AI first, and a README in three languages** (2026-11-05): the author asked how to make
+  "built for coding agents, quick to start" stand out. It now runs through every entry point: one
+  setup prompt (`src/lib/agent-prompt.ts`) on the home page's first screen and install band, at the
+  top of Getting started and the AI page, and in the README; every docs page as Markdown at its
+  address plus `.md`, with `llms-full.txt` holding them all, both written at build by
+  `scripts/build-llms.mts` from each page's own source (the TypeScript compiler walks the JSX and
+  takes the English side of every `pick`), so they cannot drift from the pages; and on each page,
+  Copy as Markdown and Open in Claude / ChatGPT. The outline column's own Copy as Markdown, made
+  from the page in the browser, went: one Markdown, the same for people and agents (English, like
+  llms.txt). The README was rewritten for a public library (what it is, quick start for agents and
+  by hand, what is in the box, theming, the five rules, FAQ, develop) in English, Chinese and
+  Japanese; the site itself stays English and Chinese.
 
 ## The look is ours
 

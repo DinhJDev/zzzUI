@@ -104,10 +104,7 @@ export function Playground({
       >
         {preview(values)}
       </div>
-      <div
-        data-no-copy
-        className="flex flex-wrap items-end gap-x-6 gap-y-4 border-zero-line border-y-(length:--zero-stroke-thin) p-4"
-      >
+      <div className="flex flex-wrap items-end gap-x-6 gap-y-4 border-zero-line border-y-(length:--zero-stroke-thin) p-4">
         {controls.map((control) => (
           <Dial
             key={control.name}

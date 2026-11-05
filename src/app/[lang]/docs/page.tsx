@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SETUP_PROMPT } from "@/lib/agent-prompt";
 import { enter, type LangProps, link, pick } from "@/lib/i18n/server";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { REGISTRY_URL } from "@/lib/site";
@@ -21,6 +22,50 @@ export default async function GettingStartedPage({ params }: LangProps) {
           zh: "zzzUI 是一套仅暗色、游戏 UI 风格鲜明的组件库。安装方式与 shadcn 相同：代码直接写入项目，可以随意修改。",
         })}
       />
+
+      <DocSection
+        id="agent"
+        title={pick({
+          en: "The fast way: ask your agent",
+          zh: "最快的方式：交给 AI 编程助手",
+        })}
+      >
+        <Prose>
+          {pick({
+            en: (
+              <p>
+                Paste this prompt into Claude Code, Cursor, Codex or any other
+                coding agent. It runs the steps on this page for you and adds
+                zzzUI's rules to your <code>AGENTS.md</code>. Every docs page is
+                Markdown too, at its address plus <code>.md</code>, and{" "}
+                <Link href={link("/docs/ai")}>AI agents</Link> covers MCP and
+                the rest.
+              </p>
+            ),
+            zh: (
+              <p>
+                把这段提示词粘贴给 Claude Code、Cursor、Codex 等 AI
+                编程助手，它会替你完成本页的各个步骤，并把 zzzUI 的使用规则加进{" "}
+                <code>AGENTS.md</code>。每页文档都有 Markdown 版本，地址末尾加上{" "}
+                <code>.md</code> 即可；MCP 等其他用法见
+                <Link href={link("/docs/ai")}>AI 编程助手</Link>。
+              </p>
+            ),
+          })}
+        </Prose>
+        <CodeBlock
+          lang="md"
+          title="prompt"
+          className="[&_pre]:whitespace-pre-wrap"
+          code={SETUP_PROMPT}
+        />
+        <Prose>
+          {pick({
+            en: <p>Or do it by hand, as follows.</p>,
+            zh: <p>也可以按下面的步骤手动安装。</p>,
+          })}
+        </Prose>
+      </DocSection>
 
       <DocSection
         id="requirements"

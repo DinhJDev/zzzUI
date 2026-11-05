@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { counts } from "@/app/[lang]/_showcase/codex";
 import { Badge } from "@/components/zero/badge";
 import { Bubble, BubbleContent } from "@/components/zero/bubble";
 import { Button } from "@/components/zero/button";
@@ -63,7 +64,7 @@ export default function OgCard() {
             <TabsTab value="tabs">Tabs</TabsTab>
           </TabsList>
         </Tabs>
-        <Badge className="text-[1rem]">78 components</Badge>
+        <Badge className="text-[1rem]">{counts.components} components</Badge>
         <span className="ms-auto font-bold font-zero text-[1.35rem] text-zero-text-3 italic">
           zzzui.catforest.dev
         </span>

@@ -138,6 +138,15 @@ A component whose props are few and enumerable can also get a playground
 (`_playgrounds/<slug>.tsx` on the shared `_components/playground.tsx`). Every page ends with its
 source on GitHub and the pages before and after it (`_components/page-footer.tsx`, from `_nav.ts`).
 
+**For agents.** Every docs page is also Markdown at its address plus `.md`, and `llms-full.txt` holds
+them all: `pnpm llms:build` (`scripts/build-llms.mts`, run by `pnpm build`) writes them into
+`public/` from each page's source, reading the doc parts (DocHeader, DocSection, Prose, Install,
+Demo, Block, PropsTable, A11ySection, CodeBlock) and the English side of `pick`. So write docs with
+those parts; text drawn from an array inside a component will not reach the Markdown. The header of
+each page offers it (`_components/page-actions.tsx`). The one setup prompt is
+`src/lib/agent-prompt.ts`; the README copies it verbatim in all three languages, so change them
+together.
+
 ### Deploy
 
 Cloudflare Workers through OpenNext: `pnpm cf:build`, `pnpm cf:preview` (port 4378),
@@ -159,7 +168,8 @@ page gets an entry there, `metadata = pageMetadata(path)` and a `<JsonLd>`. The 
 
 `pnpm registry:build` runs `scripts/build-registry.mts` (writes `registry.json`, converting the
 foundation CSS into the item's `css` and `cssVars`) and then `shadcn build` (writes `public/r/`).
-Both outputs are generated and ignored by git; `pnpm build` runs it first. A new component gets an
+Both outputs are generated and ignored by git; `pnpm build` runs it first (and then
+`pnpm llms:build`, see Docs). A new component gets an
 entry in the script. The script's header lists the CSS shapes shadcn can merge — the foundation
 CSS must stay within them.
 
