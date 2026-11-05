@@ -6,6 +6,11 @@ All notable changes to zzzUI are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.2.7] - 2026-11-05
+
+Made for coding agents, and quick to start: one prompt sets zzzUI up, every
+docs page reads as Markdown, and the README is in three languages.
+
 ### Added
 
 - **Every docs page as Markdown**, at its address plus `.md`
@@ -636,7 +641,8 @@ shadcn and Base UI, at https://zeroui.catforest.dev.
   can search, filter, take jobs from and hand them in, and a dial that turns
   the slant under a button, tabs and a field.
 
-[Unreleased]: https://github.com/maosensen/zzzUI/compare/v0.2.5...HEAD
+[Unreleased]: https://github.com/maosensen/zzzUI/compare/v0.2.7...HEAD
+[0.2.7]: https://github.com/maosensen/zzzUI/compare/v0.2.6...v0.2.7
 [0.2.6]: https://github.com/maosensen/zzzUI/compare/v0.2.5...v0.2.6
 [0.2.5]: https://github.com/maosensen/zzzUI/compare/v0.2.4...v0.2.5
 [0.2.4]: https://github.com/maosensen/zzzUI/compare/v0.2.3...v0.2.4

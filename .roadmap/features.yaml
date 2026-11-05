@@ -917,6 +917,7 @@ features:
     status: done
     priority: high
     completedAt: 2026-11-05
+    shippedIn: v0.2.7
     note: '作者 11-05 问怎样把「AI 优先、快速上手」凸显出来。一段安装提示词（src/lib/agent-prompt.ts）放进首页首屏与安装色带（标签页：AI 编程助手 / 终端）、快速开始与 AI 编程助手页的开头、三份 README；每页文档在地址末尾加 .md 即得 Markdown 版，llms-full.txt 汇总全部页面，两者都由 scripts/build-llms.mts 在构建时从各页源码生成（用 TypeScript 编译器遍历 JSX，取每个 pick 的英文分支），与页面不会脱节；每页顶部有「复制为 Markdown」与「在 Claude / ChatGPT 中打开」。原先右侧目录栏里从页面 DOM 生成的复制按钮并入页头。'
   - id: readme-i18n
     title: README 专业化重写，英中日三语
@@ -924,4 +925,5 @@ features:
     status: done
     priority: normal
     completedAt: 2026-11-05
+    shippedIn: v0.2.7
     note: '作者 11-05 要求彻底完善 README 并加中日英三语。README.md、README.zh-CN.md、README.ja.md：分享卡片作头图、徽章、定位、为 AI 编程助手准备的内容、快速开始（提示词与手动两种）、全套内容、定制、风格五则、常见问题、开发、同人声明。文档站仍为英中两种语言。分享卡片上的组件数改为从文档导航计算（81）。'
