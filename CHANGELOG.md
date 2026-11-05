@@ -6,6 +6,19 @@ All notable changes to zzzUI are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.2.6] - 2026-11-05
+
+A new home page: laid out as a game's loadout screen, where you pick a block
+and it runs, with the same slabs shown again as an ordinary product. The two
+layouts it was weighed against are examples now.
+
+### Added
+
+- **Two landing page examples**, the home page's other two layouts:
+  One-angle landing (a slider re-cuts the page, then three blocks each on a
+  screen of their own) and Code-and-screen landing (tabs pick a block, its
+  source file beside it running).
+
 ### Changed
 
 - **A new home page**, laid out as a game's loadout screen: pick a block (title
@@ -15,13 +28,6 @@ All notable changes to zzzUI are documented here. The format is based on
   ledger, a run being tracked, a crew, ratings, a channel and more) to show the
   same slabs in an ordinary product; the install on a band of the accent; and
   every part in a codex by family instead of a wall of cards.
-
-### Added
-
-- **Two landing page examples**, the home page's other two layouts:
-  One-angle landing (a slider re-cuts the page, then three blocks each on a
-  screen of their own) and Code-and-screen landing (tabs pick a block, its
-  source file beside it running).
 
 ## [0.2.5] - 2026-11-05
 
@@ -613,6 +619,7 @@ shadcn and Base UI, at https://zeroui.catforest.dev.
   the slant under a button, tabs and a field.
 
 [Unreleased]: https://github.com/maosensen/zzzUI/compare/v0.2.5...HEAD
+[0.2.6]: https://github.com/maosensen/zzzUI/compare/v0.2.5...v0.2.6
 [0.2.5]: https://github.com/maosensen/zzzUI/compare/v0.2.4...v0.2.5
 [0.2.4]: https://github.com/maosensen/zzzUI/compare/v0.2.3...v0.2.4
 [0.2.3]: https://github.com/maosensen/zzzUI/compare/v0.2.2...v0.2.3

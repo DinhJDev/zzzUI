@@ -901,6 +901,7 @@ features:
     status: done
     priority: high
     completedAt: 2026-11-05
+    shippedIn: v0.2.6
     note: '作者 11-05 觉得首页不够吸引人、不够高级,最怕「像模板站」(一格格同样的灰盒子排到底)。定访客为做游戏相关站的前端,演示内容可重编排。三种结构(装备界面、一个角度、代码与画面并排)里作者让按推荐做,选装备界面:首屏左侧选代码块(Title screen、HUD、Pause menu、Settings menu、Leaderboard),中间实际运行,下方信息栏列出用到的组件和安装命令,数字键与方向键可切换,切换时沿斜切角度擦入;斜切角度滑杆作用于整页;调度台保留为「不只用于游戏」;安装放在强调色色带上;六十多张组件卡改为从文档导航生成的分组索引;页尾「Press start.」收尾。去掉标题上方的小标签。作者看过后觉得「不只用于游戏」太单薄,要像 Appica 首页那样密集放稍复杂的卡片:改为十张能操作的应用卡片(商店、收益、账本、配送追踪、团队、评分、频道、周图表、通知设置、命令面板),用 Masonry 排列,手机上收起四张。落选的两种结构做成示例页 One-angle landing 与 Code-and-screen landing(后者并排显示代码块的源文件与运行中的界面)。'
   - id: examples-landing
     title: 落地页示例两种(One-angle landing、Code-and-screen landing)
@@ -908,4 +909,5 @@ features:
     status: done
     priority: normal
     completedAt: 2026-11-05
+    shippedIn: v0.2.6
     note: '首页改版时落选的两种结构,作者 11-05 让做成示例页。One-angle landing:滑杆作用于整页的斜切角度,下方一组按斜切角度错开排列的组件,再是 HUD、Pause menu、Leaderboard 各占一屏。Code-and-screen landing:标签页选择代码块,左侧是 registry 发出的源文件(服务端读取并高亮),右侧是运行中的代码块。'
